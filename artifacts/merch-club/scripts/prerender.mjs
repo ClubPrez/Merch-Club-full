@@ -30,6 +30,26 @@ const BASE_URL = 'https://merchclub.com';
 //   others    → "{title} | Merch Club"
 // ---------------------------------------------------------------------------
 const ROUTE_META = {
+  '/showroom/hologic/herring-womens-full-zip': {
+    title: "Herring Women's Full Zip — HOLOGIC Product Details | Merch Club",
+    description: "Garment reference photos, materials, sizing, and supplied inventory for the Herring Women's Full Zip.",
+    robots: 'noindex, nofollow, noimageindex',
+  },
+  '/showroom/hologic/loft-mens-vest': {
+    title: 'Loft Mens Quilted Vest — HOLOGIC Product Details | Merch Club',
+    description: 'Garment reference photos, materials, sizing, and supplied inventory for the Loft Mens Quilted Vest.',
+    robots: 'noindex, nofollow, noimageindex',
+  },
+  '/showroom/hologic/herring-mens-quarter-zip': {
+    title: "Herring Men's Quarter-Zip — HOLOGIC Product Details | Merch Club",
+    description: "Garment reference photos, materials, sizing, and supplied inventory for the Herring Men's Quarter-Zip.",
+    robots: 'noindex, nofollow, noimageindex',
+  },
+  '/showroom/hologic/loft-ladies-vest': {
+    title: 'Loft Ladies Quilted Vest — HOLOGIC Product Details | Merch Club',
+    description: 'Garment reference photos, materials, sizing, and supplied inventory for the Loft Ladies Quilted Vest.',
+    robots: 'noindex, nofollow, noimageindex',
+  },
   '/showroom/hologic': {
     title: 'HOLOGIC — Champions Club 2027 | Merch Club',
     description: 'Apparel presentation prepared for HOLOGIC by Merch Club.',

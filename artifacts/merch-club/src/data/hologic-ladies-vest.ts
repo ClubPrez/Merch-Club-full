@@ -1,0 +1,60 @@
+const base = `${import.meta.env.BASE_URL}images/showrooms/hologic/loft-ladies/`;
+
+export const ladiesVest = {
+  name: "Loft Ladies Quilted Vest",
+  path: "/showroom/hologic/loft-ladies-vest",
+  specifications: [
+    { label: "Shell", value: "100% Nylon" },
+    { label: "Rib", value: "100% Polyester" },
+    { label: "Lining", value: "94% Polyester, 6% Spandex" },
+    { label: "Insulation", value: "70% Down / 30% Feather" },
+  ],
+  features: ["Velour fleece lining", "Rib side panel", "High-low hem"],
+  photos: [
+    "Front view",
+    "Front angled view",
+    "Side panel view",
+    "Back view",
+    "Back angled view",
+    "Back construction detail",
+    "Open front and lining",
+    "On model — front",
+    "On model — back",
+    "On model — side",
+    "On model — pocket detail",
+    "Additional styling view",
+  ].map((label, index) => ({
+    id: index + 1,
+    label,
+    thumbnail: `${base}view-${index + 1}-600.jpg`,
+    image: `${base}view-${index + 1}-2000.jpg`,
+    width: 2000,
+    height: 2000,
+  })),
+  inventory: [
+    { size: "XS", quantity: 26 },
+    { size: "S", quantity: 104 },
+    { size: "M", quantity: 141 },
+    { size: "L", quantity: 133 },
+    { size: "XL", quantity: 71 },
+  ],
+  inventoryNote:
+    "Supplier inventory snapshot supplied for this presentation, not a live stock feed. Availability may change and must be confirmed before ordering. Stock for other sizes was not supplied.",
+  inventoryImage: `${base}inventory-snapshot.png`,
+  sizeChartImage: `${base}womens-size-chart.png`,
+  sizeChart: [
+    { size: "XS", numeric: "0–2", chest: "32–34", waist: "24–27", hip: "34–36" },
+    { size: "S", numeric: "4–6", chest: "34.5–36", waist: "27–29", hip: "36.5–38" },
+    { size: "M", numeric: "8–10", chest: "36.5–38", waist: "29–32", hip: "38.5–40.5" },
+    { size: "L", numeric: "12–14", chest: "39–41", waist: "32–35", hip: "41–43.5" },
+    { size: "XL", numeric: "16–18", chest: "41.5–44", waist: "35–38", hip: "44–46.5" },
+    { size: "XXL", numeric: "20–22", chest: "45–47", waist: "38–41", hip: "47–49.5" },
+    { size: "XXXL", numeric: "24–26", chest: "47–50", waist: "41–44", hip: "50–53" },
+  ],
+  measurementNote: "Women's body measurements in inches, not garment measurements.",
+  measureInstructions: [
+    { label: "Chest", text: "Measure around the fullest part of your chest, keeping the tape measure horizontal." },
+    { label: "Waist", text: "Measure around the narrowest part, typically where your body bends side to side, keeping the tape measure horizontal." },
+    { label: "Hips", text: "Measure around the fullest part of your hips, keeping the tape measure horizontal." },
+  ],
+};

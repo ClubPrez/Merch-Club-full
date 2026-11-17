@@ -1,11 +1,21 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { Link } from "wouter";
 import SEO from "@/components/seo";
 import { hologicPresentation } from "@/data/hologic-showroom";
 
 const NAVY = "#1d2a4a";
 const pages = hologicPresentation.pages;
+const garments = {
+  qz: { href: "/showroom/hologic/herring-mens-quarter-zip", label: "Herring Men's Quarter-Zip" },
+  fz: { href: "/showroom/hologic/herring-womens-full-zip", label: "Herring Women's Full Zip" },
+  lv: { href: "/showroom/hologic/loft-ladies-vest", label: "Loft Ladies Quilted Vest" },
+  mv: { href: "/showroom/hologic/loft-mens-vest", label: "Loft Men's Quilted Vest" },
+};
+const boardGarments: Record<number, (keyof typeof garments)[]> = {
+  1: ["qz"], 2: ["qz"], 3: ["qz"], 4: ["fz"], 5: ["fz"], 6: ["lv"], 7: ["mv"], 8: ["lv", "mv"], 9: ["lv", "mv"],
+};
 
 export default function ShowroomHologic() {
   const [active, setActive] = useState<number | null>(null);
@@ -57,6 +67,15 @@ export default function ShowroomHologic() {
           <p className="max-w-xl text-base text-[#4a5368]">{hologicPresentation.description}</p>
           <p className="text-sm tabular-nums text-[#6b7386]">{pages.length} boards &middot; select any board to enlarge</p>
         </div>
+        <nav aria-label="Garment reference" className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#4a5368]">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6b7386]">Garment reference</span>
+          {Object.values(garments).map((r) => (
+            <Link key={r.href} href={r.href} data-testid={`link-research-${r.href.split("/").pop()}`}
+              className="inline-flex min-h-9 items-center gap-1 font-semibold text-[#1d2a4a] underline decoration-[#1d2a4a]/25 underline-offset-4 hover:decoration-[#1d2a4a]">
+              {r.label} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+            </Link>
+          ))}
+        </nav>
       </header>
 
       <main className="mx-auto max-w-[1400px] px-5 pb-20 sm:px-10">
@@ -97,6 +116,18 @@ export default function ShowroomHologic() {
                   </span>
                 </div>
               </button>
+              {boardGarments[p.id] && (
+                <div className="ml-7 mt-2 flex flex-wrap gap-x-4">
+                  {boardGarments[p.id].map((k) => (
+                    <Link key={k} href={garments[k].href} data-testid={`link-board-research-${p.id}-${k}`}
+                      aria-label={`${garments[k].label}: photos, specs and sizing`}
+                      className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#1d2a4a]/75 hover:text-[#1d2a4a]">
+                      {boardGarments[p.id].length > 1 ? garments[k].label.replace("Loft ", "").replace(" Quilted Vest", "") : "Photos, specs & sizing"}
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                    </Link>
+                  ))}
+                </div>
+              )}
             </li>
           ))}
         </ol>

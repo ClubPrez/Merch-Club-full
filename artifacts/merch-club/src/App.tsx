@@ -42,6 +42,10 @@ const Accessibility = page("accessibility");
 const SizeBreakdown = page("size-breakdown");
 const InstantQuote = page("instant-quote");
 const HologicShowroom = page("showroom-hologic");
+const HologicLadiesVest = page("showroom-hologic-ladies-vest");
+const HologicMensVest = page("showroom-hologic-mens-vest");
+const HologicMensQuarterZip = page("showroom-hologic-mens-quarter-zip");
+const HologicWomensFullZip = page("showroom-hologic-womens-full-zip");
 const NotFound = page("not-found");
 
 const queryClient = new QueryClient();
@@ -99,6 +103,14 @@ function Router() {
 
       <Route path="/showroom/hologic" component={HologicShowroom} />
       <Route path="/showroom/hologic/" component={HologicShowroom} />
+      <Route path="/showroom/hologic/loft-ladies-vest" component={HologicLadiesVest} />
+      <Route path="/showroom/hologic/loft-ladies-vest/" component={HologicLadiesVest} />
+      <Route path="/showroom/hologic/loft-mens-vest" component={HologicMensVest} />
+      <Route path="/showroom/hologic/loft-mens-vest/" component={HologicMensVest} />
+      <Route path="/showroom/hologic/herring-mens-quarter-zip" component={HologicMensQuarterZip} />
+      <Route path="/showroom/hologic/herring-mens-quarter-zip/" component={HologicMensQuarterZip} />
+      <Route path="/showroom/hologic/herring-womens-full-zip" component={HologicWomensFullZip} />
+      <Route path="/showroom/hologic/herring-womens-full-zip/" component={HologicWomensFullZip} />
 
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/privacy-policy/"><Redirect to="/privacy-policy" /></Route>
