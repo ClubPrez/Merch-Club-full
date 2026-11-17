@@ -64,17 +64,14 @@ export default function SEO({
     setMeta("name", "robots", robots);
     setMeta("name", "googlebot", robots);
     setMeta("name", "bingbot", robots);
-    setMeta("name", "GPTBot", "index, follow");
-    setMeta("name", "ChatGPT-User", "index, follow");
-    setMeta("name", "OAI-SearchBot", "index, follow");
-    setMeta("name", "ClaudeBot", "index, follow");
-    setMeta("name", "Claude-Web", "index, follow");
-    setMeta("name", "PerplexityBot", "index, follow");
-    setMeta("name", "Perplexity-User", "index, follow");
-    setMeta("name", "Google-Extended", "index, follow");
-    setMeta("name", "Applebot", "index, follow");
-    setMeta("name", "Applebot-Extended", "index, follow");
-    setMeta("name", "CCBot", "index, follow");
+    const discoveryRobots = /\bnoindex\b/i.test(robots) ? robots : "index, follow";
+    for (const bot of [
+      "GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-Web",
+      "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot",
+      "Applebot-Extended", "CCBot",
+    ]) {
+      setMeta("name", bot, discoveryRobots);
+    }
     setMeta("name", "author", author);
     if (keywords) setMeta("name", "keywords", keywords);
 

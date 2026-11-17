@@ -41,6 +41,7 @@ const Terms = page("terms");
 const Accessibility = page("accessibility");
 const SizeBreakdown = page("size-breakdown");
 const InstantQuote = page("instant-quote");
+const HologicShowroom = page("showroom-hologic");
 const NotFound = page("not-found");
 
 const queryClient = new QueryClient();
@@ -95,6 +96,9 @@ function Router() {
 
       <Route path="/instant-quote" component={InstantQuote} />
       <Route path="/instant-quote/"><Redirect to="/instant-quote" /></Route>
+
+      <Route path="/showroom/hologic" component={HologicShowroom} />
+      <Route path="/showroom/hologic/" component={HologicShowroom} />
 
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/privacy-policy/"><Redirect to="/privacy-policy" /></Route>

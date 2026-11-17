@@ -8,6 +8,8 @@
     "api/[...path].mjs": { "maxDuration": 30, "memory": 1024 }
   },
   "routes": [
+    { "src": "/showroom/.*", "headers": { "X-Robots-Tag": "noindex, nofollow, noimageindex" }, "continue": true },
+    { "src": "/images/showrooms/.*", "headers": { "X-Robots-Tag": "noindex, noimageindex" }, "continue": true },
     { "src": "/images/email/.*", "headers": { "X-Robots-Tag": "noindex, noimageindex" }, "continue": true },
     { "src": "/wp-content/.*", "dest": "/404.html", "status": 410 },
     { "src": "/wp-admin/.*", "dest": "/404.html", "status": 410 },

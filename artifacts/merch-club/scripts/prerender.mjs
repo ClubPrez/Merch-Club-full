@@ -30,6 +30,11 @@ const BASE_URL = 'https://merchclub.com';
 //   others    → "{title} | Merch Club"
 // ---------------------------------------------------------------------------
 const ROUTE_META = {
+  '/showroom/hologic': {
+    title: 'HOLOGIC — Champions Club 2027 | Merch Club',
+    description: 'Apparel presentation prepared for HOLOGIC by Merch Club.',
+    robots: 'noindex, nofollow, noimageindex',
+  },
   '/': {
     title: 'Merch Club — Full-Service Branded Merchandise',
     description:
@@ -163,6 +168,13 @@ function injectMeta(html, route) {
   }
   html = html.replace(/(<link rel="canonical" href=")[^"]*"/, (_, p) => `${p}${canonical}"`);
   html = html.replace(/(<meta property="og:url" content=")[^"]*"/, (_, p) => `${p}${canonical}"`);
+
+  if (meta.robots) {
+    html = html.replace(
+      /(<meta name="robots" content=")[^"]*"/,
+      (_, p) => `${p}${escapeHtml(meta.robots)}"`,
+    );
+  }
 
   return html;
 }
