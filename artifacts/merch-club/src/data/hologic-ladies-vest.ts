@@ -3,6 +3,8 @@ const base = `${import.meta.env.BASE_URL}images/showrooms/hologic/loft-ladies/`;
 export const ladiesVest = {
   name: "Loft Ladies Quilted Vest",
   path: "/showroom/hologic/loft-ladies-vest",
+  backPath: "/showroom/hologic/quarter-zip",
+  backLabel: "Back to Quarter Zip collection",
   specifications: [
     { label: "Shell", value: "100% Nylon" },
     { label: "Rib", value: "100% Polyester" },

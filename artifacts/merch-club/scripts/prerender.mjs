@@ -30,6 +30,38 @@ const BASE_URL = 'https://merchclub.com';
 //   others    → "{title} | Merch Club"
 // ---------------------------------------------------------------------------
 const ROUTE_META = {
+  ...Object.fromEntries([
+    ["explorer-mens", "Explorer Men's Full Zip Jacket"],
+    ["explorer-womens", "Explorer Women's Full Zip Jacket"],
+    ["explorer-womens-jacket", "Explorer Women's Full Zip — Product Details"],
+    ["us07l", "Luxe Signature Bomber"],
+    ["us07l-details", "Luxe Signature Bomber — Product Details"],
+    ["wp20l", "Control Women's Full Zip Jacket"],
+    ["wp20l-details", "Control Women's Full Zip — Product Details"],
+    ["wp52l", "Control Men's Full Zip Jacket"],
+    ["wp52l-details", "Control Men's Full Zip — Product Details"],
+    ["rainier-womens", "Rainier Women's Full Zip Puffer Jacket"],
+    ["rainier-womens-details", "Rainier Women's Full Zip — Product Details"],
+    ["rainier-mens", "Rainier Men's Full Zip Puffer Jacket"],
+    ["rainier-mens-details", "Rainier Men's Full Zip — Product Details"],
+    ["tenson-mens", "Tenson TXlite Solvik Men's Hybrid Full Zip"],
+    ["tenson-mens-details", "Tenson Men's Hybrid Full Zip — Product Details"],
+    ["tenson-womens", "Tenson TXlite Solvik Women's Hybrid Full Zip"],
+  ].map(([slug, title]) => [`/showroom/hologic/${slug}`, {
+    title: `${title} — HOLOGIC | Merch Club`,
+    description: "HOLOGIC apparel option, product reference information and supplied inventory. Availability must be confirmed before ordering.",
+    robots: "noindex, nofollow, noimageindex",
+  }])),
+  '/showroom/hologic/quarter-zip': {
+    title: 'Quarter Zip — HOLOGIC Previous Collection | Merch Club',
+    description: 'The original HOLOGIC apparel presentation and its four garment reference galleries, preserved for comparison.',
+    robots: 'noindex, nofollow, noimageindex',
+  },
+  '/showroom/hologic/explorer-mens-jacket': {
+    title: "Explorer Men's Full Zip Jacket — HOLOGIC Product Details | Merch Club",
+    description: "Explorer XT80L garment photos, custom HOLOGIC placket, specifications, sizing and supplied inventory. March 1, 2027 projected availability.",
+    robots: 'noindex, nofollow, noimageindex',
+  },
   '/showroom/hologic/herring-womens-full-zip': {
     title: "Herring Women's Full Zip — HOLOGIC Product Details | Merch Club",
     description: "Garment reference photos, materials, sizing, and supplied inventory for the Herring Women's Full Zip.",
@@ -52,7 +84,7 @@ const ROUTE_META = {
   },
   '/showroom/hologic': {
     title: 'HOLOGIC — Champions Club 2027 | Merch Club',
-    description: 'Apparel presentation prepared for HOLOGIC by Merch Club.',
+    description: 'Full-zip apparel options prepared for HOLOGIC by Merch Club, with the original Quarter Zip collection available for comparison.',
     robots: 'noindex, nofollow, noimageindex',
   },
   '/': {

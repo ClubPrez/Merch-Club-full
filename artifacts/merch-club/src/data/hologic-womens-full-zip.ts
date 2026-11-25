@@ -5,6 +5,8 @@ const base = `${import.meta.env.BASE_URL}images/showrooms/hologic/herring-womens
 export const womensFullZip = {
   name: "Herring Women's Full Zip",
   path: "/showroom/hologic/herring-womens-full-zip",
+  backPath: "/showroom/hologic/quarter-zip",
+  backLabel: "Back to Quarter Zip collection",
   specifications: [
     { label: "Main fabric", value: "63% Polyester, 25% Nylon, 12% Spandex" },
   ],
