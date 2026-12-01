@@ -98,7 +98,9 @@ function Router() {
       <Route path="/products" component={Products} />
       <Route path="/products/page/:page" component={Products} />
       <Route path="/products/bulk-buying-discounts/page/:page" component={Products} />
+      <Route path="/products/category/:department/:subcategory/page/:page" component={Products} />
       <Route path="/products/category/:department/page/:page" component={Products} />
+      <Route path="/products/category/:department/:subcategory" component={Products} />
       <Route path="/products/category/:department" component={Products} />
       <Route path="/products/:sku" component={Products} />
       <Route path="/tools/size-breakdown/"><Redirect to="/tools/size-breakdown" /></Route>

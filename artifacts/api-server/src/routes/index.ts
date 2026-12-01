@@ -7,6 +7,7 @@ import quoteDataRouter from "./quote-data";
 import imageRouter from "./image";
 import quoteRequestRouter from "./quote-request";
 import contactRouter from "./contact";
+import catalogEstimateRouter from "./catalog-estimate";
 
 const router: IRouter = Router();
 
@@ -18,5 +19,6 @@ router.use(quoteDataRouter);
 router.use(imageRouter);
 router.use(quoteRequestRouter);
 router.use(contactRouter);
+router.use(catalogEstimateRouter);
 
 export default router;

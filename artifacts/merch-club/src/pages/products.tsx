@@ -22,6 +22,9 @@ export default function ProductsPage() {
     { name: "Products", item: origin + catalogPath },
   ];
   if (meta.department) crumbs.push({ name: meta.department, item: origin + categoryUrl(meta.department) });
+  if (meta.department && meta.subcategory) {
+    crumbs.push({ name: meta.subcategory, item: origin + categoryUrl(meta.department, meta.subcategory) });
+  }
   if (path !== catalogPath && crumbs.at(-1)?.item !== origin + path) {
     crumbs.push({ name: meta.title, item: origin + path });
   }

@@ -1,11 +1,14 @@
 import supplierProducts from "./products.json";
 import publicDetails from "./supplier-details.json";
 import apiPhotos from "./supplier-media.json";
+import supplierCategories from "./supplier-categories.json";
 
 export const catalogPath = "/products";
 export const bulkPath = catalogPath + "/bulk-buying-discounts";
 export const bulkTitle = "Bulk Buying Discounts";
 export const perPage = 24;
+export const categoryGroups = supplierCategories.groups;
+export const freeShippingIds = new Set(supplierCategories.freeShipping);
 type Product = (typeof supplierProducts)[number];
 type SupplierDetails = {
   description: string;
@@ -27,9 +30,10 @@ export const isOcean = (product: Product) =>
   supplierDetails[product.id]?.ocean ?? /(?:\(\s*ocean\s*\)|\bocean\s*$)/i.test(product.title);
 export const departmentList = [...new Set(products.flatMap(product => product.departments))];
 export const departmentSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-export const categoryUrl = (name: string) => catalogPath + "/category/" + departmentSlug(name);
-export const pageUrl = (name: string, page: number, bulk = false) =>
-  (bulk ? bulkPath : name ? categoryUrl(name) : catalogPath) + (page > 1 ? "/page/" + page : "");
+export const categoryUrl = (name: string, child = "") => catalogPath + "/category/" + departmentSlug(name) +
+  (child ? "/" + departmentSlug(child) : "");
+export const pageUrl = (name: string, page: number, bulk = false, child = "") =>
+  (bulk ? bulkPath : name ? categoryUrl(name, child) : catalogPath) + (page > 1 ? "/page/" + page : "");
 
 export function lowestPriceTier(product: Product) {
   return product.tiers.reduce<(typeof product.tiers)[number] | undefined>((lowest, tier) => {
@@ -44,6 +48,7 @@ interface CatalogRoute {
   description: string;
   image?: string;
   department?: string;
+  subcategory?: string;
   bulk?: boolean;
   page?: number;
   productId?: string;
@@ -66,6 +71,20 @@ for (const department of ["", ...departmentList]) {
   }
 }
 const bulkPages = Math.ceil(products.filter(isOcean).length / perPage);
+for (const group of categoryGroups) {
+  for (const child of group.children) {
+    for (let page = 1; page <= Math.max(1, Math.ceil(child.productIds.length / perPage)); page++) {
+      catalogRouteMeta.push({
+        path: pageUrl(group.name, page, false, child.name),
+        title: "Custom " + child.name + (page > 1 ? " · Page " + page : ""),
+        description: "Shop custom " + child.name.toLowerCase() + " with product photos, decoration options, and quantity pricing from Merch Club.",
+        department: group.name,
+        subcategory: child.name,
+        page,
+      });
+    }
+  }
+}
 for (let page = 1; page <= bulkPages; page++) {
   catalogRouteMeta.push({
     path: pageUrl("", page, true),
