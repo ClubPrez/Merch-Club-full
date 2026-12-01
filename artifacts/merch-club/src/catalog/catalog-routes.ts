@@ -42,11 +42,11 @@ const categoryPhotoProducts: Record<string, string> = {
   "Luggage & Suitcases": "330007", Coolers: "203213", "Shoulder & Crossbody Bags": "331859",
   "Bandanas & Headbands": "300266", "Banner Stands": "202431", "Beach Chairs": "326767",
 };
-export function categoryPhoto(name: string, productIds: string[]) {
+export function categoryPhoto(name: string, productIds: string[], available = products) {
   const preferred = categoryPhotoProducts[name];
   const candidates = [preferred, ...productIds].filter(Boolean);
   for (const id of candidates) {
-    const product = products.find(item => item.id === id && productIds.includes(id));
+    const product = available.find(item => item.id === id && productIds.includes(id));
     const photo = product && sourcePhotos(product)[0];
     if (photo && product) return { photo, product };
   }
@@ -134,3 +134,16 @@ for (const product of products) {
   });
 }
 export const catalogRouteByPath = new Map(catalogRouteMeta.map(route => [route.path, route]));
+
+export function catalogVisiblePaths(hiddenIds: string[]) {
+  const hidden = new Set(hiddenIds);
+  const available = products.filter(product => !hidden.has(product.id));
+  return catalogRouteMeta.filter(route => {
+    if (route.productId) return !hidden.has(route.productId);
+    const child = categoryGroups.find(group => group.name === route.department)?.children.find(child => child.name === route.subcategory);
+    const childIds = child ? new Set(child.productIds) : undefined;
+    const count = available.filter(product => (!route.bulk || isOcean(product)) &&
+      (!route.department || product.departments.includes(route.department)) && (!childIds || childIds.has(product.id))).length;
+    return (route.page || 1) <= Math.max(1, Math.ceil(count / perPage));
+  }).map(route => route.path);
+}

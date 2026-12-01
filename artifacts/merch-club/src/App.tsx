@@ -3,6 +3,7 @@ import { Switch, Route, Router as WouterRouter, useLocation, Redirect } from "wo
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { CatalogVisibilityProvider } from "@/catalog/catalog-visibility";
 type PageModule = { default: ComponentType<any> };
 // Eager on the server so renderToString includes real page content and JSON-LD.
 // Browser imports remain dynamic; Suspense preserves server HTML until hydration.
@@ -42,6 +43,7 @@ const Accessibility = page("accessibility");
 const SizeBreakdown = page("size-breakdown");
 const InstantQuote = page("instant-quote");
 const Products = page("products");
+const CatalogReview = page("catalog-review");
 const HologicShowroom = page("showroom-hologic");
 const HologicQuarterZip = page("showroom-hologic-quarter-zip");
 const HologicProduct = page("showroom-hologic-product");
@@ -95,6 +97,7 @@ function Router() {
       <Route path="/case-studies/:slug" component={CaseStudy} />
 
       <Route path="/tools/size-breakdown" component={SizeBreakdown} />
+      <Route path="/admin/catalog-review" component={CatalogReview} />
       <Route path="/products" component={Products} />
       <Route path="/products/page/:page" component={Products} />
       <Route path="/products/bulk-buying-discounts/page/:page" component={Products} />
@@ -213,13 +216,15 @@ function Router() {
   );
 }
 
-function App() {
+function App({ hiddenIds = [], catalogReady = true }: { hiddenIds?: string[]; catalogReady?: boolean }) {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+          <CatalogVisibilityProvider initialIds={hiddenIds} initialReady={catalogReady}>
           <ScrollToTop />
           <Router />
+          </CatalogVisibilityProvider>
         </WouterRouter>
         <Toaster />
       </TooltipProvider>

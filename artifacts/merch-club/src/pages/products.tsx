@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useLocation } from "wouter";
 import SEO from "@/components/seo";
 import { SiteHeader } from "@/components/site-header";
@@ -7,15 +7,36 @@ import { StartProjectModal } from "@/components/start-project-modal";
 import { ProductCatalog } from "@/catalog/product-catalog.jsx";
 import { catalogPath, catalogRouteByPath, categoryUrl, products } from "@/catalog/catalog-routes";
 import NotFound from "./not-found";
+import { CatalogVisibility, useCatalogProducts } from "@/catalog/catalog-visibility";
 
 const origin = "https://merchclub.com";
 
 export default function ProductsPage() {
+  const visibleProducts = useCatalogProducts();
+  const visibility = useContext(CatalogVisibility);
   const [location] = useLocation();
   const [projectOpen, setProjectOpen] = useState(false);
   const path = location.replace(/\/$/, "");
   const meta = catalogRouteByPath.get(path);
+  if (!visibility.ready) return <>
+    <SEO title="Merch Club catalog" description="Explore the current Merch Club collection." path={path} />
+    <SiteHeader onStartProject={() => setProjectOpen(true)} />
+    <main className="mc-catalog"><div className="container empty" style={{ paddingBlock: 100 }}>
+      <p role="status">{visibility.error || "Loading the current collection…"}</p>
+      {visibility.error && <button className="button secondary" onClick={() => window.location.reload()}>Try again</button>}
+    </div></main>
+    <SiteFooter /><StartProjectModal open={projectOpen} onClose={() => setProjectOpen(false)} />
+  </>;
   if (!meta) return <NotFound />;
+  if (meta.productId && !visibleProducts.some(product => product.id === meta.productId)) return <>
+    <SEO title="Explore the current collection" description="Discover the current Merch Club collection." path={path} robots="noindex, follow" />
+    <SiteHeader onStartProject={() => setProjectOpen(true)} />
+    <main className="mc-catalog"><div className="container empty" style={{ paddingBlock: 100 }}>
+      <h1>This item has left the collection.</h1><p>Find your next favorite in the current catalog.</p>
+      <a className="button primary" href="/products">Explore products</a>
+    </div></main>
+    <SiteFooter /><StartProjectModal open={projectOpen} onClose={() => setProjectOpen(false)} />
+  </>;
 
   const crumbs = [
     { name: "Home", item: origin + "/" },

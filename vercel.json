@@ -5,9 +5,10 @@
   "outputDirectory": "artifacts/merch-club/dist/public",
   "framework": null,
   "functions": {
-    "api/[...path].mjs": { "maxDuration": 30, "memory": 1024 }
+    "api/[...path].mjs": { "maxDuration": 30, "memory": 1024, "includeFiles": ["artifacts/merch-club/dist/server/**", "artifacts/merch-club/dist/public/index.html", "artifacts/merch-club/dist/public/sitemap.xml"] }
   },
   "routes": [
+    { "src": "/admin/.*", "headers": { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" }, "continue": true },
     { "src": "/showroom/.*", "headers": { "X-Robots-Tag": "noindex, nofollow, noimageindex" }, "continue": true },
     { "src": "/images/showrooms/.*", "headers": { "X-Robots-Tag": "noindex, noimageindex" }, "continue": true },
     { "src": "/images/email/.*", "headers": { "X-Robots-Tag": "noindex, noimageindex" }, "continue": true },
@@ -74,6 +75,8 @@
     { "src": "/product/spiral-dye/?$", "headers": { "Location": "/services" }, "status": 301 },
     { "src": "/product-category/custom-shirts/?$", "headers": { "Location": "/services" }, "status": 301 },
     { "src": "/product-category/emblem/?$", "headers": { "Location": "/services" }, "status": 301 },
+    { "src": "/products((?:/.*)?)", "dest": "/api/[...path]?__mc_api_path=catalog/page&catalogPath=/products$1" },
+    { "src": "/sitemap.xml", "dest": "/api/[...path]?__mc_api_path=catalog/sitemap" },
     { "src": "/api/(.*)", "dest": "/api/[...path]?__mc_api_path=$1" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/404.html", "status": 404 }

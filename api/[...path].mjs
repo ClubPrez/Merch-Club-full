@@ -18,7 +18,7 @@ export default function handler(req, res) {
     const url = new URL(req.url, "http://localhost");
     const route = url.searchParams.get("__mc_api_path");
     url.searchParams.delete("__mc_api_path");
-    const path = /^\/api\/(?:\[\.{3}path\]|%5B\.{3}path%5D)$/i.test(url.pathname) && route !== null
+    const path = route !== null
       ? `/api/${route}`
       : url.pathname;
     req.url = path + url.search;

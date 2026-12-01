@@ -30,6 +30,7 @@ const BASE_URL = 'https://merchclub.com';
 //   others    → "{title} | Merch Club"
 // ---------------------------------------------------------------------------
 const ROUTE_META = {
+  '/admin/catalog-review': { title: 'Catalog review | Merch Club', description: 'Review the Merch Club catalog.', robots: 'noindex, nofollow' },
   ...Object.fromEntries([
     ["explorer-mens", "Explorer Men's Full Zip Jacket"],
     ["explorer-womens", "Explorer Women's Full Zip Jacket"],
@@ -267,7 +268,7 @@ function writeRoute(urlPath, html) {
 // ---------------------------------------------------------------------------
 async function buildSSR() {
   console.log('Building SSR bundle…');
-  execFileSync('pnpm', ['exec', 'vite', 'build', '--config', 'vite.ssr.config.ts'], {
+  execFileSync(process.execPath, [path.join(ROOT, 'node_modules/vite/bin/vite.js'), 'build', '--config', 'vite.ssr.config.ts'], {
     cwd: ROOT,
     stdio: 'inherit',
     env: { ...process.env, NODE_ENV: 'production' },

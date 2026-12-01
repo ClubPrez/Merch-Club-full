@@ -15,6 +15,7 @@ import {
   freeShippingIds, initialConfigurationId, isOcean, lowestPriceTier, pageUrl, perPage, productDescription, products, sourcePhotos, supplierDetails,
 } from './catalog-routes';
 import './catalog.css';
+import { useCatalogProducts } from './catalog-visibility';
 const quoteKey = 'merch-club-quote-v1';
 const formatNumber = new Intl.NumberFormat('en-US');
 const formatPrice = new Intl.NumberFormat('en-US', {
@@ -117,6 +118,7 @@ function ProductCard({ product }) {
 // Photo category carousel adapted from Shadcnblocks product-categories22.
 // Compact, white thumbnails match the supplier catalog browsing pattern.
 function CategoryPhotoNavigation({ department, subcategory }) {
+  const available = useCatalogProducts();
   const [api, setApi] = useState();
   const group = categoryGroups.find(group => group.name === department);
   const categories = group ? [
@@ -144,7 +146,7 @@ function CategoryPhotoNavigation({ department, subcategory }) {
       setApi={setApi} className="category-carousel" aria-label="Browse categories by photo">
       <CarouselContent className="category-photo-track">
         {categories.map(category => {
-          const image = categoryPhoto(category.imageName || category.name, category.productIds);
+          const image = categoryPhoto(category.imageName || category.name, category.productIds, available);
           return <CarouselItem key={category.href} className="category-photo-slide">
             <a href={category.href} className="category-photo-link" aria-current={category.current ? 'page' : undefined}>
               <span className="category-photo-frame">
@@ -164,6 +166,7 @@ function CategoryPhotoNavigation({ department, subcategory }) {
 
 // Category sidebar and mobile Sheet adapted from Shadcnblocks product-list20.
 function CategoryNavigation({ department, subcategory, bulk }) {
+  const availableIds = new Set(useCatalogProducts().map(product => product.id));
   return <nav className="category-tree" aria-label="Product categories">
     <a className="category-overview" href={catalogPath}>All products</a>
     <a className="category-overview" href={bulkPath} aria-current={bulk ? 'page' : undefined}>{bulkTitle}</a>
@@ -172,13 +175,14 @@ function CategoryNavigation({ department, subcategory, bulk }) {
       <a href={categoryUrl(group.name)} aria-current={department === group.name && !subcategory ? 'page' : undefined}>All {group.name.toLowerCase()}</a>
       {group.children.map(child => <a key={child.name} href={categoryUrl(group.name, child.name)}
         aria-current={department === group.name && subcategory === child.name ? 'page' : undefined}>
-        <span>{child.name}</span><span>{child.productIds.length}</span>
+        <span>{child.name}</span><span>{child.productIds.filter(id => availableIds.has(id)).length}</span>
       </a>)}
     </details>)}
   </nav>;
 }
 
 function Catalog({ startDepartment = '', subcategory = '', page = 1, bulk = false }) {
+  const available = useCatalogProducts();
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('featured');
   const [freeOnly, setFreeOnly] = useState(false);
@@ -188,7 +192,7 @@ function Catalog({ startDepartment = '', subcategory = '', page = 1, bulk = fals
   const words = tokenize(search);
   const child = categoryGroups.find(group => group.name === startDepartment)?.children.find(child => child.name === subcategory);
   const childIds = new Set(child?.productIds);
-  const collection = products.filter(product => (!bulk || isOcean(product)) &&
+  const collection = available.filter(product => (!bulk || isOcean(product)) &&
     (!startDepartment || product.departments.includes(startDepartment)) && (!child || childIds.has(product.id)));
   const matches = collection.filter(product =>
     (!freeOnly || freeShippingIds.has(product.id)) && words.every(word => searchIndex.get(product.id).includes(word))
@@ -530,10 +534,11 @@ function QuoteDrawer({ open, setOpen, items, remove, submitQuote, opener }) {
 }
 
 export function ProductCatalog({ pathname }) {
+  const availableIds = new Set(useCatalogProducts().map(product => product.id));
   const [items, setItems] = useState([]);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const quoteOpener = useRef(null);
-  useEffect(() => { setItems(readQuote()); }, []);
+  useEffect(() => { setItems(readQuote().filter(item => availableIds.has(item.id))); }, []);
   const route = catalogRouteByPath.get(pathname);
   const product = byId.get(route?.productId);
   const submitQuote = createMerchClubQuoteClient('https://merchclub.com' + pathname);

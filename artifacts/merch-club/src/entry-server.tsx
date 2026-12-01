@@ -3,6 +3,7 @@ import App from "./App";
 import { resetSSRJsonLd, getSSRJsonLd } from "./lib/ssr-jsonld";
 import { blogPosts } from "./pages/blog";
 export { catalogRouteMeta } from "./catalog/catalog-routes";
+export { catalogVisiblePaths } from "./catalog/catalog-routes";
 
 // Exposed to scripts/prerender.mjs so it can generate one prerendered file per
 // blog post (title/description for <head>) without duplicating the blog dataset.
@@ -227,15 +228,26 @@ function setupGlobals(pathname: string) {
   def("PointerEvent", class { constructor(_t?: string, _i?: unknown) {} });
 }
 
-export function render(url: string): { html: string; jsonLd: object[] } {
+export function render(url: string, hiddenIds: string[] = []): { html: string; jsonLd: object[] } {
+  const globals = ["window", "document", "navigator", "location", "history", "screen", "localStorage", "sessionStorage",
+    "matchMedia", "getComputedStyle", "performance", "requestAnimationFrame", "cancelAnimationFrame",
+    "IntersectionObserver", "ResizeObserver", "MutationObserver", "CustomEvent", "Event", "PointerEvent"];
+  const originals = globals.map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)] as const);
   setupGlobals(url);
   resetSSRJsonLd();
   try {
-    const html = renderToString(<App />);
+    const html = renderToString(<App hiddenIds={hiddenIds} />);
     return { html, jsonLd: getSSRJsonLd() };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     console.warn(`[SSR] render failed for ${url}: ${message}`);
     return { html: "", jsonLd: [] };
+  } finally {
+    // Runtime catalog rendering shares a process with API requests. Restore
+    // Node's globals after the synchronous render, especially performance/fetch.
+    for (const [key, descriptor] of originals) {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+      else delete (globalThis as Record<string, unknown>)[key];
+    }
   }
 }

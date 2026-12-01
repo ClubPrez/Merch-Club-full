@@ -11,7 +11,7 @@ const commerce: Record<string, Commerce | undefined> = commerceData;
 
 router.get("/catalog/configuration/:productId", quoteDataRateLimit, (req, res) => {
   const id = req.params.productId;
-  if (!byId.has(id)) {
+  if (typeof id !== "string" || !byId.has(id)) {
     res.status(404).json({error: "Product not found."});
     return;
   }
