@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Merch Catalog Display";
+  src: url("/fonts/catalog/bebas-neue.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 .mc-catalog, .mc-catalog-layer {
   font-family: Inter, Arial, sans-serif;
@@ -17,7 +24,7 @@
 :where(.mc-catalog, .mc-catalog-layer) a { color: inherit; text-decoration: none; }
 :where(.mc-catalog, .mc-catalog-layer) button:focus-visible, :where(.mc-catalog, .mc-catalog-layer) a:focus-visible, :where(.mc-catalog, .mc-catalog-layer) input:focus-visible, :where(.mc-catalog, .mc-catalog-layer) textarea:focus-visible, :where(.mc-catalog, .mc-catalog-layer) select:focus-visible, :where(.mc-catalog, .mc-catalog-layer) summary:focus-visible { outline: 3px solid #7048df; outline-offset: 4px; }
 :where(.mc-catalog, .mc-catalog-layer) h1, :where(.mc-catalog, .mc-catalog-layer) h2, :where(.mc-catalog, .mc-catalog-layer) h3, :where(.mc-catalog, .mc-catalog-layer) p { margin: 0; }
-:where(.mc-catalog, .mc-catalog-layer) h1, :where(.mc-catalog, .mc-catalog-layer) h2 { font-family: "Bebas Neue", "Arial Narrow", sans-serif; }
+:where(.mc-catalog, .mc-catalog-layer) h1, :where(.mc-catalog, .mc-catalog-layer) h2 { font-family: "Merch Catalog Display", "Bebas Neue", "Arial Narrow", sans-serif; }
 :where(.mc-catalog, .mc-catalog-layer) .container { width: min(1232px, calc(100% - 80px)); margin-inline: auto; }
 
 :where(.mc-catalog, .mc-catalog-layer) .quote-trigger { display: inline-flex; gap: 8px; align-items: center; padding: 8px 10px 8px 13px; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; font-weight: 750; }
@@ -28,7 +35,7 @@
 :where(.mc-catalog, .mc-catalog-layer) .hero-copy { padding: 48px 10px 48px 0; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
 :where(.mc-catalog, .mc-catalog-layer) .eyebrow { display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 800; }
 :where(.mc-catalog, .mc-catalog-layer) .eyebrow > span { width: 8px; height: 8px; background: #e94646; border-radius: 50%; flex: 0 0 auto; }
-:where(.mc-catalog, .mc-catalog-layer) .hero h1 { margin-top: 15px; font-size: clamp(59px, 7.4vw, 105px); line-height: .88; letter-spacing: -.015em; font-weight: 400; }
+:where(.mc-catalog, .mc-catalog-layer) .hero h1 { margin-top: 15px; font-size: clamp(58px, 6.7vw, 96px); line-height: .88; letter-spacing: -.015em; font-weight: 400; }
 :where(.mc-catalog, .mc-catalog-layer) .hero h1 em { color: #d1d1d1; font-weight: inherit; font-style: normal; }
 :where(.mc-catalog, .mc-catalog-layer) .hero-copy > p:not(.eyebrow) { max-width: 390px; margin: 20px 0 24px; color: #ded8e8; line-height: 1.6; font-size: 16px; }
 :where(.mc-catalog, .mc-catalog-layer) .hero-media { min-height: 100%; background: linear-gradient(90deg, #111 0%, #1110 24%, #1110 92%, #111 100%), url("/images/catalog/hero.webp") center 53% / cover no-repeat, #111; }
