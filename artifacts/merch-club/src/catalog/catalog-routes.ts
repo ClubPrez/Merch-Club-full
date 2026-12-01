@@ -1,4 +1,6 @@
 import supplierProducts from "./products.json";
+import editorialDescriptions from "./product-descriptions.json";
+import displayPricing from "./display-pricing.json";
 import publicDetails from "./supplier-details.json";
 import apiPhotos from "./supplier-media.json";
 import supplierCategories from "./supplier-categories.json";
@@ -24,8 +26,14 @@ type SupplierDetails = {
 };
 export const supplierDetails: Record<string, SupplierDetails | undefined> = publicDetails;
 const supplierMedia: Record<string, SupplierDetails["photos"] | undefined> = apiPhotos;
+const descriptions: Record<string, string | undefined> = editorialDescriptions;
+export const productDescription = (product: Product) => descriptions[product.id] ||
+  supplierDetails[product.id]?.description || `Explore branding options for ${product.title}.`;
 export const sourcePhotos = ({ id }: Product) => supplierMedia[id] ?? supplierDetails[id]?.photos ?? [];
-export const products = supplierProducts.filter(product => !product.departments.includes("Apparel & Accessories"));
+const displayOverrides: Record<string, { configurationId?: string; tiers?: Product["tiers"] } | undefined> = displayPricing;
+export const initialConfigurationId = (id: string) => displayOverrides[id]?.configurationId;
+export const products = supplierProducts.filter(product => !product.departments.includes("Apparel & Accessories"))
+  .map(product => ({ ...product, tiers: displayOverrides[product.id]?.tiers ?? product.tiers }));
 // Representative items from each collection keep category thumbnails tied to real supplier photos.
 const categoryPhotoProducts: Record<string, string> = {
   Bags: "331859", "Headwear & Wearables": "121027", "Events & Occasions": "202310",
@@ -113,13 +121,15 @@ for (let page = 1; page <= bulkPages; page++) {
   });
 }
 for (const product of products) {
+  const group = categoryGroups.find(group => group.name === product.departments[0]);
+  const subcategory = group?.children.find(child => child.productIds.includes(product.id))?.name;
   catalogRouteMeta.push({
     path: catalogPath + "/" + product.id,
     title: product.title,
-    description: supplierDetails[product.id]?.description ||
-      "Explore quantity pricing for " + product.title + " (SKU " + product.sku + "). Request a custom merchandise quote from Merch Club.",
+    description: productDescription(product),
     image: sourcePhotos(product)[0]?.src,
     department: product.departments[0],
+    subcategory,
     productId: product.id,
   });
 }

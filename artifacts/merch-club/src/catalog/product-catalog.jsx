@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetClose } from '@/components/ui/sheet';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import {
-  ArrowUpRight, Award, Backpack, ChevronDown, ChevronLeft, ChevronRight,
+  ArrowRight, ArrowUpRight, BadgeCheck, Ship, ZoomIn, Award, Backpack, ChevronDown, ChevronLeft, ChevronRight,
   Coffee, Download, Flag, Gift, Headphones, Package, PenLine, Search, ShoppingBag, Tent,
   SlidersHorizontal, Trash2, Truck, X, Zap
 } from 'lucide-react';
@@ -12,7 +12,7 @@ import { createMerchClubQuoteClient } from './merch-club-quote.mjs';
 import { estimateItem } from './catalog-estimate.mjs';
 import {
   bulkPath, bulkTitle, catalogPath, catalogRouteByPath, categoryGroups, categoryPhoto, categoryUrl, departmentList,
-  freeShippingIds, isOcean, lowestPriceTier, pageUrl, perPage, products, sourcePhotos, supplierDetails,
+  freeShippingIds, initialConfigurationId, isOcean, lowestPriceTier, pageUrl, perPage, productDescription, products, sourcePhotos, supplierDetails,
 } from './catalog-routes';
 import './catalog.css';
 const quoteKey = 'merch-club-quote-v1';
@@ -79,14 +79,20 @@ function photoSource(src, width) {
     : src;
 }
 
-function CatalogPhoto({ photo, product, alt, loading }) {
+function CatalogPhoto({ photo, product, alt, loading, onError }) {
   const [failed, setFailed] = useState(false);
+  const imageRef = useRef(null);
+  const markFailed = () => { setFailed(true); onError?.(); };
+  useEffect(() => {
+    // A prerendered image may have already failed before React attaches its listener.
+    if (imageRef.current?.complete && !imageRef.current.naturalWidth) markFailed();
+  }, [photo.src]);
   if (failed) return <ProductIllustration product={product} />;
-  return <img className="product-photo" src={photoSource(photo.src, 640)}
+  return <img ref={imageRef} className="product-photo" src={photoSource(photo.src, 640)}
     srcSet={[320, 640, 1024].map(width => photoSource(photo.src, width) + ' ' + width + 'w').join(', ')}
     sizes={loading === 'lazy' ? '(max-width: 640px) 50vw, (max-width: 960px) 33vw, 25vw' : '(max-width: 640px) 100vw, 50vw'}
     loading={loading} width="1024" height="1024"
-    alt={alt} referrerPolicy="no-referrer" onError={() => setFailed(true)} />;
+    alt={alt} referrerPolicy="no-referrer" onError={markFailed} />;
 }
 
 function ProductCard({ product }) {
@@ -265,74 +271,102 @@ function Catalog({ startDepartment = '', subcategory = '', page = 1, bulk = fals
   </>;
 }
 
-// Vertical image rail adapted from Shadcnblocks product-detail9.
-function ProductGallery({ product, color, onColorChange }) {
+// Adapted from Shadcnblocks product-detail9 for real supplier views and artwork inspection.
+function ProductGallery({ product, title, color, onColorChange }) {
   const mockups = productMedia[product.id];
-  const labels = { studio: 'Studio', detail: 'Detail', context: 'In context' };
-  const photos = sourcePhotos(product).map(image => ({
-    ...image, supplier: true,
-  })).concat((mockups?.images ?? []).map(image => ({
-    src: image.src, label: labels[image.shot], color: mockups.variant, supplier: false,
+  const photos = sourcePhotos(product).concat((mockups?.images ?? []).map(image => ({
+    src: image.src, label: 'Concept mockup', color: mockups.variant,
   })));
   const [active, setActive] = useState(0);
+  const [enlarged, setEnlarged] = useState(false);
+  const [zoomError, setZoomError] = useState('');
+  const [failedPhotos, setFailedPhotos] = useState(() => new Set());
+  const dialogRef = useRef(null);
+  const image = photos[active];
   useEffect(() => {
-    const index = photos.findIndex(image => image.color === color);
-    if (color && index >= 0) setActive(index);
+    if (!color) return;
+    setActive(current => {
+      if (photos[current]?.color === color) return current;
+      const index = photos.findIndex(photo => photo.color === color);
+      return index < 0 ? current : index;
+    });
   }, [product.id, color]);
-  const photo = photos[active];
-  if (!photo) return <div>
-    <div className="detail-media"><ProductIllustration product={product} /></div>
-    <p className="illustration-caption">Category illustration</p>
-  </div>;
-  return <div className="product-gallery">
-    <div className="detail-media"><CatalogPhoto key={photo.src} photo={photo} product={product}
-      alt={[product.title, photo.color, photo.label].filter(Boolean).join(' · ')} /></div>
-    {photos.length > 1 && <div className="gallery-controls" aria-label="Product images">
-      {photos.map((image, index) => <button type="button" key={image.src} onClick={() => {
-        setActive(index);
-        if (image.color) onColorChange(image.color);
-      }} aria-pressed={active === index}>
-        <img width="56" height="56" src={photoSource(image.src, 112)} alt="" loading="lazy" referrerPolicy="no-referrer" />
-        <span>{[image.supplier ? image.label : 'Mockup · ' + image.label, image.color].filter(Boolean).join(' · ')}</span>
+  const rail = useRef(null);
+  useEffect(() => {
+    const element = rail.current?.children[active];
+    if (!element) return;
+    const strip = rail.current;
+    if (element.offsetLeft < strip.scrollLeft || element.offsetLeft + element.offsetWidth > strip.scrollLeft + strip.clientWidth)
+      strip.scrollLeft = element.offsetLeft - (strip.clientWidth - element.offsetWidth) / 2;
+  }, [active]);
+  if (!image) return <figure className="pdp-gallery"><div className="pdp-photo"><ProductIllustration product={product} /></div><figcaption>Product photo available on request</figcaption></figure>;
+  const photoFailed = failedPhotos.has(image.src);
+  function recordFailure() {
+    setFailedPhotos(previous => new Set([...previous, image.src]));
+  }
+  const caption = [image.label === 'Concept mockup' ? image.label : '', image.color].filter(Boolean).join(' · ') || 'Product view';
+  const alt = title + ' · ' + caption + ' ' + (active + 1);
+  function select(index) {
+    setActive(index);
+    const choice = photos[index].color;
+    if (choice && supplierDetails[product.id]?.colors.includes(choice)) onColorChange(choice);
+  }
+  return <figure className="pdp-gallery">
+    <button className="pdp-photo" type="button" onClick={() => { setEnlarged(true); dialogRef.current?.showModal(); }} disabled={photoFailed} aria-label={'Enlarge photo of ' + title}>
+      {photoFailed ? <span className="pdp-missing">Photo unavailable</span> : <>
+        <CatalogPhoto key={image.src} photo={image} product={product} alt={alt} onError={recordFailure} />
+        <span className="pdp-zoom"><ZoomIn size={18} aria-hidden="true" /></span>
+      </>}
+    </button>
+    <figcaption><span>{caption}</span><span>{active + 1} / {photos.length}</span></figcaption>
+    {photos.length > 1 && <div className="pdp-thumbs" aria-label="Product photos" ref={rail}>
+      {photos.map((photo, i) => <button type="button" key={photo.src + i} aria-pressed={i === active}
+        aria-label={'View photo ' + (i + 1) + (photo.color ? ', ' + photo.color : '')} onClick={() => select(i)}>
+        <span className="pdp-thumb-number" aria-hidden="true">{i + 1}</span>
+        <img ref={node => { if (node?.complete && !node.naturalWidth) node.hidden = true; }} src={photoSource(photo.src, 128)} alt="" width="60" height="60" loading="lazy" referrerPolicy="no-referrer" onError={event => { event.currentTarget.hidden = true; }} />
       </button>)}
     </div>}
-    {!photo.supplier && <p className="illustration-caption">Product visualization for {photo.color}</p>}
-  </div>;
+    <dialog ref={dialogRef} onClose={() => setEnlarged(false)} className="pdp-lightbox" aria-label={'Photos of ' + title}>
+      <div className="pdp-lightbox-head"><span>{title}</span><button type="button" aria-label="Close enlarged photo" onClick={() => dialogRef.current.close()}><X size={20} /></button></div>
+      {enlarged && (zoomError === image.src || photoFailed ?
+        <p className="pdp-missing">This photo is unavailable in the enlarged view.</p> :
+        <img key={image.src} src={photoSource(image.src, 1400)} alt={alt} onError={() => setZoomError(image.src)}
+          referrerPolicy="no-referrer" width="1000" height="1000" />)}
+      <div className="pdp-lightbox-foot"><button type="button" aria-label="Previous photo" disabled={active === 0} onClick={() => select(active - 1)}><ChevronLeft /></button>
+        <span aria-live="polite">{caption} · {active + 1} of {photos.length}</span>
+        <button type="button" aria-label="Next photo" disabled={active === photos.length - 1} onClick={() => select(active + 1)}><ChevronRight /></button></div>
+    </dialog>
+  </figure>;
 }
 
 function ProductSpecifications({ details }) {
   if (!details) return null;
+  const methods = details.decoration.map(method => {
+    const options = method.options.filter(option => option.toLowerCase() !== method.name.toLowerCase());
+    return [method.name, options.join(', ')].filter(Boolean).join(' · ');
+  });
   const specs = [
-    ['Material', details.material],
-    ['Dimensions', details.dimensions.join(' / ')],
-    ['Colors', details.colors.join(', ')],
-    ['Imprint locations', details.imprintLocations.join(', ')],
-    ['Imprint area', details.imprintSizes.join(' / ')],
+    ['Material', details.material], ['Dimensions', details.dimensions.join(' / ')],
+    ['Imprint locations', details.imprintLocations.join(', ')], ['Imprint area', details.imprintSizes.join(' / ')],
+    ['Decoration methods', methods.join(' / ')], ['Product colors', details.colors.join(', ')],
   ].filter(([, value]) => value);
-  return <div className="product-specifications">
-    {(specs.length > 0 || details.decoration.length > 0) && <section aria-labelledby="specs-title">
-      <h2 id="specs-title">Product &amp; imprint details</h2>
-      <dl>
-        {specs.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
-        {details.decoration.length > 0 && <div><dt>Decoration options</dt><dd>
-          <ul>{details.decoration.map(method => <li key={method.name}>{method.name}
-            {method.options.length > 0 && <span> · {method.options.join(', ')}</span>}
-          </li>)}</ul>
-        </dd></div>}
-      </dl>
-    </section>}
-    {details.templates.length > 0 && <section aria-labelledby="templates-title">
-      <h2 id="templates-title">Artwork templates</h2>
-      <ul className="artwork-files">{details.templates.map(template => <li key={template.url}>
-        <a href={template.url} target="_blank" rel="noopener noreferrer"><Download size={16} aria-hidden="true" />{template.name}</a>
-      </li>)}</ul>
-    </section>}
-  </div>;
+  return <section className="pdp-specs" aria-label="Product specifications and artwork">
+    {specs.length > 0 && <details open><summary>Product &amp; imprint details <ChevronDown size={18} /></summary>
+      <dl>{specs.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+    </details>}
+    {details.templates.length > 0 && <details><summary>Artwork templates <span>{details.templates.length} <ChevronDown size={18} /></span></summary>
+      <ul>{details.templates.map(template => <li key={template.url}><a href={template.url} target="_blank" rel="noopener noreferrer"><Download size={16} />{template.name}</a></li>)}</ul>
+    </details>}
+  </section>;
+}
+
+function decorationLabel(item) {
+  const option = item.option?.toLowerCase() === item.method.toLowerCase() ? '' : item.option;
+  return [item.method, option, item.locations + (item.locations === 1 ? ' location' : ' locations')].filter(Boolean).join(' · ');
 }
 
 function Product({ product, add }) {
   const details = supplierDetails[product.id];
-  const low = lowestTiers.get(product.id);
   const [commerce, setCommerce] = useState(null);
   const [pricingStatus, setPricingStatus] = useState('loading');
   const [configurationId, setConfigurationId] = useState('');
@@ -340,7 +374,6 @@ function Product({ product, add }) {
   const [zip, setZip] = useState('');
   const [quantity, setQuantity] = useState(String(product.tiers[0].quantity));
   const [notes, setNotes] = useState('');
-  const [status, setStatus] = useState('');
   useEffect(() => {
     const controller = new AbortController();
     fetch('/api/catalog/configuration/' + product.id, {signal: controller.signal})
@@ -350,7 +383,8 @@ function Product({ product, add }) {
       })
       .then(data => {
         setCommerce(data);
-        setConfigurationId(data.configurations[0]?.id ?? '');
+        const preferred = initialConfigurationId(product.id);
+        setConfigurationId(data.configurations.find(item => item.id === preferred)?.id ?? data.configurations[0]?.id ?? '');
         setPricingStatus('ready');
       })
       .catch(error => { if (error.name !== 'AbortError') setPricingStatus('error'); });
@@ -359,84 +393,94 @@ function Product({ product, add }) {
   const configuration = commerce?.configurations.find(item => item.id === configurationId);
   const tiers = configuration?.tiers ?? product.tiers;
   const minimum = tiers[0].quantity;
-  const validQuantity = Number.isSafeInteger(Number(quantity)) && Number(quantity) >= minimum && Number(quantity) <= 10_000_000;
-  const estimate = validQuantity ? estimateItem(product, commerce, {quantity: Number(quantity), configurationId}) : null;
-  const cents = amount => formatPrice.format(amount / 100);
-  return <main className="container product-page" id="main">
-    <a className="back-link" href={catalogPath}><ChevronLeft size={17} /> All products</a>
-    <div className="product-layout">
-      <ProductGallery product={product} color={color} onColorChange={setColor} />
-      <div className="details">
-        <p className="eyebrow">{isOcean(product) ? 'Ocean freight' : departmentLabels[product.departments[0]] ?? product.departments[0]} <span></span> SKU {product.sku}</p>
-        <h1>{product.title}</h1>
-        {low && <p className="detail-low">As low as <strong>{formatPrice.format(low.price)}</strong> / unit at {formatNumber.format(low.quantity)}+</p>}
-        <p className="detail-description">{details?.description || 'Tell us how you’d like to make it yours. We’ll confirm product options, stock, decoration, and the delivered price with your quote.'}</p>
-        <form className="product-configurator" onSubmit={event => {
-          event.preventDefault();
-          const preferences = [
-            color && 'Color: ' + color, estimate?.decoration && 'Decoration: ' + estimate.decoration,
-            zip && 'Destination ZIP: ' + zip, notes.trim(),
-          ].filter(Boolean).join('\n');
-          add({ id: product.id, quantity: Number(quantity), notes: preferences });
-          setStatus('Added to your quote bag.');
-        }}>
-          <h2>Build your order</h2>
-          {details?.colors.length > 0 && <label>Product color
-            <select value={color} onChange={event => setColor(event.target.value)} required>
-              <option value="">Choose a color</option>
-              {details.colors.map(value => <option key={value}>{value}</option>)}
-            </select>
-          </label>}
-          {commerce?.configurations.length > 0 && <label>Decoration
-            <select value={configurationId} onChange={event => setConfigurationId(event.target.value)}>
-              {commerce.configurations.map(item => <option key={item.id} value={item.id}>
-                {item.method} · {item.option} · {item.locations} {item.locations === 1 ? 'location' : 'locations'}
-              </option>)}
-            </select>
-          </label>}
-          <div className="quantity-row"><label>Quantity<input type="number" min={minimum} step="1" max="10000000" required value={quantity}
-            onChange={event => { setQuantity(event.target.value); setStatus(''); }} /></label>
-            {estimate && <span>{formatPrice.format(estimate.unitPrice)} per unit</span>}</div>
-          {estimate && <div className="estimate-summary" aria-live="polite">
-            <div><span>{formatNumber.format(estimate.quantity)} items</span><strong>{cents(estimate.productCents)}</strong></div>
-            <div><span>Setup</span><span>{estimate.setupCents === null ? 'Confirmed with quote' : cents(estimate.setupCents)}</span></div>
-            <div><span>Shipping &amp; tax</span><span>Confirmed with quote</span></div>
-            <div className="estimate-subtotal"><span>Estimated {estimate.subtotalCents === null ? 'merchandise' : 'subtotal'}</span>
-              <strong>{cents(estimate.subtotalCents ?? estimate.productCents)}</strong></div>
-          </div>}
-          {pricingStatus === 'loading' && <p className="price-note">Loading decoration pricing…</p>}
-          {pricingStatus === 'error' && <p className="price-note">Decoration pricing will be confirmed with your quote.</p>}
-          <label>Delivery ZIP <span>(optional)</span><input className="delivery-zip" value={zip} onChange={event => setZip(event.target.value)}
-            pattern="[0-9]{5}(-[0-9]{4})?" inputMode="numeric" autoComplete="postal-code" maxLength="10" placeholder="68124" /></label>
-          <p className="shipping-note"><Truck size={17} aria-hidden="true" />{freeShippingIds.has(product.id)
-            ? 'Free standard shipping eligible. We’ll confirm eligibility for your destination.'
-            : 'We’ll confirm freight for your quantity and destination.'}</p>
-          <label>Artwork or project notes <span>(optional)</span>
-            <textarea value={notes} maxLength={300} rows="2" placeholder="Example: Black, one logo on the front"
-              onChange={event => { setNotes(event.target.value); setStatus(''); }} />
-          </label>
-          <button className="button primary" type="submit"><ShoppingBag size={17} /> Add to quote bag</button>
-          <p className="form-status" aria-live="polite">{status}</p>
-        </form>
-        <details className="quantity-pricing"><summary>Quantity price breaks</summary>
-          <table><thead><tr><th scope="col">Quantity</th><th scope="col">Per unit</th></tr></thead>
-            <tbody>{tiers.map(tier => <tr key={tier.quantity}><td>{formatNumber.format(tier.quantity)}+</td><td>{formatPrice.format(tier.price)}</td></tr>)}</tbody>
-          </table>
-        </details>
-        <p className="price-note">USD estimates. Final pricing, shipping, tax, and artwork are confirmed before production.</p>
+  const low = lowestPriceTier({tiers});
+  const amount = Number(quantity);
+  const valid = Number.isSafeInteger(amount) && amount >= minimum && amount <= 10_000_000;
+  const estimate = valid ? estimateItem(product, commerce, {quantity: amount, configurationId}) : null;
+  const activeTier = valid ? tiers.filter(tier => tier.quantity <= amount).at(-1) : undefined;
+  const savings = activeTier ? Math.round((tiers[0].price - activeTier.price) * 1000) / 1000 : 0;
+  const nextTier = activeTier && tiers.find(tier => tier.quantity > amount && tier.price < activeTier.price);
+  const cents = value => formatPrice.format(value / 100);
+  const title = product.title.replace(/\s*(?:[–-]\s*)?\(\s*ocean\s*\)\s*$|\s*[-–]\s*ocean\s*$/i, '');
+
+  return <main className="container pdp" id="main">
+    <div className="pdp-layout">
+      <header className="pdp-heading">
+        <p className="pdp-kicker">Item #{product.sku}</p>
+        <h1>{title}</h1>
+        {low && <div className="pdp-start-price"><span>As low as</span> <strong>{formatPrice.format(low.price)}</strong><span>/ unit at {formatNumber.format(low.quantity)}+</span>
+          <a href="#pdp-pricing">See price breaks</a></div>}
+      </header>
+      <div className="pdp-display"><ProductGallery product={product} title={title} color={color} onColorChange={setColor} />
         <ProductSpecifications details={details} />
+      </div>
+      <div className="pdp-purchase">
+        <div className="pdp-story">
+          <p className="pdp-description">{productDescription(product)}</p>
+          {isOcean(product) && <a className="pdp-ocean" href={bulkPath}><Ship size={16} /> Ocean freight · Bulk buying discounts <ChevronRight size={14} /></a>}
+        </div>
+        <form className="pdp-form" onSubmit={event => {
+          event.preventDefault();
+          if (!valid) return;
+          const preferences = [color && 'Color: ' + color, configuration && 'Decoration: ' + decorationLabel(configuration),
+            zip && 'Destination ZIP: ' + zip, notes.trim()].filter(Boolean).join('\n');
+          add({id: product.id, quantity: amount, notes: preferences}, event.nativeEvent.submitter || document.activeElement);
+        }}>
+          <h2>Make it yours</h2>
+          <div className="pdp-options">
+            {details?.colors.length > 0 && <label>Product color<select value={color} onChange={event => setColor(event.target.value)} required>
+              <option value="">Choose a color</option>{details.colors.map(value => <option key={value}>{value}</option>)}
+            </select></label>}
+            {commerce?.configurations.length > 0 && <label>Decoration<select value={configurationId} onChange={event => setConfigurationId(event.target.value)}>
+              {commerce.configurations.map(item => <option key={item.id} value={item.id}>{decorationLabel(item)}</option>)}
+            </select></label>}
+          </div>
+          <fieldset className="pdp-volume" id="pdp-pricing" tabIndex={-1}><legend>Volume pricing</legend>
+            <div className="pdp-tiers">{tiers.map(tier => <button type="button" key={tier.quantity} aria-pressed={activeTier?.quantity === tier.quantity}
+              onClick={() => setQuantity(String(tier.quantity))} aria-label={formatNumber.format(tier.quantity) + ' units at ' + formatPrice.format(tier.price) + ' each'}>
+              <span>{formatNumber.format(tier.quantity)}+</span><strong>{formatPrice.format(tier.price)}</strong></button>)}</div>
+            <div className="pdp-quantity"><label htmlFor="pdp-qty">Your quantity</label>
+              <input id="pdp-qty" type="number" min={minimum} step="1" max="10000000" required value={quantity} onChange={event => setQuantity(event.target.value)} />
+              <span>Minimum {formatNumber.format(minimum)}</span></div>
+            {valid && (savings > 0 || nextTier) && <p className="pdp-volume-note" aria-live="polite">{savings > 0
+              ? 'Your unit price is ' + formatPrice.format(savings) + ' lower than at ' + formatNumber.format(minimum) + ' units.'
+              : 'At ' + formatNumber.format(nextTier.quantity) + ' units, the price drops to ' + formatPrice.format(nextTier.price) + ' each.'}</p>}
+            {!valid && <p className="pdp-validation">Enter a whole quantity from {formatNumber.format(minimum)} to 10,000,000.</p>}
+          </fieldset>
+          <div className="pdp-estimate" aria-live="polite">
+            {estimate && <><div><span>{formatNumber.format(amount)} × {formatPrice.format(estimate.unitPrice)}</span><span>{cents(estimate.productCents)}</span></div>
+              <div><span>Decoration setup</span><span>{estimate.setupCents === null ? 'Confirmed with quote' : cents(estimate.setupCents)}</span></div>
+              <div className="pdp-total"><strong>{estimate.subtotalCents === null ? 'Estimated merchandise' : 'Estimated subtotal'}</strong><strong>{cents(estimate.subtotalCents ?? estimate.productCents)}</strong></div></>}
+            <p>Shipping and tax are confirmed with your quote.</p>
+          </div>
+          {pricingStatus === 'loading' && <p className="pdp-info">Loading decoration options…</p>}
+          {pricingStatus !== 'loading' && !configuration && <p className="pdp-info">Merch Club will confirm decoration pricing for this item.</p>}
+          <details className="pdp-extras"><summary>Delivery ZIP &amp; project notes <span>Optional <ChevronDown size={16} /></span></summary>
+            <label>Delivery ZIP<input onInvalid={event => { event.currentTarget.closest('details').open = true; }} value={zip} onChange={event => setZip(event.target.value)} pattern="[0-9]{5}(-[0-9]{4})?" inputMode="numeric" autoComplete="postal-code" maxLength="10" /></label>
+            <label>Artwork or project notes<textarea value={notes} maxLength={300} rows="2" placeholder="Logo placement, in-hand date, or special requests" onChange={event => setNotes(event.target.value)} /></label>
+          </details>
+          <button className="pdp-submit" type="submit"><ShoppingBag size={18} aria-hidden="true" />Add to quote bag<ArrowRight size={18} aria-hidden="true" /></button>
+          <div className="pdp-service"><p><BadgeCheck size={17} />You approve the artwork before production.</p>
+            {freeShippingIds.has(product.id) && <p><Truck size={17} />Eligible for free standard shipping. We’ll check your destination.</p>}
+          </div>
+        </form>
       </div>
     </div>
   </main>;
 }
 
-function QuoteDrawer({ open, setOpen, items, remove, submitQuote }) {
+function QuoteDrawer({ open, setOpen, items, remove, submitQuote, opener }) {
   const [copied, setCopied] = useState('');
   const [submission, setSubmission] = useState({ status: 'idle' });
   const body = quoteBody(items);
   const email = 'mailto:chris@merchclub.com?subject=' + encodeURIComponent('Merch Club catalog quote') + '&body=' + encodeURIComponent(body);
   return <Sheet open={open} onOpenChange={next => { setOpen(next); if (!next) setCopied(''); }}>
-    <SheetContent className="mc-catalog-layer catalog-drawer !z-[100] w-full sm:max-w-[460px] overflow-y-auto">
+    <SheetContent onCloseAutoFocus={event => {
+      if (opener.current?.isConnected) {
+        event.preventDefault();
+        opener.current.focus();
+      }
+    }} className="mc-catalog-layer catalog-drawer !z-[100] w-full sm:max-w-[460px] overflow-y-auto">
         <div className="drawer-title"><SheetTitle>Quote bag</SheetTitle></div>
         <SheetDescription>Review your shortlist and send it to Merch Club for a quote.</SheetDescription>
         {items.length ? <>
@@ -488,6 +532,7 @@ function QuoteDrawer({ open, setOpen, items, remove, submitQuote }) {
 export function ProductCatalog({ pathname }) {
   const [items, setItems] = useState([]);
   const [quoteOpen, setQuoteOpen] = useState(false);
+  const quoteOpener = useRef(null);
   useEffect(() => { setItems(readQuote()); }, []);
   const route = catalogRouteByPath.get(pathname);
   const product = byId.get(route?.productId);
@@ -501,18 +546,24 @@ export function ProductCatalog({ pathname }) {
     });
   }
 
-  function add(item) {
+  function add(item, opener) {
+    quoteOpener.current = opener;
     changeItems(current => [...current.filter(other => other.id !== item.id || other.notes !== item.notes), item]);
     setQuoteOpen(true);
   }
 
   return <div className="mc-catalog">
-    <div className="container embedded-quote"><button className="quote-trigger" type="button" onClick={() => setQuoteOpen(true)}>
+    <div className={'container embedded-quote' + (product ? ' pdp-nav' : '')}>
+      {product && <nav aria-label="Breadcrumb"><a href={catalogPath}>Products</a><ChevronRight size={13} />
+        <a href={categoryUrl(route.department)}>{route.department}</a>
+        {route.subcategory && <><ChevronRight size={13} /><a href={categoryUrl(route.department, route.subcategory)}>{route.subcategory}</a></>}
+      </nav>}
+      <button className="quote-trigger" type="button" onClick={event => { quoteOpener.current = event.currentTarget; setQuoteOpen(true); }}>
       <ShoppingBag size={17} /> Quote bag <strong>{items.length}</strong>
     </button></div>
     {product ? <Product key={product.id} product={product} add={add} /> :
       <main id="main"><Catalog startDepartment={route?.department} subcategory={route?.subcategory} page={route?.page} bulk={route?.bulk} /></main>}
-    <QuoteDrawer open={quoteOpen} setOpen={setQuoteOpen} items={items} submitQuote={submitQuote}
+    <QuoteDrawer opener={quoteOpener} open={quoteOpen} setOpen={setQuoteOpen} items={items} submitQuote={submitQuote}
       remove={index => changeItems(current => current.filter((_, i) => i !== index))} />
   </div>;
 }

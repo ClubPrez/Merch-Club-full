@@ -57,6 +57,26 @@ def parse(html, sku):
             "configurations": configurations}
 
 
+def write_display_pricing(commerce):
+    # The public catalog and the quote configurator must open on the same attainable price.
+    # Keep the large set of alternate decoration prices in the existing server API.
+    products = json.loads((ROOT / "src/catalog/products.json").read_text())
+    overrides = {}
+    for product in products:
+        choices = commerce.get(product["id"], {}).get("configurations", [])
+        if not choices:
+            continue
+        selected = min(choices, key=lambda item: min(tier["price"] for tier in item["tiers"]))
+        entry = {}
+        if selected["tiers"] != product["tiers"]:
+            entry["tiers"] = selected["tiers"]
+        if selected["id"] != choices[0]["id"]:
+            entry["configurationId"] = selected["id"]
+        if entry:
+            overrides[product["id"]] = entry
+    (ROOT / "src/catalog/display-pricing.json").write_text(json.dumps(overrides, indent=2) + "\n")
+
+
 def main():
     snapshot = Path(sys.argv[1])
     routes = {r[1]: r[3] for r in map(json.loads, snapshot.read_text().splitlines()) if r[1] in PRODUCTS}
@@ -89,9 +109,13 @@ def main():
     missing = set(PRODUCTS.values()) - data.keys()
     if missing and not sys.argv[2:]:
         raise ValueError("Products not imported: " + ", ".join(sorted(missing)))
-    (ROOT / "src/catalog/supplier-commerce.json").write_text(
+    destination = ROOT / "src/catalog/supplier-commerce.json"
+    if sys.argv[2:] and destination.exists():
+        data = {**json.loads(destination.read_text()), **data}
+    destination.write_text(
         "{\n" + ",\n".join("  " + json.dumps(k) + ": " + json.dumps(v, separators=(",", ":"))
                           for k, v in sorted(data.items())) + "\n}\n")
+    write_display_pricing(data)
     print("Imported commerce data for", len(data), "products.", flush=True)
 
 

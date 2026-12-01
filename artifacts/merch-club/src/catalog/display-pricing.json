@@ -1,0 +1,896 @@
+{
+  "204207": {
+    "tiers": [
+      {
+        "quantity": 100,
+        "price": 3.28
+      },
+      {
+        "quantity": 250,
+        "price": 3.07
+      },
+      {
+        "quantity": 500,
+        "price": 2.98
+      },
+      {
+        "quantity": 1000,
+        "price": 2.8
+      },
+      {
+        "quantity": 2500,
+        "price": 2.57
+      },
+      {
+        "quantity": 5000,
+        "price": 2.42
+      },
+      {
+        "quantity": 10000,
+        "price": 2.38
+      }
+    ]
+  },
+  "128989": {
+    "tiers": [
+      {
+        "quantity": 50,
+        "price": 3.7
+      },
+      {
+        "quantity": 100,
+        "price": 3.66
+      },
+      {
+        "quantity": 250,
+        "price": 3.56
+      },
+      {
+        "quantity": 500,
+        "price": 3.53
+      },
+      {
+        "quantity": 1000,
+        "price": 3.46
+      },
+      {
+        "quantity": 1500,
+        "price": 3.42
+      }
+    ]
+  },
+  "325274": {
+    "configurationId": "1172554772377542674"
+  },
+  "301132": {
+    "tiers": [
+      {
+        "quantity": 25,
+        "price": 18.93
+      },
+      {
+        "quantity": 50,
+        "price": 18.35
+      },
+      {
+        "quantity": 100,
+        "price": 17.67
+      },
+      {
+        "quantity": 250,
+        "price": 17.05
+      },
+      {
+        "quantity": 500,
+        "price": 16.73
+      }
+    ]
+  },
+  "326699": {
+    "tiers": [
+      {
+        "quantity": 25,
+        "price": 15.63
+      },
+      {
+        "quantity": 50,
+        "price": 14.63
+      },
+      {
+        "quantity": 100,
+        "price": 14.03
+      },
+      {
+        "quantity": 200,
+        "price": 13.6
+      },
+      {
+        "quantity": 300,
+        "price": 13.28
+      },
+      {
+        "quantity": 500,
+        "price": 12.93
+      }
+    ]
+  },
+  "325988": {
+    "tiers": [
+      {
+        "quantity": 25,
+        "price": 20.52
+      },
+      {
+        "quantity": 50,
+        "price": 20.03
+      },
+      {
+        "quantity": 75,
+        "price": 19.32
+      },
+      {
+        "quantity": 100,
+        "price": 18.27
+      }
+    ]
+  },
+  "332521": {
+    "tiers": [
+      {
+        "quantity": 25,
+        "price": 25.2
+      },
+      {
+        "quantity": 50,
+        "price": 24.13
+      },
+      {
+        "quantity": 100,
+        "price": 23.28
+      },
+      {
+        "quantity": 250,
+        "price": 22.63
+      },
+      {
+        "quantity": 500,
+        "price": 22.1
+      }
+    ]
+  },
+  "339866": {
+    "tiers": [
+      {
+        "quantity": 50,
+        "price": 16.98
+      },
+      {
+        "quantity": 100,
+        "price": 16.43
+      },
+      {
+        "quantity": 250,
+        "price": 15.92
+      },
+      {
+        "quantity": 500,
+        "price": 15.43
+      },
+      {
+        "quantity": 1000,
+        "price": 14.98
+      }
+    ]
+  },
+  "335056": {
+    "tiers": [
+      {
+        "quantity": 10,
+        "price": 53.3
+      },
+      {
+        "quantity": 50,
+        "price": 50.8
+      },
+      {
+        "quantity": 100,
+        "price": 48.3
+      },
+      {
+        "quantity": 150,
+        "price": 46.3
+      },
+      {
+        "quantity": 250,
+        "price": 44.97
+      }
+    ]
+  },
+  "339900": {
+    "tiers": [
+      {
+        "quantity": 25,
+        "price": 16.33
+      },
+      {
+        "quantity": 50,
+        "price": 15.58
+      },
+      {
+        "quantity": 100,
+        "price": 14.83
+      },
+      {
+        "quantity": 250,
+        "price": 13.75
+      },
+      {
+        "quantity": 500,
+        "price": 12.83
+      },
+      {
+        "quantity": 1000,
+        "price": 12.42
+      }
+    ]
+  },
+  "335063": {
+    "tiers": [
+      {
+        "quantity": 2,
+        "price": 80.53
+      },
+      {
+        "quantity": 10,
+        "price": 79.33
+      },
+      {
+        "quantity": 50,
+        "price": 77.93
+      },
+      {
+        "quantity": 100,
+        "price": 76.47
+      }
+    ]
+  },
+  "309547": {
+    "configurationId": "947123177740333073"
+  },
+  "204206": {
+    "tiers": [
+      {
+        "quantity": 100,
+        "price": 2.38
+      },
+      {
+        "quantity": 250,
+        "price": 2.2
+      },
+      {
+        "quantity": 500,
+        "price": 2.1
+      },
+      {
+        "quantity": 1000,
+        "price": 1.93
+      },
+      {
+        "quantity": 2500,
+        "price": 1.83
+      },
+      {
+        "quantity": 5000,
+        "price": 1.73
+      },
+      {
+        "quantity": 10000,
+        "price": 1.62
+      }
+    ]
+  },
+  "323180": {
+    "tiers": [
+      {
+        "quantity": 25,
+        "price": 14.05
+      },
+      {
+        "quantity": 50,
+        "price": 13.58
+      },
+      {
+        "quantity": 100,
+        "price": 13.15
+      },
+      {
+        "quantity": 250,
+        "price": 12.78
+      },
+      {
+        "quantity": 500,
+        "price": 12.42
+      }
+    ]
+  },
+  "309618": {
+    "configurationId": "947820565224255585"
+  },
+  "204109": {
+    "tiers": [
+      {
+        "quantity": 25,
+        "price": 26.58
+      },
+      {
+        "quantity": 50,
+        "price": 26.08
+      },
+      {
+        "quantity": 100,
+        "price": 25.58
+      },
+      {
+        "quantity": 200,
+        "price": 24.78
+      },
+      {
+        "quantity": 300,
+        "price": 23.98
+      }
+    ]
+  },
+  "339220": {
+    "tiers": [
+      {
+        "quantity": 20,
+        "price": 32.43
+      },
+      {
+        "quantity": 50,
+        "price": 32.07
+      },
+      {
+        "quantity": 100,
+        "price": 31.72
+      },
+      {
+        "quantity": 200,
+        "price": 31.35
+      },
+      {
+        "quantity": 300,
+        "price": 31.02
+      }
+    ]
+  },
+  "345797": {
+    "tiers": [
+      {
+        "quantity": 1,
+        "price": 52.33
+      },
+      {
+        "quantity": 10,
+        "price": 49.75
+      },
+      {
+        "quantity": 30,
+        "price": 48.53
+      },
+      {
+        "quantity": 60,
+        "price": 46.3
+      },
+      {
+        "quantity": 120,
+        "price": 45.27
+      },
+      {
+        "quantity": 360,
+        "price": 44.27
+      }
+    ]
+  },
+  "336522": {
+    "tiers": [
+      {
+        "quantity": 1,
+        "price": 168.33
+      },
+      {
+        "quantity": 8,
+        "price": 166.38
+      },
+      {
+        "quantity": 16,
+        "price": 164.5
+      },
+      {
+        "quantity": 24,
+        "price": 162.65
+      },
+      {
+        "quantity": 48,
+        "price": 160.83
+      }
+    ]
+  },
+  "338399": {
+    "tiers": [
+      {
+        "quantity": 12,
+        "price": 70.65
+      },
+      {
+        "quantity": 24,
+        "price": 69.03
+      },
+      {
+        "quantity": 48,
+        "price": 68.25
+      },
+      {
+        "quantity": 96,
+        "price": 67.48
+      },
+      {
+        "quantity": 192,
+        "price": 66.73
+      }
+    ]
+  },
+  "323721": {
+    "tiers": [
+      {
+        "quantity": 25,
+        "price": 5.35
+      },
+      {
+        "quantity": 50,
+        "price": 5.15
+      },
+      {
+        "quantity": 100,
+        "price": 4.93
+      },
+      {
+        "quantity": 250,
+        "price": 4.7
+      },
+      {
+        "quantity": 500,
+        "price": 4.5
+      }
+    ]
+  },
+  "337205": {
+    "tiers": [
+      {
+        "quantity": 1,
+        "price": 119.22
+      },
+      {
+        "quantity": 5,
+        "price": 117.85
+      },
+      {
+        "quantity": 10,
+        "price": 116.52
+      },
+      {
+        "quantity": 25,
+        "price": 115.22
+      },
+      {
+        "quantity": 50,
+        "price": 113.93
+      }
+    ]
+  },
+  "325899": {
+    "tiers": [
+      {
+        "quantity": 10,
+        "price": 17.6
+      },
+      {
+        "quantity": 25,
+        "price": 17.45
+      },
+      {
+        "quantity": 50,
+        "price": 17.3
+      },
+      {
+        "quantity": 100,
+        "price": 17.15
+      },
+      {
+        "quantity": 250,
+        "price": 16.9
+      },
+      {
+        "quantity": 500,
+        "price": 16.65
+      }
+    ]
+  },
+  "338827": {
+    "tiers": [
+      {
+        "quantity": 1,
+        "price": 116.98
+      },
+      {
+        "quantity": 5,
+        "price": 115.32
+      },
+      {
+        "quantity": 10,
+        "price": 113.82
+      },
+      {
+        "quantity": 25,
+        "price": 111.98
+      },
+      {
+        "quantity": 50,
+        "price": 110.32
+      }
+    ]
+  },
+  "316099": {
+    "tiers": [
+      {
+        "quantity": 25,
+        "price": 13.18
+      },
+      {
+        "quantity": 50,
+        "price": 12.32
+      },
+      {
+        "quantity": 100,
+        "price": 11.55
+      },
+      {
+        "quantity": 250,
+        "price": 11.23
+      },
+      {
+        "quantity": 500,
+        "price": 10.88
+      }
+    ]
+  },
+  "315027": {
+    "configurationId": "1308030963502108733"
+  },
+  "320879": {
+    "tiers": [
+      {
+        "quantity": 25,
+        "price": 14.08
+      },
+      {
+        "quantity": 50,
+        "price": 13.92
+      },
+      {
+        "quantity": 100,
+        "price": 13.75
+      },
+      {
+        "quantity": 250,
+        "price": 13.67
+      },
+      {
+        "quantity": 500,
+        "price": 13.58
+      }
+    ]
+  },
+  "318943": {
+    "tiers": [
+      {
+        "quantity": 100,
+        "price": 10.43
+      },
+      {
+        "quantity": 500,
+        "price": 10.27
+      },
+      {
+        "quantity": 1000,
+        "price": 10.08
+      },
+      {
+        "quantity": 1500,
+        "price": 9.83
+      },
+      {
+        "quantity": 2500,
+        "price": 9.57
+      },
+      {
+        "quantity": 5000,
+        "price": 9.3
+      }
+    ]
+  },
+  "344702": {
+    "tiers": [
+      {
+        "quantity": 25,
+        "price": 4.07
+      },
+      {
+        "quantity": 50,
+        "price": 3.73
+      },
+      {
+        "quantity": 100,
+        "price": 2.98
+      },
+      {
+        "quantity": 250,
+        "price": 2.7
+      },
+      {
+        "quantity": 500,
+        "price": 2.55
+      }
+    ]
+  },
+  "335588": {
+    "tiers": [
+      {
+        "quantity": 6,
+        "price": 6.93
+      },
+      {
+        "quantity": 48,
+        "price": 6.83
+      },
+      {
+        "quantity": 144,
+        "price": 6.55
+      },
+      {
+        "quantity": 288,
+        "price": 6.2
+      },
+      {
+        "quantity": 496,
+        "price": 6.13
+      },
+      {
+        "quantity": 984,
+        "price": 5.72
+      }
+    ]
+  },
+  "344213": {
+    "tiers": [
+      {
+        "quantity": 24,
+        "price": 7.33
+      },
+      {
+        "quantity": 96,
+        "price": 7.17
+      },
+      {
+        "quantity": 144,
+        "price": 6.6
+      },
+      {
+        "quantity": 288,
+        "price": 6.48
+      },
+      {
+        "quantity": 576,
+        "price": 6.42
+      }
+    ]
+  },
+  "325905": {
+    "configurationId": "1172547016471912491"
+  },
+  "324861": {
+    "configurationId": "1198911595355357255"
+  },
+  "339898": {
+    "tiers": [
+      {
+        "quantity": 50,
+        "price": 14.85
+      },
+      {
+        "quantity": 100,
+        "price": 13.95
+      },
+      {
+        "quantity": 250,
+        "price": 13.35
+      },
+      {
+        "quantity": 500,
+        "price": 13.12
+      },
+      {
+        "quantity": 1000,
+        "price": 12.88
+      }
+    ]
+  },
+  "316316": {
+    "tiers": [
+      {
+        "quantity": 25,
+        "price": 15.73
+      },
+      {
+        "quantity": 50,
+        "price": 14.98
+      },
+      {
+        "quantity": 100,
+        "price": 14.53
+      },
+      {
+        "quantity": 250,
+        "price": 14.22
+      }
+    ]
+  },
+  "305959": {
+    "tiers": [
+      {
+        "quantity": 50,
+        "price": 16.83
+      },
+      {
+        "quantity": 100,
+        "price": 15.97
+      },
+      {
+        "quantity": 250,
+        "price": 15.3
+      },
+      {
+        "quantity": 500,
+        "price": 14.05
+      },
+      {
+        "quantity": 1000,
+        "price": 12.87
+      }
+    ]
+  },
+  "321825": {
+    "tiers": [
+      {
+        "quantity": 25,
+        "price": 19.63
+      },
+      {
+        "quantity": 50,
+        "price": 19.07
+      },
+      {
+        "quantity": 100,
+        "price": 18.52
+      },
+      {
+        "quantity": 250,
+        "price": 18.15
+      },
+      {
+        "quantity": 500,
+        "price": 17.78
+      }
+    ]
+  },
+  "325496": {
+    "tiers": [
+      {
+        "quantity": 50,
+        "price": 16.6
+      },
+      {
+        "quantity": 100,
+        "price": 15.07
+      },
+      {
+        "quantity": 250,
+        "price": 14.78
+      },
+      {
+        "quantity": 500,
+        "price": 14.25
+      },
+      {
+        "quantity": 1000,
+        "price": 14.12
+      }
+    ]
+  },
+  "311292": {
+    "tiers": [
+      {
+        "quantity": 50,
+        "price": 13.72
+      }
+    ]
+  },
+  "204880": {
+    "tiers": [
+      {
+        "quantity": 100,
+        "price": 0.472
+      },
+      {
+        "quantity": 500,
+        "price": 0.448
+      },
+      {
+        "quantity": 1000,
+        "price": 0.437
+      },
+      {
+        "quantity": 2500,
+        "price": 0.422
+      },
+      {
+        "quantity": 5000,
+        "price": 0.393
+      }
+    ]
+  },
+  "313685": {
+    "tiers": [
+      {
+        "quantity": 25,
+        "price": 12.383
+      },
+      {
+        "quantity": 100,
+        "price": 12.25
+      },
+      {
+        "quantity": 200,
+        "price": 12.117
+      },
+      {
+        "quantity": 300,
+        "price": 12.05
+      },
+      {
+        "quantity": 500,
+        "price": 11.983
+      }
+    ]
+  },
+  "339753": {
+    "tiers": [
+      {
+        "quantity": 2,
+        "price": 96.87
+      },
+      {
+        "quantity": 12,
+        "price": 95.18
+      },
+      {
+        "quantity": 50,
+        "price": 94.42
+      },
+      {
+        "quantity": 100,
+        "price": 93.65
+      }
+    ]
+  }
+}
