@@ -2,14 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetClose } from '@/components/ui/sheet';
 import {
   ArrowUpRight, Award, Backpack, ChevronDown, ChevronLeft, ChevronRight,
-  Coffee, Flag, Gift, Headphones, PenLine, Search, Shirt, ShoppingBag, Tent,
+  Coffee, Download, Flag, Gift, Headphones, Package, PenLine, Search, ShoppingBag, Tent,
   Trash2, X, Zap
 } from 'lucide-react';
-import products from './products.json';
 import productMedia from './product-media.json';
+import supplierMedia from './supplier-media.json';
 
 import { createMerchClubQuoteClient } from './merch-club-quote.mjs';
-import { catalogPath, categoryUrl, pageUrl, departmentList, departmentSlug, perPage } from './catalog-routes';
+import {
+  bulkPath, bulkTitle, catalogPath, catalogRouteByPath, categoryUrl, departmentList,
+  isOcean, lowestPriceTier, pageUrl, perPage, products, supplierDetails,
+} from './catalog-routes';
 import './catalog.css';
 const quoteKey = 'merch-club-quote-v1';
 const formatNumber = new Intl.NumberFormat('en-US');
@@ -17,21 +20,23 @@ const formatPrice = new Intl.NumberFormat('en-US', {
   style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 3,
 });
 const departmentIcons = {
-  Bags: Backpack, 'Apparel & Accessories': Shirt, 'Headwear & Wearables': Award,
+  Bags: Backpack, 'Headwear & Wearables': Award,
   'Events & Occasions': Tent, 'Electronics & Accessories': Headphones,
   'Office & Daily Use': PenLine, 'Home & Living': Gift, 'Sports & Outdoor': Flag, 'Golf Essentials': Flag,
 };
 const departmentLabels = {
-  'Apparel & Accessories': 'Apparel', 'Headwear & Wearables': 'Headwear',
+  'Headwear & Wearables': 'Headwear',
   'Events & Occasions': 'Events', 'Electronics & Accessories': 'Tech',
   'Office & Daily Use': 'Office', 'Home & Living': 'Home & Living',
   'Sports & Outdoor': 'Sports & Outdoor', 'Golf Essentials': 'Golf',
 };
 const byId = new Map(products.map(product => [product.id, product]));
-const featured = ['331859', '346702', '347074', '335144', '325988', '347192', '345999', '327984'];
+const featured = ['331859', '347074', '335144', '325988', '347192', '345999', '327984'];
 const order = new Map(featured.map((id, index) => [id, index]));
 const featuredSort = (a, b) => (order.get(a.id) ?? 999) - (order.get(b.id) ?? 999);
 const productUrl = product => catalogPath + '/' + product.id;
+const lowestTiers = new Map(products.map(product => [product.id, lowestPriceTier(product)]));
+const sourcePhotos = product => supplierMedia[product.id] ?? supplierDetails[product.id]?.photos ?? [];
 const quantityPrice = (product, quantity) => [...product.tiers].reverse()
   .find(tier => tier.quantity <= quantity);
 const tokenize = text => text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
@@ -70,58 +75,72 @@ function ProductIllustration({ product }) {
   </div>;
 }
 
+function CatalogPhoto({ photo, product, alt, loading }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <ProductIllustration product={product} />;
+  return <img className="product-photo" src={photo.src} loading={loading} width="1024" height="1024"
+    alt={alt} referrerPolicy="no-referrer" onError={() => setFailed(true)} />;
+}
+
 function ProductCard({ product }) {
-  const firstTier = product.tiers[0];
-  const media = productMedia[product.id];
+  const low = lowestTiers.get(product.id);
+  const photo = sourcePhotos(product)[0] ?? productMedia[product.id]?.images[0];
   return <article className="product-card">
     <a href={productUrl(product)}>
       <div className="card-media">
-        {media?.images[0] ? <img src={media.images[0].src} className="product-photo" loading="lazy" width="1024" height="1024" alt="" /> :
+        {photo ? <CatalogPhoto key={photo.src} photo={photo} product={product} loading="lazy" alt="" /> :
           <ProductIllustration product={product} />}
         <span className="card-link-mark"><ArrowUpRight size={20} /></span>
       </div>
       <div className="card-content">
-        <div className="card-meta"><span>{departmentLabels[product.departments[0]] ?? product.departments[0]}</span><span>#{product.sku}</span></div>
+        <div className="card-meta"><span>{isOcean(product) ? 'Ocean freight' : departmentLabels[product.departments[0]] ?? product.departments[0]}</span><span>#{product.sku}</span></div>
         <h3>{product.title}</h3>
-        <p>{firstTier.price > 0 ? <><strong>{formatPrice.format(firstTier.price)}</strong> / unit at {formatNumber.format(firstTier.quantity)}+</> : 'Request pricing'}</p>
+        <p>{low ? <>As low as <strong>{formatPrice.format(low.price)}</strong> / unit at {formatNumber.format(low.quantity)}+</> : 'Request pricing'}</p>
       </div>
     </a>
   </article>;
 }
 
-function Catalog({ startDepartment = '', page = 1 }) {
+function Catalog({ startDepartment = '', page = 1, bulk = false }) {
   const [search, setSearch] = useState('');
   const [department, setDepartment] = useState(startDepartment);
   const [sort, setSort] = useState('featured');
   const [visible, setVisible] = useState(perPage);
   const [offset, setOffset] = useState((page - 1) * perPage);
   const words = tokenize(search);
-  const matches = products.filter(product =>
+  const collection = bulk ? products.filter(isOcean) : products;
+  const matches = collection.filter(product =>
     (!department || product.departments.includes(department)) && words.every(word => searchIndex.get(product.id).includes(word))
   );
-  const firstPrice = product => product.tiers[0].price || Infinity;
-  if (sort === 'price') matches.sort((a, b) => firstPrice(a) - firstPrice(b) || featuredSort(a, b));
+  const lowPrice = product => lowestTiers.get(product.id)?.price ?? Infinity;
+  if (sort === 'price') matches.sort((a, b) => lowPrice(a) - lowPrice(b) || featuredSort(a, b));
   else if (sort === 'name') matches.sort((a, b) => a.title.localeCompare(b.title));
   else if (sort === 'minimum') matches.sort((a, b) => a.tiers[0].quantity - b.tiers[0].quantity || featuredSort(a, b));
   else matches.sort(featuredSort);
 
   return <>
-    {!startDepartment && page === 1 && <section className="hero">
+    {!bulk && !startDepartment && page === 1 && <section className="hero">
       <div className="container hero-inner">
         <div className="hero-copy">
           <p className="eyebrow"><span></span> The Merch Club Catalog</p>
           <h1>Find something<br />worth <em>branding.</em></h1>
-          <p>Apparel, gifts, event gear, and the good stuff in between. Build a shortlist and we’ll handle the details.</p>
+          <p>Custom bags, gifts, event gear, and the good stuff in between. Build a shortlist and we’ll handle the details.</p>
           <a className="button primary" href="#browse">Browse the catalog <ChevronRight size={17} /></a>
         </div>
         <div className="hero-media" aria-hidden="true"></div>
       </div>
     </section>}
+    {!bulk && !startDepartment && page === 1 && <aside className="container bulk-banner">
+      <Package size={26} aria-hidden="true" />
+      <div><h2>{bulkTitle}</h2><p>Planning a big run? Explore merchandise with ocean freight pricing.</p></div>
+      <a className="button secondary" href={bulkPath}>Shop bulk buying <ChevronRight size={17} /></a>
+    </aside>}
     <section id="browse" className="container browse">
-      <div className="browse-title">{startDepartment || page > 1
+      <div className="browse-title">{bulk ? <h1>{bulkTitle}</h1> : startDepartment || page > 1
         ? <h1>{startDepartment ? 'Custom ' + startDepartment : 'Product catalog'}</h1>
         : <h2>Explore products</h2>}
-        <p>{formatNumber.format(products.length)} products to make your own.</p></div>
+        <p>{formatNumber.format(collection.length)} {bulk ? 'products with ocean freight pricing' : 'products to make your own'}.</p></div>
+      {bulk && <p className="bulk-note">Compare quantity breaks. We’ll confirm decoration, freight, and delivery timing with your quote.</p>}
       <div className="searchbar">
         <label className="search-field">
           <Search size={21} aria-hidden="true" />
@@ -131,58 +150,96 @@ function Catalog({ startDepartment = '', page = 1 }) {
         <label className="sort-field">
           <span>Sort by</span>
           <select aria-label="Sort products" value={sort} onChange={event => { setSort(event.target.value); setVisible(perPage); setOffset(0); }}>
-            <option value="featured">Featured</option><option value="price">Unit price</option>
+            <option value="featured">Featured</option><option value="price">Lowest unit price</option>
             <option value="minimum">Lowest minimum</option><option value="name">Name A–Z</option>
           </select>
           <ChevronDown size={17} aria-hidden="true" />
         </label>
       </div>
       <nav className="filters" aria-label="Filter by department">
-        {['', ...departmentList].map(name => <a href={(name ? categoryUrl(name) : catalogPath) + '#browse'} aria-current={department === name ? 'page' : undefined} key={name}
+        {bulk && <a href={catalogPath}>All products</a>}
+        {['', ...departmentList.filter(name => !bulk || collection.some(product => product.departments.includes(name)))].map(name => <a href={(bulk ? bulkPath : name ? categoryUrl(name) : catalogPath) + '#browse'} aria-current={department === name ? 'page' : undefined} key={name}
           onClick={event => {
-            if (!search && sort === 'featured') return;
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (!bulk && !search && sort === 'featured') return;
             event.preventDefault(); setDepartment(name); setVisible(perPage); setOffset(0);
-          }}>{departmentLabels[name] ?? (name || 'All products')}</a>)}
+          }}>{departmentLabels[name] ?? (name || (bulk ? 'All bulk products' : 'All products'))}</a>)}
       </nav>
       <div className="results-meta"><p aria-live="polite">{formatNumber.format(matches.length)} {matches.length === 1 ? 'product' : 'products'}</p><p>USD pricing by quantity</p></div>
       {matches.length ?
         <div className="product-grid">{matches.slice(offset, offset + visible).map(product => <ProductCard key={product.id} product={product} />)}</div> :
-        <div className="empty"><Search size={28} /><h3>No matching products</h3><p>Try a different search or clear the department filter.</p><a className="button secondary" href={catalogPath + '#browse'}>Clear filters</a></div>
+        <div className="empty"><Search size={28} /><h3>No matching products</h3><p>Try a different search or clear the department filter.</p><a className="button secondary" href={(bulk ? bulkPath : catalogPath) + '#browse'}>Clear filters</a></div>
       }
       {matches.length > offset + visible && <div className="load-more"><p>Showing {formatNumber.format(offset + 1)}–{formatNumber.format(offset + visible)} of {formatNumber.format(matches.length)}</p>
         <button type="button" className="button secondary" onClick={() => setVisible(count => count + perPage)}>Show more <ChevronDown size={17} /></button></div>}
-      {!search && sort === 'featured' && <nav aria-label="Catalog pages" className="pagination">
-        {page > 1 && <a href={pageUrl(department, page - 1) + '#browse'}>Previous page</a>}
-        {matches.length > page * perPage && <a href={pageUrl(department, page + 1) + '#browse'}>Next page</a>}
+      {!search && sort === 'featured' && (!bulk || !department) && <nav aria-label="Catalog pages" className="pagination">
+        {page > 1 && <a href={pageUrl(department, page - 1, bulk) + '#browse'}>Previous page</a>}
+        {matches.length > page * perPage && <a href={pageUrl(department, page + 1, bulk) + '#browse'}>Next page</a>}
       </nav>}
     </section>
   </>;
 }
 
 function ProductGallery({ product }) {
-  const media = productMedia[product.id];
+  const mockups = productMedia[product.id];
+  const labels = { studio: 'Studio', detail: 'Detail', context: 'In context' };
+  const photos = sourcePhotos(product).map(image => ({
+    ...image, supplier: true,
+  })).concat((mockups?.images ?? []).map(image => ({
+    src: image.src, label: labels[image.shot], color: mockups.variant, supplier: false,
+  })));
   const [active, setActive] = useState(0);
-  const photo = media?.images[active];
+  const photo = photos[active];
   if (!photo) return <div>
     <div className="detail-media"><ProductIllustration product={product} /></div>
     <p className="illustration-caption">Category illustration</p>
   </div>;
-  const labels = { studio: 'Studio', detail: 'Detail', context: 'In context' };
-  const label = labels[photo.shot];
   return <div>
-    <div className="detail-media"><img className="product-photo" src={photo.src} width="1024" height="1024"
-      alt={product.title + ' in ' + media.variant + ', ' + label.toLowerCase() + ' view'} /></div>
-    <div className="gallery-controls" aria-label="Product images">
-      {media.images.map((image, index) => <button type="button" key={image.shot} onClick={() => setActive(index)} aria-pressed={active === index}>
-        <img width="56" height="56" src={image.src} alt="" loading="lazy" /><span>{labels[image.shot]}</span>
+    <div className="detail-media"><CatalogPhoto key={photo.src} photo={photo} product={product}
+      alt={[product.title, photo.color, photo.label].filter(Boolean).join(' · ')} /></div>
+    {photos.length > 1 && <div className="gallery-controls" aria-label="Product images">
+      {photos.map((image, index) => <button type="button" key={image.src} onClick={() => setActive(index)} aria-pressed={active === index}>
+        <img width="56" height="56" src={image.src} alt="" loading="lazy" referrerPolicy="no-referrer" />
+        <span>{[image.supplier ? image.label : 'Mockup · ' + image.label, image.color].filter(Boolean).join(' · ')}</span>
       </button>)}
-    </div>
-    <p className="illustration-caption">Product visualization for {media.variant}</p>
+    </div>}
+    {!photo.supplier && <p className="illustration-caption">Product visualization for {photo.color}</p>}
+  </div>;
+}
+
+function ProductSpecifications({ details }) {
+  if (!details) return null;
+  const specs = [
+    ['Material', details.material],
+    ['Dimensions', details.dimensions.join(' / ')],
+    ['Colors', details.colors.join(', ')],
+    ['Imprint locations', details.imprintLocations.join(', ')],
+    ['Imprint area', details.imprintSizes.join(' / ')],
+  ].filter(([, value]) => value);
+  return <div className="product-specifications">
+    {(specs.length > 0 || details.decoration.length > 0) && <section aria-labelledby="specs-title">
+      <h2 id="specs-title">Product &amp; imprint details</h2>
+      <dl>
+        {specs.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
+        {details.decoration.length > 0 && <div><dt>Decoration options</dt><dd>
+          <ul>{details.decoration.map(method => <li key={method.name}>{method.name}
+            {method.options.length > 0 && <span> · {method.options.join(', ')}</span>}
+          </li>)}</ul>
+        </dd></div>}
+      </dl>
+    </section>}
+    {details.templates.length > 0 && <section aria-labelledby="templates-title">
+      <h2 id="templates-title">Artwork templates</h2>
+      <ul className="artwork-files">{details.templates.map(template => <li key={template.url}>
+        <a href={template.url} target="_blank" rel="noopener noreferrer"><Download size={16} aria-hidden="true" />{template.name}</a>
+      </li>)}</ul>
+    </section>}
   </div>;
 }
 
 function Product({ product, add }) {
+  const details = supplierDetails[product.id];
+  const low = lowestTiers.get(product.id);
   const minimum = product.tiers[0].quantity;
   const [quantity, setQuantity] = useState(String(minimum));
   const [notes, setNotes] = useState('');
@@ -193,9 +250,10 @@ function Product({ product, add }) {
     <div className="product-layout">
       <ProductGallery product={product} />
       <div className="details">
-        <p className="eyebrow">{departmentLabels[product.departments[0]] ?? product.departments[0]} <span></span> SKU {product.sku}</p>
+        <p className="eyebrow">{isOcean(product) ? 'Ocean freight' : departmentLabels[product.departments[0]] ?? product.departments[0]} <span></span> SKU {product.sku}</p>
         <h1>{product.title}</h1>
-        <p className="detail-description">Tell us how you’d like to make it yours. We’ll confirm product options, stock, decoration, and the delivered price with your quote.</p>
+        {low && <p className="detail-low">As low as <strong>{formatPrice.format(low.price)}</strong> / unit at {formatNumber.format(low.quantity)}+</p>}
+        <p className="detail-description">{details?.description || 'Tell us how you’d like to make it yours. We’ll confirm product options, stock, decoration, and the delivered price with your quote.'}</p>
         <h2>Quantity pricing</h2>
         <table>
           <thead><tr><th scope="col">Quantity</th><th scope="col">Per unit</th></tr></thead>
@@ -213,6 +271,7 @@ function Product({ product, add }) {
           <button className="button primary" type="submit"><ShoppingBag size={17} /> Add to quote bag</button>
           <p className="form-status" aria-live="polite">{status}</p>
         </form>
+        <ProductSpecifications details={details} />
       </div>
     </div>
   </main>;
@@ -277,11 +336,8 @@ export function ProductCatalog({ pathname }) {
   const [items, setItems] = useState([]);
   const [quoteOpen, setQuoteOpen] = useState(false);
   useEffect(() => { setItems(readQuote()); }, []);
-  const route = pathname.match(/^\/products\/([^/]+)\/?$/);
-  const listing = pathname.match(/^\/products(?:\/category\/([a-z0-9-]+))?(?:\/page\/([1-9]\d*))?\/?$/);
-  const startDepartment = listing?.[1] ? departmentList.find(name => departmentSlug(name) === listing[1]) ?? '' : '';
-  const page = Number(listing?.[2] ?? 1);
-  const product = route ? byId.get(route[1]) : null;
+  const route = catalogRouteByPath.get(pathname);
+  const product = byId.get(route?.productId);
   const submitQuote = createMerchClubQuoteClient('https://merchclub.com' + pathname);
 
   function changeItems(update) {
@@ -301,9 +357,8 @@ export function ProductCatalog({ pathname }) {
     <div className="container embedded-quote"><button className="quote-trigger" type="button" onClick={() => setQuoteOpen(true)}>
       <ShoppingBag size={17} /> Quote bag <strong>{items.length}</strong>
     </button></div>
-    {product ? <Product key={product.id} product={product} add={add} /> : route ?
-      <main className="container empty" id="main"><h1>Product unavailable</h1><a className="button secondary" href={catalogPath}>Back to catalog</a></main> :
-      <main id="main"><Catalog startDepartment={startDepartment} page={page} /></main>}
+    {product ? <Product key={product.id} product={product} add={add} /> :
+      <main id="main"><Catalog startDepartment={route?.department} page={route?.page} bulk={route?.bulk} /></main>}
     <QuoteDrawer open={quoteOpen} setOpen={setQuoteOpen} items={items} submitQuote={submitQuote}
       remove={index => changeItems(current => current.filter((_, i) => i !== index))} />
   </div>;

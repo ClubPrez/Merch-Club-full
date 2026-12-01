@@ -1,18 +1,47 @@
-import products from "./products.json";
+import supplierProducts from "./products.json";
+import publicDetails from "./supplier-details.json";
 
 export const catalogPath = "/products";
+export const bulkPath = catalogPath + "/bulk-buying-discounts";
+export const bulkTitle = "Bulk Buying Discounts";
 export const perPage = 24;
+type Product = (typeof supplierProducts)[number];
+type SupplierDetails = {
+  description: string;
+  material: string;
+  dimensions: string[];
+  colors: string[];
+  imprintLocations: string[];
+  imprintSizes: string[];
+  decoration: {name: string; options: string[]}[];
+  templates: {name: string; url: string}[];
+  photos: {src: string; label: string; color: string}[];
+  ocean: boolean;
+};
+export const supplierDetails: Record<string, SupplierDetails | undefined> = publicDetails;
+export const products = supplierProducts.filter(product => !product.departments.includes("Apparel & Accessories"));
+export const isOcean = (product: Product) => supplierDetails[product.id]?.ocean || /\bocean\b/i.test(product.title);
 export const departmentList = [...new Set(products.flatMap(product => product.departments))];
 export const departmentSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 export const categoryUrl = (name: string) => catalogPath + "/category/" + departmentSlug(name);
-export const pageUrl = (name: string, page: number) =>
-  (name ? categoryUrl(name) : catalogPath) + (page > 1 ? "/page/" + page : "");
+export const pageUrl = (name: string, page: number, bulk = false) =>
+  (bulk ? bulkPath : name ? categoryUrl(name) : catalogPath) + (page > 1 ? "/page/" + page : "");
+
+export function lowestPriceTier(product: Product) {
+  return product.tiers.reduce<(typeof product.tiers)[number] | undefined>((lowest, tier) => {
+    if (tier.price <= 0) return lowest;
+    return !lowest || tier.price < lowest.price ? tier : lowest;
+  }, undefined);
+}
 
 interface CatalogRoute {
   path: string;
   title: string;
   description: string;
   department?: string;
+  bulk?: boolean;
+  page?: number;
+  productId?: string;
 }
 
 export const catalogRouteMeta: CatalogRoute[] = [];
@@ -25,17 +54,30 @@ for (const department of ["", ...departmentList]) {
       title: title + (page > 1 ? " · Page " + page : ""),
       description: department
         ? "Browse custom " + department.toLowerCase() + " with quantity pricing. Build a quote with Merch Club."
-        : "Browse custom apparel, bags, gifts, event gear, and other promotional products. Compare quantity pricing and request a Merch Club quote.",
+        : "Browse custom bags, gifts, event gear, and other promotional products. Compare quantity pricing and request a Merch Club quote.",
       department,
+      page,
     });
   }
+}
+const bulkPages = Math.ceil(products.filter(isOcean).length / perPage);
+for (let page = 1; page <= bulkPages; page++) {
+  catalogRouteMeta.push({
+    path: pageUrl("", page, true),
+    title: bulkTitle + (page > 1 ? " · Page " + page : ""),
+    description: "Compare bulk quantity discounts on custom merchandise sourced by ocean freight through Merch Club.",
+    bulk: true,
+    page,
+  });
 }
 for (const product of products) {
   catalogRouteMeta.push({
     path: catalogPath + "/" + product.id,
     title: product.title,
-    description: "Explore quantity pricing for " + product.title + " (SKU " + product.sku + "). Request a custom merchandise quote from Merch Club.",
+    description: supplierDetails[product.id]?.description ||
+      "Explore quantity pricing for " + product.title + " (SKU " + product.sku + "). Request a custom merchandise quote from Merch Club.",
     department: product.departments[0],
+    productId: product.id,
   });
 }
 export const catalogRouteByPath = new Map(catalogRouteMeta.map(route => [route.path, route]));
