@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import tempfile
 from threading import Event
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit, urlunsplit
@@ -146,6 +147,7 @@ def main():
     parser.add_argument("--workers", type=int, default=4, choices=range(1, 7))
     parser.add_argument("--cache", type=Path, default=SITE / ".catalog-media/rivers-public")
     parser.add_argument("--export", action="store_true", help="Export staged records to standard output.")
+    parser.add_argument("--refresh", action="store_true", help="Refresh SKUs already staged.")
     args = parser.parse_args()
     catalog = {}
     for line in args.snapshot.read_text(encoding="utf-8").splitlines():
@@ -176,7 +178,7 @@ def main():
 
     def stage(sku):
         path = record_path(sku)
-        if path.exists():
+        if path.exists() and not args.refresh:
             return sku, "cached"
         if STOP.is_set():
             return sku, "paused"
@@ -193,9 +195,10 @@ def main():
             if len(html) > 1_000_000:
                 return sku, "product page exceeded size limit"
             details = parse_product(html.decode("utf-8"), sku)
-            temporary = path.with_suffix(".tmp")
-            temporary.write_text(json.dumps(details, ensure_ascii=False) + "\n", encoding="utf-8")
-            temporary.replace(path)
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as file:
+                json.dump(details, file, ensure_ascii=False)
+                file.write("\n")
+            Path(file.name).replace(path)
             return sku, "staged"
         except HTTPError as error:
             if error.code in (403, 429):

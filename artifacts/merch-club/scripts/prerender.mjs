@@ -218,6 +218,11 @@ function injectMeta(html, route) {
     html = html.replace(/(<meta property="og:description" content=")[^"]*"/, (_, p) => `${p}${description}"`);
     html = html.replace(/(<meta name="twitter:description" content=")[^"]*"/, (_, p) => `${p}${description}"`);
   }
+  if (meta.image) {
+    const image = escapeHtml(meta.image);
+    html = html.replace(/(<meta property="og:image" content=")[^"]*"/, (_, p) => `${p}${image}"`);
+    html = html.replace(/(<meta name="twitter:image" content=")[^"]*"/, (_, p) => `${p}${image}"`);
+  }
   html = html.replace(/(<link rel="canonical" href=")[^"]*"/, (_, p) => `${p}${canonical}"`);
   html = html.replace(/(<meta property="og:url" content=")[^"]*"/, (_, p) => `${p}${canonical}"`);
 
@@ -296,7 +301,7 @@ async function main() {
     };
   }
   for (const route of catalogRouteMeta) {
-    ROUTE_META[route.path] = { title: route.title + ' | Merch Club', description: route.description };
+    ROUTE_META[route.path] = { title: route.title + ' | Merch Club', description: route.description, image: route.image };
   }
   const ROUTES = Object.keys(ROUTE_META);
 

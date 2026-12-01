@@ -86,7 +86,10 @@ def parse_photos(payload, product_id):
 
 def stage_photos(args):
     products = json.loads((SITE / "src/catalog/products.json").read_text(encoding="utf-8"))
-    sku_by_id = {product["id"]: product["sku"] for product in products}
+    sku_by_id = {
+        product["id"]: product["sku"] for product in products
+        if "Apparel & Accessories" not in product["departments"]
+    }
     ids = list(sku_by_id) if args.all else list(dict.fromkeys(args.ids))
     unknown = sorted(set(ids) - sku_by_id.keys())
     if unknown:

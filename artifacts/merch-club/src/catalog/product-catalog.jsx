@@ -6,12 +6,11 @@ import {
   Trash2, X, Zap
 } from 'lucide-react';
 import productMedia from './product-media.json';
-import supplierMedia from './supplier-media.json';
 
 import { createMerchClubQuoteClient } from './merch-club-quote.mjs';
 import {
   bulkPath, bulkTitle, catalogPath, catalogRouteByPath, categoryUrl, departmentList,
-  isOcean, lowestPriceTier, pageUrl, perPage, products, supplierDetails,
+  isOcean, lowestPriceTier, pageUrl, perPage, products, sourcePhotos, supplierDetails,
 } from './catalog-routes';
 import './catalog.css';
 const quoteKey = 'merch-club-quote-v1';
@@ -36,7 +35,6 @@ const order = new Map(featured.map((id, index) => [id, index]));
 const featuredSort = (a, b) => (order.get(a.id) ?? 999) - (order.get(b.id) ?? 999);
 const productUrl = product => catalogPath + '/' + product.id;
 const lowestTiers = new Map(products.map(product => [product.id, lowestPriceTier(product)]));
-const sourcePhotos = product => supplierMedia[product.id] ?? supplierDetails[product.id]?.photos ?? [];
 const quantityPrice = (product, quantity) => [...product.tiers].reverse()
   .find(tier => tier.quantity <= quantity);
 const tokenize = text => text.toLowerCase().match(/[a-z0-9]+/g) ?? [];

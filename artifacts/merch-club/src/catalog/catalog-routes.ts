@@ -1,5 +1,6 @@
 import supplierProducts from "./products.json";
 import publicDetails from "./supplier-details.json";
+import apiPhotos from "./supplier-media.json";
 
 export const catalogPath = "/products";
 export const bulkPath = catalogPath + "/bulk-buying-discounts";
@@ -19,8 +20,11 @@ type SupplierDetails = {
   ocean: boolean;
 };
 export const supplierDetails: Record<string, SupplierDetails | undefined> = publicDetails;
+const supplierMedia: Record<string, SupplierDetails["photos"] | undefined> = apiPhotos;
+export const sourcePhotos = ({ id }: Product) => supplierMedia[id] ?? supplierDetails[id]?.photos ?? [];
 export const products = supplierProducts.filter(product => !product.departments.includes("Apparel & Accessories"));
-export const isOcean = (product: Product) => supplierDetails[product.id]?.ocean || /\bocean\b/i.test(product.title);
+export const isOcean = (product: Product) =>
+  supplierDetails[product.id]?.ocean ?? /(?:\(\s*ocean\s*\)|\bocean\s*$)/i.test(product.title);
 export const departmentList = [...new Set(products.flatMap(product => product.departments))];
 export const departmentSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 export const categoryUrl = (name: string) => catalogPath + "/category/" + departmentSlug(name);
@@ -38,6 +42,7 @@ interface CatalogRoute {
   path: string;
   title: string;
   description: string;
+  image?: string;
   department?: string;
   bulk?: boolean;
   page?: number;
@@ -76,6 +81,7 @@ for (const product of products) {
     title: product.title,
     description: supplierDetails[product.id]?.description ||
       "Explore quantity pricing for " + product.title + " (SKU " + product.sku + "). Request a custom merchandise quote from Merch Club.",
+    image: sourcePhotos(product)[0]?.src,
     department: product.departments[0],
     productId: product.id,
   });
