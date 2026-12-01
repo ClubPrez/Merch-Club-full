@@ -41,6 +41,7 @@ const Terms = page("terms");
 const Accessibility = page("accessibility");
 const SizeBreakdown = page("size-breakdown");
 const InstantQuote = page("instant-quote");
+const Products = page("products");
 const HologicShowroom = page("showroom-hologic");
 const HologicQuarterZip = page("showroom-hologic-quarter-zip");
 const HologicProduct = page("showroom-hologic-product");
@@ -94,6 +95,11 @@ function Router() {
       <Route path="/case-studies/:slug" component={CaseStudy} />
 
       <Route path="/tools/size-breakdown" component={SizeBreakdown} />
+      <Route path="/products" component={Products} />
+      <Route path="/products/page/:page" component={Products} />
+      <Route path="/products/category/:department/page/:page" component={Products} />
+      <Route path="/products/category/:department" component={Products} />
+      <Route path="/products/:sku" component={Products} />
       <Route path="/tools/size-breakdown/"><Redirect to="/tools/size-breakdown" /></Route>
 
       <Route path="/instant-quote" component={InstantQuote} />

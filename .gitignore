@@ -47,6 +47,7 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+**/.catalog-media/
 
 # Large client source presentation; the showroom uses optimized page images.
 /attached_assets/ChampionsClub_2027_HOLOGIC_*.pdf

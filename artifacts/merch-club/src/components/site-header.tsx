@@ -13,6 +13,7 @@ const NAV_LINKS: { label: string; href: string; xlOnly?: boolean }[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
+  { label: "Products", href: "/products" },
   { label: "Learning Center", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];

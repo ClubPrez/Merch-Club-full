@@ -284,7 +284,7 @@ async function main() {
     process.exit(1);
   }
 
-  const { render, blogRouteMeta } = await import(serverEntry);
+  const { render, blogRouteMeta, catalogRouteMeta } = await import(serverEntry);
   const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 
   // Register one route per blog post using the dataset exported from the SSR
@@ -294,6 +294,9 @@ async function main() {
       title: `${post.title} | Merch Club`,
       description: post.excerpt,
     };
+  }
+  for (const route of catalogRouteMeta) {
+    ROUTE_META[route.path] = { title: route.title + ' | Merch Club', description: route.description };
   }
   const ROUTES = Object.keys(ROUTE_META);
 
@@ -345,6 +348,10 @@ async function main() {
   }
 
   console.log(`\nDone — ${rendered}/${ROUTES.length} routes prerendered.`);
+  const sitemapPath = path.join(DIST, 'sitemap.xml');
+  const sitemap = fs.readFileSync(sitemapPath, 'utf8');
+  const catalogEntries = catalogRouteMeta.map(route => `  <url><loc>${BASE_URL}${route.path}</loc></url>`).join('\n');
+  fs.writeFileSync(sitemapPath, sitemap.replace('</urlset>', () => catalogEntries + '\n</urlset>'), 'utf8');
 
   // Fail the build if ANY route produced empty content. Shipping a template-only
   // file would re-introduce the empty <div id="root"></div> in production with a

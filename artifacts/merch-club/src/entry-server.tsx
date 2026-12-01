@@ -2,6 +2,7 @@ import { renderToString } from "react-dom/server";
 import App from "./App";
 import { resetSSRJsonLd, getSSRJsonLd } from "./lib/ssr-jsonld";
 import { blogPosts } from "./pages/blog";
+export { catalogRouteMeta } from "./catalog/catalog-routes";
 
 // Exposed to scripts/prerender.mjs so it can generate one prerendered file per
 // blog post (title/description for <head>) without duplicating the blog dataset.
