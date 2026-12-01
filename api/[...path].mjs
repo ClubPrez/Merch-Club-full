@@ -12,6 +12,9 @@
 // capture preserves the requested API path if Vercel passes the rewritten
 // function URL to Express instead of the original URL.
 import app from "../artifacts/api-server/dist/vercel/serverless.mjs";
+import * as catalogRuntime from "../artifacts/api-server/dist/catalog-runtime/index.mjs";
+
+app.set("catalogRuntime", catalogRuntime);
 
 export default function handler(req, res) {
   if (req.url?.includes("__mc_api_path=")) {

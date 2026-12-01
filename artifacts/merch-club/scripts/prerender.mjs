@@ -440,6 +440,18 @@ async function main() {
   } catch (err) {
     console.warn('  ⚠  404.html — render threw:', err.message);
   }
+  // Exact module imports keep Vercel's function package limited to the renderer
+  // and two strings, without tracing the storefront's entire image directory.
+  const runtimeDir = path.join(ROOT, '..', 'api-server', 'dist', 'catalog-runtime');
+  fs.mkdirSync(runtimeDir, { recursive: true });
+  fs.copyFileSync(path.join(SERVER_DIST, 'entry-server.js'), path.join(runtimeDir, 'renderer.mjs'));
+  fs.writeFileSync(path.join(runtimeDir, 'index.mjs'), [
+    'export { render, catalogRouteMeta, catalogVisiblePaths } from "./renderer.mjs";',
+    'export const template = ' + JSON.stringify(template) + ';',
+    'export const sitemap = ' + JSON.stringify(fs.readFileSync(sitemapPath, 'utf8')) + ';',
+  ].join('\n'), 'utf8');
+  console.log('  ✓  Catalog runtime packaged');
+
 }
 
 main().catch((err) => {

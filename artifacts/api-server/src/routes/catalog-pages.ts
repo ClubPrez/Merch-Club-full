@@ -1,13 +1,9 @@
-import { Router } from "express";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { Router, type Request } from "express";
 import { load } from "cheerio";
 import { readReviewStates } from "../lib/catalog-review";
 import { logger } from "../lib/logger";
 
 const router = Router();
-const publicDir = path.join(process.cwd(), "artifacts/merch-club/dist/public");
 type RouteMeta = {
   path: string;
   title: string;
@@ -16,6 +12,8 @@ type RouteMeta = {
   productId?: string;
 };
 type Renderer = {
+  template: string;
+  sitemap: string;
   render: (
     url: string,
     hiddenIds?: string[],
@@ -23,19 +21,10 @@ type Renderer = {
   catalogRouteMeta: RouteMeta[];
   catalogVisiblePaths: (hiddenIds: string[]) => string[];
 };
-let renderer: Promise<Renderer> | undefined;
-let template: Promise<string> | undefined;
-
-function getRenderer() {
-  renderer ??= import(
-    pathToFileURL(
-      path.join(
-        process.cwd(),
-        "artifacts/merch-club/dist/server/entry-server.js",
-      ),
-    ).href
-  );
-  return renderer!;
+function getRenderer(req: Request): Renderer {
+  const runtime = req.app.get("catalogRuntime");
+  if (!runtime) throw new Error("Catalog runtime is unavailable.");
+  return runtime;
 }
 
 router.get("/catalog/visibility", async (_req, res) => {
@@ -63,7 +52,7 @@ router.get("/catalog/page", async (req, res) => {
       typeof req.query.catalogPath === "string"
         ? req.query.catalogPath.replace(/\/$/, "")
         : "/products";
-    const server = await getRenderer();
+    const server = getRenderer(req);
     const meta = server.catalogRouteMeta.find(
       (route) => route.path === pathname,
     );
@@ -74,8 +63,7 @@ router.get("/catalog/page", async (req, res) => {
       meta && (hidden || visible) ? pathname : "/__not_found__";
     const { html, jsonLd } = server.render(renderPath, hiddenIds);
     if (!html) throw new Error("Catalog rendering failed.");
-    template ??= readFile(path.join(publicDir, "index.html"), "utf8");
-    const $ = load(await template);
+    const $ = load(server.template);
     $("#root").html(
       html.replace(/<link rel="preload" as="image"[^>]*\/>/g, ""),
     );
@@ -134,19 +122,16 @@ router.get("/catalog/page", async (req, res) => {
   }
 });
 
-router.get("/catalog/sitemap", async (_req, res) => {
+router.get("/catalog/sitemap", async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   try {
     const states = await readReviewStates();
     const hiddenIds = Object.keys(states).filter(
       (id) => states[id] === "hidden",
     );
-    const server = await getRenderer();
+    const server = getRenderer(req);
     const visible = new Set(server.catalogVisiblePaths(hiddenIds));
-    const $ = load(
-      await readFile(path.join(publicDir, "sitemap.xml"), "utf8"),
-      { xml: true },
-    );
+    const $ = load(server.sitemap, { xml: true });
     $("url").each((_index, el) => {
       const loc = $(el).find("loc").text().replace("https://merchclub.com", "");
       if (loc.startsWith("/products") && !visible.has(loc)) $(el).remove();

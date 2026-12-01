@@ -5,7 +5,7 @@
   "outputDirectory": "artifacts/merch-club/dist/public",
   "framework": null,
   "functions": {
-    "api/[...path].mjs": { "maxDuration": 30, "memory": 1024, "includeFiles": "artifacts/merch-club/dist/{server/**,public/index.html,public/sitemap.xml}" }
+    "api/[...path].mjs": { "maxDuration": 30, "memory": 1024 }
   },
   "routes": [
     { "src": "/admin/.*", "headers": { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" }, "continue": true },
