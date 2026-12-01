@@ -459,7 +459,7 @@ function Product({ product, add }) {
             <label>Delivery ZIP<input onInvalid={event => { event.currentTarget.closest('details').open = true; }} value={zip} onChange={event => setZip(event.target.value)} pattern="[0-9]{5}(-[0-9]{4})?" inputMode="numeric" autoComplete="postal-code" maxLength="10" /></label>
             <label>Artwork or project notes<textarea value={notes} maxLength={300} rows="2" placeholder="Logo placement, in-hand date, or special requests" onChange={event => setNotes(event.target.value)} /></label>
           </details>
-          <button className="pdp-submit" type="submit"><ShoppingBag size={18} aria-hidden="true" />Add to quote bag<ArrowRight size={18} aria-hidden="true" /></button>
+          <button className="button primary pdp-submit" type="submit"><ShoppingBag size={18} aria-hidden="true" />Add to quote bag<ArrowRight size={18} aria-hidden="true" /></button>
           <div className="pdp-service"><p><BadgeCheck size={17} />You approve the artwork before production.</p>
             {freeShippingIds.has(product.id) && <p><Truck size={17} />Eligible for free standard shipping. We’ll check your destination.</p>}
           </div>
@@ -516,7 +516,7 @@ function QuoteDrawer({ open, setOpen, items, remove, submitQuote, opener }) {
               <p aria-live="polite">{submission.status === 'sent' ? 'We received your request.' + (submission.reference ? ' Reference ' + submission.reference + '.' : '') :
                 submission.status === 'error' ? 'The request could not be sent. Try again or open the email draft below.' : ''}</p>
             </form>}
-            <a className="button primary" href={email}>Open email draft <ArrowUpRight size={17} /></a>
+            <a className={submitQuote ? "button secondary" : "button primary"} href={email}>Open email draft <ArrowUpRight size={17} /></a>
             <button className="button secondary" type="button" onClick={async () => {
               try { await navigator.clipboard.writeText(body); setCopied('Quote details copied.'); }
               catch { setCopied('Copy is unavailable. Open the email draft or select the text below.'); }
