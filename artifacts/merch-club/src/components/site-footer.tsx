@@ -127,7 +127,7 @@ export function SiteFooter() {
                   placeholder="Your email"
                   required
                   disabled={status === "loading"}
-                  className="flex-1 bg-[#1a1a1a] border border-white/10 rounded-full px-4 py-2.5 text-sm text-white placeholder-[#555] focus:outline-none focus:border-white/30 transition-colors disabled:opacity-50"
+                  className="min-w-0 flex-1 bg-[#1a1a1a] border border-white/10 rounded-full px-4 py-2.5 text-sm text-white placeholder-[#555] focus:outline-none focus:border-white/30 transition-colors disabled:opacity-50"
                 />
                 <button
                   type="submit"

@@ -52,7 +52,7 @@ export function SiteHeader({ onStartProject, onOpenSearch }: Props) {
           <Link href="/" className="shrink-0">
             <img src={logoSrc} alt="Merch Club" className="h-7 xl:h-8 w-auto object-contain invert shrink-0" />
           </Link>
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-7 text-[11px] xl:text-xs font-bold uppercase tracking-widest whitespace-nowrap">
+          <nav className="hidden xl:flex items-center gap-4 xl:gap-7 text-[11px] xl:text-xs font-bold uppercase tracking-widest whitespace-nowrap">
             {NAV_LINKS.slice(0, 3).map((link) => {
               const cls = link.xlOnly ? "hidden xl:inline-flex" : "";
               return isActive(link.href) ? (
@@ -91,7 +91,7 @@ export function SiteHeader({ onStartProject, onOpenSearch }: Props) {
             +1 531-777-0347
           </a>
           {onOpenSearch && (
-            <button onClick={onOpenSearch} aria-label="Search" className="hidden lg:flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 hover:bg-white/15 transition-colors cursor-pointer">
+            <button onClick={onOpenSearch} aria-label="Search" className="hidden xl:flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 hover:bg-white/15 transition-colors cursor-pointer">
               <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
               </svg>
@@ -100,7 +100,7 @@ export function SiteHeader({ onStartProject, onOpenSearch }: Props) {
           )}
           <button
             onClick={onStartProject}
-            className="hidden lg:inline-flex items-center gap-2 bg-white text-black text-[11px] xl:text-xs font-bold uppercase tracking-widest px-4 xl:px-5 py-2.5 rounded-full hover:bg-gray-200 transition-colors whitespace-nowrap"
+            className="hidden xl:inline-flex items-center gap-2 bg-white text-black text-[11px] xl:text-xs font-bold uppercase tracking-widest px-4 xl:px-5 py-2.5 rounded-full hover:bg-gray-200 transition-colors whitespace-nowrap"
           >
             Start a Project
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
@@ -110,7 +110,7 @@ export function SiteHeader({ onStartProject, onOpenSearch }: Props) {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
-            className="lg:hidden w-10 h-10 rounded-full bg-white flex items-center justify-center"
+            className="xl:hidden w-10 h-10 rounded-full bg-white flex items-center justify-center"
           >
             <svg className="w-5 h-5 text-black" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
               {mobileMenuOpen
@@ -122,7 +122,7 @@ export function SiteHeader({ onStartProject, onOpenSearch }: Props) {
       </header>
 
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed top-[var(--mc-header-h,64px)] left-0 right-0 bottom-0 z-30 bg-[#0a0a0a] border-t border-white/10 flex flex-col overflow-y-auto">
+        <div className="xl:hidden fixed top-[var(--mc-header-h,64px)] left-0 right-0 bottom-0 z-30 bg-[#0a0a0a] border-t border-white/10 flex flex-col overflow-y-auto">
           <div className="flex-1 flex flex-col px-6 pt-8 pb-6">
             <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/40 mb-5">Menu</span>
             <nav className="flex flex-col">

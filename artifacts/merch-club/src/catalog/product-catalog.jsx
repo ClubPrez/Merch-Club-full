@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetClose } from '@/components/ui/sheet';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import {
   ArrowUpRight, Award, Backpack, ChevronDown, ChevronLeft, ChevronRight,
   Coffee, Download, Flag, Gift, Headphones, Package, PenLine, Search, ShoppingBag, Tent,
@@ -10,7 +11,7 @@ import productMedia from './product-media.json';
 import { createMerchClubQuoteClient } from './merch-club-quote.mjs';
 import { estimateItem } from './catalog-estimate.mjs';
 import {
-  bulkPath, bulkTitle, catalogPath, catalogRouteByPath, categoryGroups, categoryUrl, departmentList,
+  bulkPath, bulkTitle, catalogPath, catalogRouteByPath, categoryGroups, categoryPhoto, categoryUrl, departmentList,
   freeShippingIds, isOcean, lowestPriceTier, pageUrl, perPage, products, sourcePhotos, supplierDetails,
 } from './catalog-routes';
 import './catalog.css';
@@ -96,7 +97,6 @@ function ProductCard({ product }) {
       <div className="card-media">
         {photo ? <CatalogPhoto key={photo.src} photo={photo} product={product} loading="lazy" alt="" /> :
           <ProductIllustration product={product} />}
-        <span className="card-link-mark"><ArrowUpRight size={20} /></span>
       </div>
       <div className="card-content">
         <div className="card-meta"><span>{isOcean(product) ? 'Ocean freight' : departmentLabels[product.departments[0]] ?? product.departments[0]}</span><span>#{product.sku}</span></div>
@@ -106,6 +106,54 @@ function ProductCard({ product }) {
       </div>
     </a>
   </article>;
+}
+
+// Photo category carousel adapted from Shadcnblocks product-categories22.
+// Compact, white thumbnails match the supplier catalog browsing pattern.
+function CategoryPhotoNavigation({ department, subcategory }) {
+  const [api, setApi] = useState();
+  const group = categoryGroups.find(group => group.name === department);
+  const categories = group ? [
+    { name: 'Shop all', href: categoryUrl(group.name), imageName: group.name,
+      productIds: [...new Set(group.children.flatMap(child => child.productIds))], current: !subcategory },
+    ...group.children.map(child => ({ ...child, href: categoryUrl(group.name, child.name), current: child.name === subcategory })),
+  ] : categoryGroups.map(group => ({
+    name: group.name, href: categoryUrl(group.name),
+    productIds: [...new Set(group.children.flatMap(child => child.productIds))],
+  }));
+  const selected = categories.findIndex(category => category.current);
+  useEffect(() => {
+    if (!api || selected < 0) return;
+    const showSelected = () => {
+      const slide = api.slideNodes()[selected]?.getBoundingClientRect();
+      const viewport = api.rootNode().getBoundingClientRect();
+      if (slide && (slide.left < viewport.left - 1 || slide.right > viewport.right + 1)) api.scrollTo(selected, true);
+    };
+    showSelected();
+    api.on('reInit', showSelected);
+    return () => { api.off('reInit', showSelected); };
+  }, [api, selected]);
+  return <nav className="category-photos" aria-label={group ? group.name + ' subcategories' : 'Shop departments'}>
+    <Carousel opts={{ align: 'start', containScroll: 'trimSnaps', slidesToScroll: 1 }}
+      setApi={setApi} className="category-carousel" aria-label="Browse categories by photo">
+      <CarouselContent className="category-photo-track">
+        {categories.map(category => {
+          const image = categoryPhoto(category.imageName || category.name, category.productIds);
+          return <CarouselItem key={category.href} className="category-photo-slide">
+            <a href={category.href} className="category-photo-link" aria-current={category.current ? 'page' : undefined}>
+              <span className="category-photo-frame">
+                {image && <img src={photoSource(image.photo.src, 192)} width="96" height="96" alt=""
+                  loading="lazy" decoding="async" referrerPolicy="no-referrer" />}
+              </span>
+              <span className="category-photo-name">{category.name}</span>
+            </a>
+          </CarouselItem>;
+        })}
+      </CarouselContent>
+      <CarouselPrevious className="category-photo-prev" aria-label="Previous categories" />
+      <CarouselNext className="category-photo-next" aria-label="Next categories" />
+    </Carousel>
+  </nav>;
 }
 
 // Category sidebar and mobile Sheet adapted from Shadcnblocks product-list20.
@@ -168,6 +216,7 @@ function Catalog({ startDepartment = '', subcategory = '', page = 1, bulk = fals
         : <h2>Explore products</h2>}
         <p>{formatNumber.format(collection.length)} {bulk ? 'products with ocean freight pricing' : 'products to make your own'}.</p></div>
       {bulk && <p className="bulk-note">Compare quantity breaks. We’ll confirm decoration, freight, and delivery timing with your quote.</p>}
+      <CategoryPhotoNavigation department={startDepartment} subcategory={subcategory} />
       <div className="store-layout">
       <aside className="store-sidebar"><CategoryNavigation department={startDepartment} subcategory={subcategory} bulk={bulk} /></aside>
       <div className="store-results">

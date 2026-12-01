@@ -26,6 +26,24 @@ export const supplierDetails: Record<string, SupplierDetails | undefined> = publ
 const supplierMedia: Record<string, SupplierDetails["photos"] | undefined> = apiPhotos;
 export const sourcePhotos = ({ id }: Product) => supplierMedia[id] ?? supplierDetails[id]?.photos ?? [];
 export const products = supplierProducts.filter(product => !product.departments.includes("Apparel & Accessories"));
+// Representative items from each collection keep category thumbnails tied to real supplier photos.
+const categoryPhotoProducts: Record<string, string> = {
+  Bags: "331859", "Headwear & Wearables": "121027", "Events & Occasions": "202310",
+  "Electronics & Accessories": "300130", "Office & Daily Use": "120082",
+  "Home & Living": "202143", "Sports & Outdoor": "343449", "Golf Essentials": "322520",
+  "Luggage & Suitcases": "330007", Coolers: "203213", "Shoulder & Crossbody Bags": "331859",
+  "Bandanas & Headbands": "300266", "Banner Stands": "202431", "Beach Chairs": "326767",
+};
+export function categoryPhoto(name: string, productIds: string[]) {
+  const preferred = categoryPhotoProducts[name];
+  const candidates = [preferred, ...productIds].filter(Boolean);
+  for (const id of candidates) {
+    const product = products.find(item => item.id === id && productIds.includes(id));
+    const photo = product && sourcePhotos(product)[0];
+    if (photo && product) return { photo, product };
+  }
+  return undefined;
+}
 export const isOcean = (product: Product) =>
   supplierDetails[product.id]?.ocean ?? /(?:\(\s*ocean\s*\)|\bocean\s*$)/i.test(product.title);
 export const departmentList = [...new Set(products.flatMap(product => product.departments))];
