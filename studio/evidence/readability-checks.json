@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "Category sidebar starts collapsed",
+    "Desktop yard sign page, real source image and one H1",
+    "Real public supplier price refresh and bundle/sides/quantity validation",
+    "Artwork and request UI protocol passed using fixtures, no external email sent",
+    "Mobile yard sign configurator and project form fit 390px",
+    "Exact variant links restore selection and quantity",
+    "Trade Show search, sort and 24-item grid",
+    "Category, pagination and event product routes",
+    "Mobile Trade Show collection fits 390px"
+  ],
+  "errors": [],
+  "method": "Local production bundles, empty review-storage fixture, real supplier images fetched through environment network proxy, real public supplier price refresh, mocked message/upload delivery",
+  "screenshots": [
+    "readability-desktop.png",
+    "readability-mobile.png"
+  ]
+}

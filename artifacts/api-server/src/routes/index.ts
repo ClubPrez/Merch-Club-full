@@ -11,6 +11,7 @@ import catalogEstimateRouter from "./catalog-estimate";
 import catalogReviewRouter from "./catalog-review";
 import catalogPagesRouter from "./catalog-pages";
 import printRouter from "./print";
+import printDiscoveryRouter from "./print-discovery";
 
 const router: IRouter = Router();
 
@@ -26,5 +27,6 @@ router.use(catalogEstimateRouter);
 router.use(catalogReviewRouter);
 router.use(catalogPagesRouter);
 router.use(printRouter);
+router.use(printDiscoveryRouter);
 
 export default router;

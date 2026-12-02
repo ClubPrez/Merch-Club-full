@@ -23,7 +23,9 @@ export function priceConfiguration(product: PrintProduct, variant: PrintVariant,
   const handle = size ? `yard-sign-and-h-stake-${size[1]}-x-${size[2]}` : '';
   const bundle = printProducts.find(p => p.handle === handle);
   const match = bundle?.variants.find(v => v.fixedQuantity && v.packSize === quantity && v.values[1] === variant.values[1] && v.available && (v.sellingPackCents ?? 0) > 0);
-  return bundle && match ? { product: bundle, variant: match } : { product, variant };
+  const originalTotal = variant.sellingPackCents === null ? Infinity : variant.sellingPackCents * quantity / variant.packSize;
+  const bundleTotal = match?.sellingPackCents ?? Infinity;
+  return bundle && match && bundleTotal < originalTotal ? { product: bundle, variant: match } : { product, variant };
 }
 export const printRouteMeta = [
   { path: '/yard-signs', title: 'Custom Yard Signs & H-Stakes', description: 'Custom yard signs for local businesses, franchises, real estate and campaigns. Compare sizes, printing options and quantity pricing with Merch Club.', image: printProducts.find(p => p.handle === 'yard-sign-and-h-stake-1')?.images[0]?.src },

@@ -3,6 +3,7 @@ import { rateLimit } from '../lib/rate-limit';
 import { checkedQuantity, dollarsToCents, sellingProductCents, sellingShippingCents } from '../lib/print-pricing';
 import catalog from '../../../merch-club/src/print/catalog.json';
 import { priceConfiguration } from '../../../merch-club/src/print/catalog';
+import { productionGuidance } from '../../../merch-club/src/print/artwork';
 
 const router = Router();
 const limit = rateLimit({ windowMs: 60_000, max: 20, message: 'Please wait a moment before updating your estimate.' });
@@ -69,11 +70,15 @@ router.post('/print/quote', limit, async (req, res) => {
     if (costCents === null || costCents <= 0) throw new Error('Please request a project quote for this configuration.');
     const subtotalCents = sellingProductCents(costCents);
     const shippingCents = sellingShippingCents(shippingCostCents);
+    const publishedProduction = productionGuidance(product);
     res.json({
       handle: product.handle, variantId: variant.id, quantity, subtotalCents,
       unitCents: subtotalCents / quantity, shippingCents,
       totalBeforeTaxCents: shippingCents === null ? null : subtotalCents + shippingCents,
-      productionTime, source, estimated: true, currency: 'USD', quotedAt: new Date().toISOString(),
+      productionTime: productionTime || publishedProduction.estimate, productionStatus: productionTime ? 'supplier_quote' : publishedProduction.status,
+      productionStartsAfter: 'artwork_approval', transitIncluded: false,
+      shippingMessage: shippingCents === null ? 'A destination-specific shipping quote is required before payment.' : 'Estimated for the requested destination.',
+      source, estimated: true, currency: 'USD', quotedAt: new Date().toISOString(),
       shippingStatus: shippingCents === null ? 'pending' : 'estimated',
     });
   } catch {

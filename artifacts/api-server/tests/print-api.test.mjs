@@ -48,6 +48,10 @@ test('bulk sign pricing selects the exact size, decoration and bundle quantity',
   assert.equal(r.body.subtotalCents, 4833);
   assert.match(supplierCalls.at(-1).url, /yard-sign-and-h-stake-24-x-18\.json$/);
 });
+test('a quantity listing never replaces a cheaper matching sheet configuration', async () => {
+  const r = await quote({ quantity: 10 });
+  assert.equal(r.status, 200); assert.equal(r.body.subtotalCents, 4833);
+});
 test('invalid quantities, products and ZIP codes never reach the supplier', async () => {
   const start = supplierCalls.length;
   for (const body of [{ quantity: 21 }, { quantity: 0 }, { quantity: -10 }, { quantity: 0.5 }, { handle: 'https://example.com' }, { variantId: 'wrong' }, { zip: 'bad zip' }]) assert.equal((await quote(body)).status, 400);

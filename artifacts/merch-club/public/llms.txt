@@ -34,6 +34,17 @@ Structured branded merchandise programs covering:
 - [Learning Center](https://merchclub.com/blog): Strategy and operations articles
 - [Contact](https://merchclub.com/contact): Project inquiries, partnerships, press, and careers
 
+## Print Store and Agent Discovery
+
+- [Custom Yard Signs](https://merchclub.com/yard-signs): Sizes, sides, stakes, quantity pricing and artwork handoff.
+- [Trade Show](https://merchclub.com/trade-show): Event displays, booth kits, table covers, tents, flags and print.
+- [Print API description](https://merchclub.com/api/print/openapi.json): Public product search, exact variant lookup, artwork specifications and estimated quotes.
+- [Current print catalog](https://merchclub.com/api/print/products): Search with q, filter by section=yard-signs or section=trade-show, and paginate with page.
+
+Each product has stable product and variant IDs. Its details response links to a selected-variant artwork manifest. Template folders are marked as collections. A template is not certified for a selected variant until confirmed. Unknown bleed, artboard dimensions, DPI, production timing and shipping remain unknown. Never infer a guaranteed ship date or print-ready status from a generated preview.
+
+Catalog prices are estimates. Recheck the exact variant and quantity through the quote endpoint. Final shipping, artwork and payment are confirmed by the Merch Club team. These public endpoints do not place orders, take payment, approve proofs or expose supplier account costs. Product feeds and published API descriptions do not by themselves register a ChatGPT integration.
+
 ## Industries Served
 
 - [Healthcare](https://merchclub.com/industries/healthcare): Hospitals, healthcare networks, specialty clinics, and medical organizations. Programs for nurses week, donor appreciation, recruiting, hospital-wide rebrands, and clinical apparel.

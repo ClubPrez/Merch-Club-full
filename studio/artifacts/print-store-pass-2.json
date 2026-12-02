@@ -1,0 +1,37 @@
+{
+  "scope": "Readability, collapsed navigation, delivery presentation, artwork discovery and variant SEO",
+  "changes": [
+    "Category trees and product specification panels start collapsed",
+    "16px product body and inputs, 15px options, 13px supporting text",
+    "Dedicated shipping and production panel with explicit unknowns",
+    "Configuration-specific artwork JSON, public product lookup and OpenAPI document",
+    "ProductGroup markup and restorable variant URLs",
+    "Conditional Chicago yard-sign rush copy"
+  ],
+  "sources": {
+    "supplier": "User supplied Soardist current account guides and feature release text, plus official public yard sign pages",
+    "openai": "https://developers.openai.com/commerce/guides/build-a-plugin",
+    "google": "https://developers.google.com/search/docs/appearance/structured-data/product-variants"
+  },
+  "template_inventory": {
+    "products_with_resources": 298,
+    "resource_links": 706,
+    "imported_products": 485,
+    "mapping_status": "Variant-specific source resources require verification. Missing artboard, bleed and DPI remain null."
+  },
+  "integration_status": {
+    "public_prices": "Connected and tested in prior pass",
+    "shipping_rates": "Live account key and shipping endpoint contract required",
+    "production": "Published guidance where available, live quote field when returned",
+    "customer_MCP": "Public REST tools and schema are implemented. Formal MCP registration is pending.",
+    "upstream_MCP": "Soardist lists https://www.soardistusa.com/api/mcp/shop for its trade-account Claude connector.",
+    "designer_and_preflight": "Account features confirmed by supplied guides. Embed/API access not tested."
+  },
+  "checks": {
+    "api_tests": "11 passed",
+    "types": "passed",
+    "build": "2060/2060 routes prerendered",
+    "browser": "readability-checks.json, desktop 1440px and mobile 390px, zero page errors",
+    "limits": "Review storage and message delivery use fixtures. Real public supplier price refresh was exercised. Live account rates, design widget and supplier orders remain unverified."
+  }
+}

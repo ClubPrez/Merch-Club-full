@@ -170,7 +170,7 @@ function CategoryNavigation({ department, subcategory, bulk }) {
   return <nav className="category-tree" aria-label="Product categories">
     <a className="category-overview" href={catalogPath}>All products</a>
     <a className="category-overview" href={bulkPath} aria-current={bulk ? 'page' : undefined}>{bulkTitle}</a>
-    {categoryGroups.map(group => <details key={group.name} open={department === group.name || !department}>
+    {categoryGroups.map(group => <details key={group.name}>
       <summary>{group.name}<ChevronDown size={15} /></summary>
       <a href={categoryUrl(group.name)} aria-current={department === group.name && !subcategory ? 'page' : undefined}>All {group.name.toLowerCase()}</a>
       {group.children.map(child => <a key={child.name} href={categoryUrl(group.name, child.name)}

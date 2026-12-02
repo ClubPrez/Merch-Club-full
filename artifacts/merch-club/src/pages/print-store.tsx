@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'wouter';
+import { Link, useLocation, useSearch } from 'wouter';
 import { ArrowRight, Check, ChevronLeft, ChevronRight, FileCheck2, MapPin, PackageCheck, Search, ShieldCheck, Truck, Upload } from 'lucide-react';
 import SEO from '@/components/seo';
 import { SiteHeader } from '@/components/site-header';
@@ -10,6 +10,7 @@ import '@/catalog/catalog.css';
 import '@/print/print-store.css';
 import NotFound from './not-found';
 import { CatalogVisibility } from '@/catalog/catalog-visibility';
+import { productionGuidance, productStructuredData, isPrintedYardSign } from '@/print/artwork';
 
 function usePrintProducts() {
   const { hiddenIds } = useContext(CatalogVisibility);
@@ -39,6 +40,7 @@ function ProductCard({ product }: { product: PrintProduct }) {
 
 function Configurator({ product, titleAs = 'h1' }: { product: PrintProduct; titleAs?: 'h1' | 'h2' }) {
   const Heading = titleAs;
+  const search = useSearch();
   const [selection, setSelection] = useState(product.variants[0]?.id);
   const variant = product.variants.find(v => v.id === selection) ?? product.variants[0];
   const [quantity, setQuantity] = useState(variant?.packSize ?? 1);
@@ -52,6 +54,15 @@ function Configurator({ product, titleAs = 'h1' }: { product: PrintProduct; titl
   const [sendState, setSendState] = useState('');
   const [sending, setSending] = useState(false);
   const requestRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const params = new URLSearchParams(search);
+    const requested = product.variants.find(v => v.id === params.get('variant'));
+    if (requested) {
+      setSelection(requested.id);
+      const q = Number(params.get('quantity'));
+      setQuantity(Number.isInteger(q) && q > 0 && q <= 100000 && q % requested.packSize === 0 && (!requested.fixedQuantity || q === requested.packSize) ? q : requested.packSize);
+    }
+  }, [search, product]);
   // Retire a stale response as soon as any price-bearing choice changes.
   const quoteKey = `${selection}/${quantity}/${zip}`;
   const currentKey = useRef(quoteKey); currentKey.current = quoteKey;
@@ -62,6 +73,8 @@ function Configurator({ product, titleAs = 'h1' }: { product: PrintProduct; titl
   const displayedSubtotal = quote?.subtotalCents ?? estimatedSubtotal;
   const displayedUnit = quote?.unitCents ?? (displayedSubtotal ? displayedSubtotal / quantity : null);
   const isSigns = product.section === 'yard-signs';
+  const production = productionGuidance(product);
+  const productionEstimate = quote?.productionTime || production.estimate;
 
   function choose(index: number, value: string) {
     const matches = product.variants.filter(v => v.values[index] === value);
@@ -80,7 +93,7 @@ function Configurator({ product, titleAs = 'h1' }: { product: PrintProduct; titl
       const data = await r.json();
       if (currentKey.current !== key) return;
       if (!r.ok) throw new Error(data.error || 'Pricing is being checked. Please request a project quote.');
-      setQuote(data); setQuoteState(data.source === 'account-api' ? 'Supplier pricing refreshed.' : 'Catalog pricing refreshed. We’ll confirm your final quote.');
+      setQuote(data); setQuoteState(data.shippingCents !== null ? 'Product and shipping estimates updated.' : 'Product estimate updated. Our team will confirm shipping for this destination before payment.');
     } catch (e) { if (currentKey.current === key) setQuoteState((e as Error).message); }
     finally { setLoading(false); }
   }
@@ -132,14 +145,19 @@ function Configurator({ product, titleAs = 'h1' }: { product: PrintProduct; titl
           </fieldset>}
         </div>
         {!validQty && <p className="print-validation" role="alert">Choose a quantity in multiples of {variant.packSize}.</p>}
-            {product.handle === 'yard-sign-and-h-stake-1' && <p className="print-help">Choose a listed bundle quantity for published bulk savings.</p>}
         <div className="print-price-summary">
           <div><span>{quantity.toLocaleString()} {isSigns ? 'pieces' : 'items'}</span><strong>{displayedSubtotal ? printMoney(displayedSubtotal) : 'Quote required'}</strong></div>
           <div><span>Shipping</span><span>{quote?.shippingCents != null ? printMoney(quote.shippingCents) : 'Confirmed with your quote'}</span></div>
           <p>Taxes and delivery confirmed before payment.</p>
-          <div className="print-zip"><MapPin size={17} /><input aria-label="Delivery ZIP code" autoComplete="postal-code" placeholder="Delivery ZIP" inputMode="numeric" maxLength={10} value={zip} onChange={e => setZip(e.target.value)} /><button type="button" onClick={refreshQuote} disabled={loading || !validQty}>{loading ? 'Checking…' : 'Refresh estimate'}</button></div>
+          <section className="print-delivery-box" aria-label="Shipping and production estimates">
+            <h3><Truck size={19} />Shipping & production</h3>
+            <p className="print-help">Enter your delivery ZIP to check your estimate. We confirm the service and delivery date before payment.</p>
+            <div className="print-zip"><MapPin size={18} /><input aria-label="Delivery ZIP code" autoComplete="postal-code" placeholder="Delivery ZIP" inputMode="numeric" maxLength={10} value={zip} onChange={e => setZip(e.target.value)} /><button type="button" onClick={refreshQuote} disabled={loading || !validQty}>{loading ? 'Checking…' : 'Check shipping'}</button></div>
+            <dl className="print-timing"><div><dt>Production</dt><dd>{productionEstimate || 'Confirmed with your project quote'}</dd></div><div><dt>Transit</dt><dd>Depends on destination and selected service</dd></div></dl>
+            <p className="print-help">Production starts after artwork approval. Shipping time is additional.</p>
+            {isPrintedYardSign(product) && <p className="print-help">{production.rush}</p>}
+          </section>
           {quoteState && <p role="status">{quoteState}</p>}
-          {quote?.productionTime && <p>Supplier production estimate: {quote.productionTime}. Starts after artwork approval. Transit is additional.</p>}
         </div>
         <button className="button primary print-primary" type="button" disabled={!validQty} onClick={() => { setRequestOpen(true); requestAnimationFrame(() => requestRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })); }}>{variant.available ? 'Start this project' : 'Ask about availability'}<ArrowRight size={19} /></button>
         <ul className="print-reassurance"><li><ShieldCheck size={17} />Artwork approval before production</li><li><Truck size={17} />Delivery planned around your destination</li><li><PackageCheck size={17} />A real Merch Club team behind your project</li></ul>
@@ -155,9 +173,9 @@ function Configurator({ product, titleAs = 'h1' }: { product: PrintProduct; titl
       </form>
     </section>}
     <section className="container print-details"><div><p className="print-kicker">The details that matter</p><h2>Good looks.<br />Clear specifications.</h2></div><div>
-      {product.facts.length > 0 && <details open><summary>Product specifications</summary><ul>{product.facts.map((fact, i) => <li key={i}>{fact}</li>)}</ul></details>}
-      <details><summary>Artwork & templates</summary><p>Use the supplied template for this configuration. Keep text within the safe area and supply print-ready artwork. Our team confirms sizing and your proof before production.</p>{product.templates.length ? product.templates.map(t => <a key={t.url} href={t.url} target="_blank" rel="noopener noreferrer">{t.label} ↗</a>) : <p>Request the exact artwork template with your project brief.</p>}</details>
-      <details><summary>Production & delivery</summary><p>Your final quote confirms production timing, shipping and delivery requirements. Production follows artwork approval. Tell us your in-hands date so we can plan the right route.</p></details>
+      {product.facts.length > 0 && <details><summary>Product specifications</summary><ul>{product.facts.map((fact, i) => <li key={i}>{fact}</li>)}</ul></details>}
+      <details><summary>Artwork & templates</summary><p>Choose the template for your exact size and configuration. Some links contain several layouts. Our team confirms the print file and proof before production.</p>{product.templates.length ? product.templates.map(t => <a key={t.url} href={t.url} target="_blank" rel="noopener noreferrer">{t.label} ↗</a>) : <p>Request the exact artwork template with your project brief.</p>}<a href={'/api/print/products/' + product.handle + '/artwork?variant_id=' + variant.id} target="_blank" rel="noopener noreferrer">Artwork specifications for designers & AI (JSON) ↗</a></details>
+      <details><summary>Production & delivery</summary>{productionEstimate && <p>Production guidance: {productionEstimate}</p>}<p>Your final quote confirms production timing, shipping and delivery requirements. Production follows artwork approval. Tell us your in-hands date so we can plan the right route.</p><p>{production.rush}</p></details>
     </div></section>
   </>;
 }
@@ -202,12 +220,12 @@ export default function PrintStorePage() {
   const yard = visibleProducts.find(p => p.handle === 'yard-sign-and-h-stake-1') ?? visibleProducts.find(p => p.section === 'yard-signs');
   const crumbs = [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://merchclub.com/' }, { '@type': 'ListItem', position: 2, name: section === 'yard-signs' ? 'Yard Signs' : 'Trade Show', item: 'https://merchclub.com/' + section }];
   if (product) crumbs.push({ '@type': 'ListItem', position: 3, name: product.title, item: 'https://merchclub.com' + path });
-  const jsonLd = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs }, ...(product ? [{ '@context': 'https://schema.org', '@type': 'Product', name: product.title, description: product.description, image: product.images.map(i => i.src), sku: product.sku || product.handle, url: 'https://merchclub.com' + path }] : [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: meta.title, url: 'https://merchclub.com' + path }])];
+  const jsonLd = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs }, ...(product ? [productStructuredData(product)] : [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: meta.title, url: 'https://merchclub.com' + path }])];
   return <><SEO title={meta.title} description={meta.description} path={path} image={meta.image} jsonLd={jsonLd} /><SiteHeader onStartProject={() => setProjectOpen(true)} />
     <main className="mc-catalog print-store"><PrintNav section={section} />
       {product ? <><div className="container print-breadcrumb"><Link href={'/' + section}>{section === 'yard-signs' ? 'Yard Signs' : 'Trade Show'}</Link><ChevronRight size={13} /><span>{product.title}</span></div><Configurator key={product.handle} product={product} /></>
       : section === 'yard-signs' ? <>
-        <section className="print-yard-intro container"><p className="print-kicker">Local presence. Lasting impression.</p><h1>Big message.<br /><em>Small patch of grass.</em></h1><p>Turn front lawns, jobsites and street corners into your next introduction. Custom yard signs for the neighborhoods you serve.</p><a href="#build-your-signs" className="button primary">Build your yard signs<ArrowRight size={18} /></a></section>
+        <section className="print-yard-intro container"><p className="print-kicker">Custom yard signs · Printed in Chicago, USA</p><h1>Your message.<br /><em>Made to get noticed.</em></h1><p>Put your business on the map with full-color yard signs for jobsites, property listings, events and local campaigns. Choose your size, add your brand and let Merch Club handle the print.</p><p className="print-rush-note">Same-day shipping is available on qualifying print-ready orders. Cutoff, quantity and production availability apply.</p><a href="#build-your-signs" className="button primary">Build your yard signs<ArrowRight size={18} /></a></section>
         {yard ? <Configurator key={yard.handle} product={yard} titleAs="h2" /> : <section className="container print-closing"><h2>Your next sign starts here.</h2><Link href="/contact" className="button primary">Get a yard sign quote<ArrowRight size={18} /></Link></section>}
         <section className="container print-collection"><p className="print-kicker">More ways to get noticed</p><h2 className="print-section-title">Find your fit.</h2><div className="print-grid">{visibleProducts.filter(p => p.section === 'yard-signs' && p.handle !== yard?.handle).map(p => <ProductCard key={p.id} product={p} />)}</div></section>
       </> : <TradeShowCollection key={path} pathname={path} />}
