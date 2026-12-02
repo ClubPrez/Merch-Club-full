@@ -1,0 +1,32 @@
+{
+  "version": "1",
+  "basis": "user_supplied",
+  "tokens": {
+    "background": "#ffffff",
+    "action": "#345471",
+    "depth": "Existing gradient blue buttons, inset highlight and lower edge",
+    "display": "Existing Merch Catalog Display",
+    "body": "Inter"
+  },
+  "scenes": [
+    "Dedicated sign landing with visible configurator",
+    "Sticky product gallery beside choices and explicit price summary",
+    "Photo categories, white grid, search/sort and pagination",
+    "Artwork and project form"
+  ],
+  "responsive": "Two-column product page becomes one column at 760px. Grid becomes two columns. Keyboard focus and reduced motion supported.",
+  "fidelity_checks": [
+    "White product surfaces",
+    "Approved blue actions",
+    "Existing site header and footer",
+    "Supplier photographs preserved"
+  ],
+  "block_sources": [
+    {
+      "registry": "@shadcnblocks",
+      "id": "product-detail34",
+      "adaptation": "Two-column gallery and numbered size/options builder adapted to visible print choices and existing brand tokens. No sample commerce behavior retained."
+    }
+  ],
+  "stage": "design"
+}

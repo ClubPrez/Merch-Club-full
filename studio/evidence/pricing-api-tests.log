@@ -1,0 +1,26 @@
+{"level":30,"time":1796176952574,"pid":51,"hostname":"85956cbc4622","req":{"id":1,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":200},"responseTime":10,"msg":"request completed"}
+✔ public catalog recheck prices complete sign sheets and leaves shipping unknown (34.564039ms)
+{"level":30,"time":1796176952585,"pid":51,"hostname":"85956cbc4622","req":{"id":2,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":200},"responseTime":3,"msg":"request completed"}
+✔ bulk sign pricing selects the exact size, decoration and bundle quantity (6.537479ms)
+{"level":30,"time":1796176952589,"pid":51,"hostname":"85956cbc4622","req":{"id":3,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":400},"responseTime":1,"msg":"request completed"}
+{"level":30,"time":1796176952595,"pid":51,"hostname":"85956cbc4622","req":{"id":4,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":400},"responseTime":3,"msg":"request completed"}
+{"level":30,"time":1796176952603,"pid":51,"hostname":"85956cbc4622","req":{"id":5,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":400},"responseTime":3,"msg":"request completed"}
+{"level":30,"time":1796176952614,"pid":51,"hostname":"85956cbc4622","req":{"id":6,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":400},"responseTime":3,"msg":"request completed"}
+{"level":30,"time":1796176952619,"pid":51,"hostname":"85956cbc4622","req":{"id":7,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":400},"responseTime":2,"msg":"request completed"}
+{"level":30,"time":1796176952678,"pid":51,"hostname":"85956cbc4622","req":{"id":8,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":400},"responseTime":3,"msg":"request completed"}
+{"level":30,"time":1796176952681,"pid":51,"hostname":"85956cbc4622","req":{"id":9,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":400},"responseTime":0,"msg":"request completed"}
+✔ invalid quantities, products and ZIP codes never reach the supplier (96.319768ms)
+{"level":30,"time":1796176952686,"pid":51,"hostname":"85956cbc4622","req":{"id":10,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":200},"responseTime":1,"msg":"request completed"}
+{"level":30,"time":1796176952689,"pid":51,"hostname":"85956cbc4622","req":{"id":11,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":200},"responseTime":1,"msg":"request completed"}
+✔ account quote uses the matched API variant index and separate freight markup (6.967367ms)
+✔ product and freight use separate approved pricing rules (0.837289ms)
+✔ sign sheet and fixed-quantity bundles cannot silently turn into individual units (0.214184ms)
+✔ money parsing rejects missing or invalid amounts and preserves free shipping (0.143508ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 477.984086

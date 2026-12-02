@@ -2,6 +2,7 @@ import { Router, type IRouter, type Request, type Response } from "express";
 import { Resend } from "resend";
 import { submitRateLimit } from "../lib/rate-limit";
 import { logger } from "../lib/logger";
+import { createClient } from "@supabase/supabase-js";
 
 const router: IRouter = Router();
 
@@ -50,6 +51,7 @@ function sectionLabel(text: string): string {
 }
 
 interface ContactPayload {
+  artworkUrl: string;
   name: string;
   email: string;
   company: string;
@@ -79,6 +81,7 @@ function buildEmailHtml(d: ContactPayload, submittedAt: string): string {
   ].filter(Boolean).join("\n");
 
   const detailRows = [
+    rowLink("Artwork", d.artworkUrl ? "Download supplied artwork" : "", d.artworkUrl),
     row("Topic / Type", topicDisplay),
     row("Timeline", d.timeline),
     row("Budget", d.budget),
@@ -157,6 +160,7 @@ router.post("/contact", submitRateLimit, async (req: Request, res: Response) => 
   if (!message) { res.status(400).json({ ok: false, message: "Message is required." }); return; }
 
   const payload: ContactPayload = {
+    artworkUrl: "",
     name,
     email,
     company: s(body.company),
@@ -178,6 +182,19 @@ router.post("/contact", submitRateLimit, async (req: Request, res: Response) => 
   }
 
   try {
+    const artworkFileId = s(body.artworkFileId);
+    if (artworkFileId) {
+      if (!/^[a-f0-9-]{36}-[a-z0-9-]+\.[a-z0-9]+$/.test(artworkFileId)) {
+        res.status(400).json({ ok: false, message: "Please upload your artwork again." }); return;
+      }
+      const url = process.env.SUPABASE_URL;
+      const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+      if (!url || !key) throw new Error('Artwork storage is unavailable.');
+      const storage = createClient(url, key, { auth: { persistSession: false } }).storage.from('quote-artwork');
+      const { data, error } = await storage.createSignedUrl(artworkFileId, 7 * 24 * 60 * 60);
+      if (error || !data?.signedUrl) throw new Error('Artwork link could not be created.');
+      payload.artworkUrl = data.signedUrl;
+    }
     const submittedAt =
       new Date().toLocaleString("en-US", {
         dateStyle: "long",

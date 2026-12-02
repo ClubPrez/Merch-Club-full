@@ -31,7 +31,7 @@ export function CatalogVisibilityProvider({
     error: "",
   });
   useEffect(() => {
-    if (!location.startsWith("/products")) return;
+    if (!/^\/(products|yard-signs|trade-show)(\/|$)/.test(location)) return;
     const controller = new AbortController();
     fetch("/api/catalog/visibility", { signal: controller.signal })
       .then(async (response) => {

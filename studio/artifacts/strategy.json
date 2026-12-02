@@ -1,0 +1,26 @@
+{
+  "audiences": [
+    "Local businesses",
+    "Franchise operators",
+    "Event teams"
+  ],
+  "positioning": "Brand presence with clear configuration and a real Merch Club project handoff",
+  "journeys": [
+    "Yard sign size, sides, stakes and quantity to project request",
+    "Trade Show category, search and product configuration to project request"
+  ],
+  "pages": [
+    "/yard-signs",
+    "/trade-show",
+    "/trade-show/category/:category",
+    "/trade-show/:handle"
+  ],
+  "features": [
+    "Fresh public product-price checks",
+    "Separate freight markup",
+    "Artwork upload through existing private storage",
+    "Durable review decisions for both suppliers"
+  ],
+  "editing": "Supplier importer plus existing catalog review dashboard",
+  "stage": "strategy"
+}

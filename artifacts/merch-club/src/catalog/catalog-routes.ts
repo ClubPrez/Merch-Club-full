@@ -4,6 +4,7 @@ import displayPricing from "./display-pricing.json";
 import publicDetails from "./supplier-details.json";
 import apiPhotos from "./supplier-media.json";
 import supplierCategories from "./supplier-categories.json";
+import { printRouteMeta, printProducts, slug as printSlug, printPageSize } from "../print/catalog";
 
 export const catalogPath = "/products";
 export const bulkPath = catalogPath + "/bulk-buying-discounts";
@@ -133,6 +134,7 @@ for (const product of products) {
     productId: product.id,
   });
 }
+catalogRouteMeta.push(...printRouteMeta);
 export const catalogRouteByPath = new Map(catalogRouteMeta.map(route => [route.path, route]));
 
 export function catalogVisiblePaths(hiddenIds: string[]) {
@@ -140,6 +142,13 @@ export function catalogVisiblePaths(hiddenIds: string[]) {
   const available = products.filter(product => !hidden.has(product.id));
   return catalogRouteMeta.filter(route => {
     if (route.productId) return !hidden.has(route.productId);
+    if (route.path.startsWith('/yard-signs') || route.path.startsWith('/trade-show')) {
+      if (route.path === '/yard-signs') return true;
+      const category = /\/category\/([^/]+)/.exec(route.path)?.[1];
+      const page = Number(/\/page\/(\d+)/.exec(route.path)?.[1] || 1);
+      const count = printProducts.filter(p => p.section === 'trade-show' && !hidden.has(p.id) && (!category || printSlug(p.category) === category)).length;
+      return page <= Math.max(1, Math.ceil(count / printPageSize));
+    }
     const child = categoryGroups.find(group => group.name === route.department)?.children.find(child => child.name === route.subcategory);
     const childIds = child ? new Set(child.productIds) : undefined;
     const count = available.filter(product => (!route.bulk || isOcean(product)) &&

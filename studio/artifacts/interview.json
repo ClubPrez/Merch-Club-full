@@ -1,0 +1,20 @@
+{
+  "mode": "existing_brief",
+  "answers": {
+    "sections": [
+      "Yard Signs",
+      "Trade Show"
+    ],
+    "pricing": "Product cost / .60 and shipping cost * 1.06",
+    "future": "Add selected Rivers products to Trade Show later"
+  },
+  "decisions": [
+    "Use actual Merch Club repository and backend",
+    "Preserve white product surfaces and approved dimensional blue actions"
+  ],
+  "unknowns": [
+    "Live Soardist credentials",
+    "Destination-specific supplier shipping quotes"
+  ],
+  "stage": "interview"
+}

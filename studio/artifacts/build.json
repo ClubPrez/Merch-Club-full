@@ -1,0 +1,19 @@
+{
+  "source_revision": "release/soardist-print-store",
+  "routes": "2060 total prerendered routes, including new print routes",
+  "features": {
+    "catalog": "Imported public product photos, option data, facts, template links and marked-up price estimates",
+    "quotes": "Server-side catalog price recheck. Account API path implemented and tested with fixtures, live credentials unverified.",
+    "shipping": "Applies 6% only to an explicit supplier quote for the requested destination. Unknown remains pending.",
+    "requests": "Existing contact backend and private signed artwork upload protocol. No real email sent during QA.",
+    "ordering": "Project quote handoff. Customer payment and live supplier ordering remain disconnected."
+  },
+  "checks": [
+    "7 pricing/API tests passed",
+    "Frontend TypeScript check passed",
+    "API bundles built",
+    "2060 routes prerendered"
+  ],
+  "content_model": "Regenerable public supplier snapshot. Wholesale costs and credentials are not emitted to browser payloads. Review state stays private in existing Supabase storage.",
+  "stage": "build"
+}

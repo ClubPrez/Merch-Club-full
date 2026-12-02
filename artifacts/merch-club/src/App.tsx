@@ -44,6 +44,7 @@ const SizeBreakdown = page("size-breakdown");
 const InstantQuote = page("instant-quote");
 const Products = page("products");
 const CatalogReview = page("catalog-review");
+const PrintStore = page("print-store");
 const HologicShowroom = page("showroom-hologic");
 const HologicQuarterZip = page("showroom-hologic-quarter-zip");
 const HologicProduct = page("showroom-hologic-product");
@@ -98,6 +99,13 @@ function Router() {
 
       <Route path="/tools/size-breakdown" component={SizeBreakdown} />
       <Route path="/admin/catalog-review" component={CatalogReview} />
+      <Route path="/yard-signs" component={PrintStore} />
+      <Route path="/yard-signs/:handle" component={PrintStore} />
+      <Route path="/trade-show" component={PrintStore} />
+      <Route path="/trade-show/page/:page" component={PrintStore} />
+      <Route path="/trade-show/category/:category" component={PrintStore} />
+      <Route path="/trade-show/category/:category/page/:page" component={PrintStore} />
+      <Route path="/trade-show/:handle" component={PrintStore} />
       <Route path="/products" component={Products} />
       <Route path="/products/page/:page" component={Products} />
       <Route path="/products/bulk-buying-discounts/page/:page" component={Products} />

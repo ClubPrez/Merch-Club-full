@@ -14,6 +14,8 @@ const COMPANY_LINKS = [
   { label: "Case Studies", href: "/case-studies" },
   { label: "Industries", href: "/industries" },
   { label: "Services", href: "/services" },
+  { label: "Yard Signs", href: "/yard-signs" },
+  { label: "Trade Show", href: "/trade-show" },
   { label: "Contact", href: "/contact" },
   { label: "Learning Center", href: "/blog" },
   { label: "Size Breakdown Tool", href: "/tools/size-breakdown" },

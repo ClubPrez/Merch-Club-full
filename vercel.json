@@ -76,6 +76,8 @@
     { "src": "/product-category/custom-shirts/?$", "headers": { "Location": "/services" }, "status": 301 },
     { "src": "/product-category/emblem/?$", "headers": { "Location": "/services" }, "status": 301 },
     { "src": "/products((?:/.*)?)", "dest": "/api/[...path]?__mc_api_path=catalog/page&catalogPath=/products$1" },
+    { "src": "/yard-signs((?:/.*)?)", "dest": "/api/[...path]?__mc_api_path=catalog/page&catalogPath=/yard-signs$1" },
+    { "src": "/trade-show((?:/.*)?)", "dest": "/api/[...path]?__mc_api_path=catalog/page&catalogPath=/trade-show$1" },
     { "src": "/sitemap.xml", "dest": "/api/[...path]?__mc_api_path=catalog/sitemap" },
     { "src": "/api/(.*)", "dest": "/api/[...path]?__mc_api_path=$1" },
     { "handle": "filesystem" },

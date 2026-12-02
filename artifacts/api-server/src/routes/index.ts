@@ -10,6 +10,7 @@ import contactRouter from "./contact";
 import catalogEstimateRouter from "./catalog-estimate";
 import catalogReviewRouter from "./catalog-review";
 import catalogPagesRouter from "./catalog-pages";
+import printRouter from "./print";
 
 const router: IRouter = Router();
 
@@ -24,5 +25,6 @@ router.use(contactRouter);
 router.use(catalogEstimateRouter);
 router.use(catalogReviewRouter);
 router.use(catalogPagesRouter);
+router.use(printRouter);
 
 export default router;

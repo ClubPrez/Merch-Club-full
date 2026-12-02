@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { IndustriesMegaMenu } from "./industries-mega-menu";
 import { CaseStudiesMenu } from "./case-studies-menu";
+import { ProductsMenu } from "./products-menu";
 import logoSrc from "@assets/Social_PostsArtboard_3@3x_1775229381093.png";
 
 interface Props {
@@ -15,7 +16,7 @@ const NAV_LINKS: { label: string; href: string; xlOnly?: boolean }[] = [
   { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
   { label: "Learning Center", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact", href: "/contact", xlOnly: true },
 ];
 
 const MOBILE_ONLY_LINKS = [
@@ -54,7 +55,7 @@ export function SiteHeader({ onStartProject, onOpenSearch }: Props) {
           </Link>
           <nav className="hidden xl:flex items-center gap-4 xl:gap-7 text-[11px] xl:text-xs font-bold uppercase tracking-widest whitespace-nowrap">
             {NAV_LINKS.slice(0, 3).map((link) => {
-              const cls = link.xlOnly ? "hidden xl:inline-flex" : "";
+              const cls = link.xlOnly ? "hidden 2xl:inline-flex" : "";
               return isActive(link.href) ? (
                 <span key={link.href} className={`text-white ${cls}`}>{link.label}</span>
               ) : (
@@ -66,7 +67,8 @@ export function SiteHeader({ onStartProject, onOpenSearch }: Props) {
             <IndustriesMegaMenu active={industriesActive} />
             <CaseStudiesMenu active={caseStudiesActive} />
             {NAV_LINKS.slice(3).map((link) => {
-              const cls = link.xlOnly ? "hidden xl:inline-flex" : "";
+              if (link.href === '/products') return <ProductsMenu key={link.href} active={/^\/(products|yard-signs|trade-show)/.test(location)} />;
+              const cls = link.xlOnly ? "hidden 2xl:inline-flex" : "";
               return isActive(link.href) ? (
                 <span key={link.href} className={`text-white ${cls}`}>{link.label}</span>
               ) : (
@@ -131,6 +133,8 @@ export function SiteHeader({ onStartProject, onOpenSearch }: Props) {
                 { label: "Industries", href: "/industries" },
                 { label: "Case Studies", href: "/case-studies" },
                 ...NAV_LINKS.slice(3),
+                { label: "Yard Signs", href: "/yard-signs" },
+                { label: "Trade Show", href: "/trade-show" },
               ].map((link) => {
                 const active =
                   link.href === "/industries" ? industriesActive

@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "client": {
+    "name": "Merch Club print store",
+    "official_url": "https://merchclub.com"
+  },
+  "policy": {
+    "interview": "existing_brief",
+    "creative_direction": "recommend_then_build",
+    "target": "vercel_preview",
+    "research": {
+      "direct_competitors": 3,
+      "aspirational_references": 2,
+      "substantive_sources_target": [
+        15,
+        25
+      ]
+    },
+    "repair_cycles_per_stage": 2,
+    "spend_authorization": null,
+    "production_launch_authorized": true,
+    "client_messaging_authorized": false
+  },
+  "decisions": [
+    {
+      "decision": "Existing approved site extension using current repository and backend. GitHub pushes authorized in session.",
+      "at": "2026-12-02T02:03:07.558109+00:00"
+    }
+  ],
+  "stages": {
+    "research": {
+      "status": "passed",
+      "attempts": 1,
+      "artifact": "studio/artifacts/research.json",
+      "fingerprints": {
+        "studio/artifacts/research.json": "3d4dfbd3f99ba4a02669eb1c7ebd872b033c2f2bf9eb5885319aa9018a1ee340"
+      },
+      "recorded_at": "2026-12-02T02:03:17.204848+00:00"
+    },
+    "interview": {
+      "status": "passed",
+      "attempts": 1,
+      "artifact": "studio/artifacts/interview.json",
+      "fingerprints": {
+        "studio/artifacts/interview.json": "8c101a0c23fb2398b6cc0968e587e698d1b1121357dd6e60f51fd06504713ecd",
+        "studio/artifacts/research.json": "3d4dfbd3f99ba4a02669eb1c7ebd872b033c2f2bf9eb5885319aa9018a1ee340"
+      },
+      "recorded_at": "2026-12-02T02:03:17.245719+00:00"
+    },
+    "strategy": {
+      "status": "passed",
+      "attempts": 1,
+      "artifact": "studio/artifacts/strategy.json",
+      "fingerprints": {
+        "studio/artifacts/strategy.json": "ad324f23fff79b9ebd200558b1e5e0a8adc1ce68db2e62e4532f34756c1246f5",
+        "studio/artifacts/research.json": "3d4dfbd3f99ba4a02669eb1c7ebd872b033c2f2bf9eb5885319aa9018a1ee340",
+        "studio/artifacts/interview.json": "8c101a0c23fb2398b6cc0968e587e698d1b1121357dd6e60f51fd06504713ecd"
+      },
+      "recorded_at": "2026-12-02T02:03:17.278751+00:00"
+    },
+    "copy": {
+      "status": "passed",
+      "attempts": 1,
+      "artifact": "studio/artifacts/copy.json",
+      "fingerprints": {
+        "studio/artifacts/copy.json": "7311698db6f24f0d3725e2f865a7ef99acfc722733361643b638743d6951b20a",
+        "studio/artifacts/research.json": "3d4dfbd3f99ba4a02669eb1c7ebd872b033c2f2bf9eb5885319aa9018a1ee340",
+        "studio/artifacts/interview.json": "8c101a0c23fb2398b6cc0968e587e698d1b1121357dd6e60f51fd06504713ecd",
+        "studio/artifacts/strategy.json": "ad324f23fff79b9ebd200558b1e5e0a8adc1ce68db2e62e4532f34756c1246f5"
+      },
+      "recorded_at": "2026-12-02T02:03:17.310884+00:00"
+    },
+    "media": {
+      "status": "passed",
+      "attempts": 1,
+      "artifact": "studio/artifacts/media.json",
+      "fingerprints": {
+        "studio/artifacts/media.json": "86fee4f48d67bf3668d64fab48b4dac47f863f8dd0010344e9736c545803eca8",
+        "studio/artifacts/research.json": "3d4dfbd3f99ba4a02669eb1c7ebd872b033c2f2bf9eb5885319aa9018a1ee340",
+        "studio/artifacts/interview.json": "8c101a0c23fb2398b6cc0968e587e698d1b1121357dd6e60f51fd06504713ecd",
+        "studio/artifacts/strategy.json": "ad324f23fff79b9ebd200558b1e5e0a8adc1ce68db2e62e4532f34756c1246f5",
+        "studio/artifacts/copy.json": "7311698db6f24f0d3725e2f865a7ef99acfc722733361643b638743d6951b20a"
+      },
+      "recorded_at": "2026-12-02T02:03:17.343900+00:00"
+    },
+    "design": {
+      "status": "passed",
+      "attempts": 1,
+      "artifact": "studio/artifacts/design.json",
+      "fingerprints": {
+        "studio/artifacts/design.json": "da472aa41baef2ec1bfb66939c587ba101d5a1593ae900da9ab0834f968217da",
+        "studio/artifacts/research.json": "3d4dfbd3f99ba4a02669eb1c7ebd872b033c2f2bf9eb5885319aa9018a1ee340",
+        "studio/artifacts/interview.json": "8c101a0c23fb2398b6cc0968e587e698d1b1121357dd6e60f51fd06504713ecd",
+        "studio/artifacts/strategy.json": "ad324f23fff79b9ebd200558b1e5e0a8adc1ce68db2e62e4532f34756c1246f5",
+        "studio/artifacts/copy.json": "7311698db6f24f0d3725e2f865a7ef99acfc722733361643b638743d6951b20a",
+        "studio/artifacts/media.json": "86fee4f48d67bf3668d64fab48b4dac47f863f8dd0010344e9736c545803eca8"
+      },
+      "recorded_at": "2026-12-02T02:03:17.381984+00:00"
+    },
+    "build": {
+      "status": "passed",
+      "attempts": 1,
+      "artifact": "studio/artifacts/build.json",
+      "fingerprints": {
+        "studio/artifacts/build.json": "27b61f83dcfd3030bdb7102f4f02ee44d35aa26016ed1a28d8fcd9c968c4ec06",
+        "studio/artifacts/research.json": "3d4dfbd3f99ba4a02669eb1c7ebd872b033c2f2bf9eb5885319aa9018a1ee340",
+        "studio/artifacts/interview.json": "8c101a0c23fb2398b6cc0968e587e698d1b1121357dd6e60f51fd06504713ecd",
+        "studio/artifacts/strategy.json": "ad324f23fff79b9ebd200558b1e5e0a8adc1ce68db2e62e4532f34756c1246f5",
+        "studio/artifacts/copy.json": "7311698db6f24f0d3725e2f865a7ef99acfc722733361643b638743d6951b20a",
+        "studio/artifacts/media.json": "86fee4f48d67bf3668d64fab48b4dac47f863f8dd0010344e9736c545803eca8",
+        "studio/artifacts/design.json": "da472aa41baef2ec1bfb66939c587ba101d5a1593ae900da9ab0834f968217da"
+      },
+      "recorded_at": "2026-12-02T02:03:17.438226+00:00"
+    },
+    "qa": {
+      "status": "passed",
+      "attempts": 1,
+      "artifact": "studio/artifacts/qa.json",
+      "fingerprints": {
+        "studio/artifacts/qa.json": "a94010748e1f2a92b996e411ae59c1eaa0fa2d1fc84671b0b2a3aff0d92ba2d9",
+        "studio/evidence/browser-checks.json": "e9710ff1b36efca1acacf31f3d89d93504d7be4e8dc66459047bdbde36982442",
+        "studio/evidence/pricing-api-tests.log": "5f3ffa2ebf7792d03aa4c296f375ca92b0f4b619a9e45ed77c6c4182b7f48527",
+        "studio/evidence/typecheck.log": "2f75d812dd9e8f078d6bffe7b4fdd7efac07a1203b3debf72f94baa0bb337ad7",
+        "studio/artifacts/research.json": "3d4dfbd3f99ba4a02669eb1c7ebd872b033c2f2bf9eb5885319aa9018a1ee340",
+        "studio/artifacts/interview.json": "8c101a0c23fb2398b6cc0968e587e698d1b1121357dd6e60f51fd06504713ecd",
+        "studio/artifacts/strategy.json": "ad324f23fff79b9ebd200558b1e5e0a8adc1ce68db2e62e4532f34756c1246f5",
+        "studio/artifacts/copy.json": "7311698db6f24f0d3725e2f865a7ef99acfc722733361643b638743d6951b20a",
+        "studio/artifacts/media.json": "86fee4f48d67bf3668d64fab48b4dac47f863f8dd0010344e9736c545803eca8",
+        "studio/artifacts/design.json": "da472aa41baef2ec1bfb66939c587ba101d5a1593ae900da9ab0834f968217da",
+        "studio/artifacts/build.json": "27b61f83dcfd3030bdb7102f4f02ee44d35aa26016ed1a28d8fcd9c968c4ec06"
+      },
+      "recorded_at": "2026-12-02T02:06:06.492148+00:00"
+    },
+    "delivery": {
+      "status": "pending",
+      "attempts": 0
+    }
+  },
+  "history": [
+    {
+      "stage": "research",
+      "result": "passed",
+      "at": "2026-12-02T02:03:17.204864+00:00"
+    },
+    {
+      "stage": "interview",
+      "result": "passed",
+      "at": "2026-12-02T02:03:17.245736+00:00"
+    },
+    {
+      "stage": "strategy",
+      "result": "passed",
+      "at": "2026-12-02T02:03:17.278766+00:00"
+    },
+    {
+      "stage": "copy",
+      "result": "passed",
+      "at": "2026-12-02T02:03:17.310900+00:00"
+    },
+    {
+      "stage": "media",
+      "result": "passed",
+      "at": "2026-12-02T02:03:17.343920+00:00"
+    },
+    {
+      "stage": "design",
+      "result": "passed",
+      "at": "2026-12-02T02:03:17.382115+00:00"
+    },
+    {
+      "stage": "build",
+      "result": "passed",
+      "at": "2026-12-02T02:03:17.438244+00:00"
+    },
+    {
+      "stage": "qa",
+      "result": "passed",
+      "at": "2026-12-02T02:06:06.492192+00:00"
+    }
+  ],
+  "created_at": "2026-12-02T01:48:16.164001+00:00"
+}

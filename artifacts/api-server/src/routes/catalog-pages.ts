@@ -134,7 +134,7 @@ router.get("/catalog/sitemap", async (req, res) => {
     const $ = load(server.sitemap, { xml: true });
     $("url").each((_index, el) => {
       const loc = $(el).find("loc").text().replace("https://merchclub.com", "");
-      if (loc.startsWith("/products") && !visible.has(loc)) $(el).remove();
+      if (/^\/(products|yard-signs|trade-show)(\/|$)/.test(loc) && !visible.has(loc)) $(el).remove();
     });
     res.type("application/xml").send($.xml());
   } catch {

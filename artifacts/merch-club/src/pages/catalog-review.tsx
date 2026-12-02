@@ -22,15 +22,26 @@ import {
 } from "@/components/ui/sheet";
 import {
   categoryGroups,
-  departmentList,
+  departmentList as riversDepartments,
   isOcean,
   lowestPriceTier,
-  productDescription,
-  products,
-  sourcePhotos,
+  productDescription as riversDescription,
+  products as riversProducts,
+  sourcePhotos as riversPhotos,
   supplierDetails,
 } from "@/catalog/catalog-routes";
 import "@/catalog/catalog-review.css";
+import { printProducts, lowestVariant, unitCents, productPath } from '@/print/catalog';
+
+const printIndex = new Map(printProducts.map(p => [p.id, p]));
+const products = [...riversProducts, ...printProducts.map(p => {
+  const v = lowestVariant(p);
+  return { id: p.id, sku: p.sku || p.handle, title: p.title, departments: [p.section === 'yard-signs' ? 'Yard Signs' : 'Trade Show', p.category],
+    tiers: [{ quantity: v?.packSize ?? 1, price: v ? unitCents(v)! / 100 : 0 }] };
+})];
+const departmentList = [...riversDepartments, 'Yard Signs', 'Trade Show'];
+const sourcePhotos = (p: (typeof products)[number]) => printIndex.get(p.id)?.images.map(i => ({ src: i.src, label: p.title, color: '' })) ?? riversPhotos(p);
+const productDescription = (p: (typeof products)[number]) => printIndex.get(p.id)?.description ?? riversDescription(p);
 
 type Status = "keep" | "hidden";
 type Product = (typeof products)[number];
@@ -860,7 +871,7 @@ export default function CatalogReview() {
               </div>
               <p role="status">{busy ? "Saving…" : error || notice}</p>
               <a
-                href={"/products/" + inspecting.id}
+                href={printIndex.has(inspecting.id) ? productPath(printIndex.get(inspecting.id)!) : "/products/" + inspecting.id}
                 target="_blank"
                 rel="noreferrer"
               >

@@ -31,11 +31,12 @@ export async function readReviewStates(fresh = false): Promise<ReviewStates> {
     if (error) throw new Error("Catalog review storage is unavailable.");
     for (const file of data) {
       const match =
-        /^rivers--([a-zA-Z0-9_-]+)--(\d{13}-[a-f0-9-]+)--(keep|hidden)\.json$/.exec(
+        /^(rivers|soardist)--([a-zA-Z0-9_-]+)--(\d{13}-[a-f0-9-]+)--(keep|hidden)\.json$/.exec(
           file.name,
         );
       if (!match) continue;
-      const [, id, version, status] = match;
+      const [, supplier, sourceId, version, status] = match;
+      const id = supplier === 'soardist' ? 'soardist:' + sourceId : sourceId;
       if (!latest.has(id) || version > latest.get(id)!.version) {
         latest.set(id, { version, status: status as ReviewStatus });
       }
@@ -58,10 +59,12 @@ export async function saveReviewDecisions(
   const version = `${Date.now()}-${randomUUID()}`;
   const results = await Promise.all(
     ids.map(async (id) => {
+      const supplier = id.startsWith('soardist:') ? 'soardist' : 'rivers';
+      const sourceId = supplier === 'soardist' ? id.slice('soardist:'.length) : id;
       const { error } = await storage.upload(
-        `decisions/rivers--${id}--${version}--${status}.json`,
+        `decisions/${supplier}--${sourceId}--${version}--${status}.json`,
         JSON.stringify({
-          supplier: "rivers",
+          supplier,
           productId: id,
           status,
           reviewedBy: email,

@@ -1,0 +1,12 @@
+{
+  "assets": [
+    "Supplier product photos and template links from public product data",
+    "Existing Merch Club logo and display font"
+  ],
+  "gaps": [
+    "One conflicting 24x36 description/template removed rather than propagated"
+  ],
+  "treatments": "White contain-fit product images, actual photo thumbnails",
+  "files": [],
+  "stage": "media"
+}

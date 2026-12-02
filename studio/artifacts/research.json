@@ -1,0 +1,30 @@
+{
+  "client": "Merch Club",
+  "findings": [
+    {
+      "id": "supplier",
+      "statement": "607 public Soardist entries fetched. Imported 485 print/display products, including 6 yard-sign and stake products. Excluded apparel, account credits and website-service entries.",
+      "type": "verified",
+      "source_url_or_file": "https://b2b.soardistusa.com/products.json",
+      "accessed_at": "2026-12-02T02:03:07.558109+00:00"
+    },
+    {
+      "id": "pricing",
+      "statement": "Product cost divided by 0.60. Shipping cost multiplied by 1.06.",
+      "type": "client_reported",
+      "source_url_or_file": "Current user request"
+    },
+    {
+      "id": "live",
+      "statement": "Existing Jungle adapter is sandbox configured. Live account credentials and shipping response have not been validated in this site.",
+      "type": "verified",
+      "source_url_or_file": "ClubPrez/company-stores jungle branch"
+    }
+  ],
+  "competitors": [],
+  "swot": {
+    "implication": "Preserve existing approved store and isolate sign buying from event browsing."
+  },
+  "coverage": "Existing-site extension. User supplied the information architecture and pricing. Current supplier primary catalog and reusable code were inspected.",
+  "stage": "research"
+}

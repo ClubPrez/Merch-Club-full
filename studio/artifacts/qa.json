@@ -1,0 +1,41 @@
+{
+  "stage": "qa",
+  "source_revision": "release/soardist-print-store",
+  "checks": [
+    {
+      "id": "types",
+      "status": "passed",
+      "method": "Frontend tsc",
+      "evidence_path_or_observation": "studio/evidence/typecheck.log"
+    },
+    {
+      "id": "pricing",
+      "status": "passed",
+      "method": "7 Node pricing and API tests",
+      "evidence_path_or_observation": "studio/evidence/pricing-api-tests.log"
+    },
+    {
+      "id": "browser",
+      "status": "passed",
+      "method": "Chromium 1440px and 390px production bundle checks, actual supplier price refresh",
+      "evidence_path_or_observation": "studio/evidence/browser-checks.json"
+    },
+    {
+      "id": "build",
+      "status": "passed",
+      "method": "API build and Vite/SSR/prerender",
+      "evidence_path_or_observation": "2060/2060 routes prerendered."
+    }
+  ],
+  "issues": [],
+  "limitations": [
+    "Review storage used an empty fixture in local visual checks.",
+    "Form upload and message delivery used fixtures to avoid sending external messages.",
+    "Live account credentials, freight quotes, payments and live supplier orders remain unverified."
+  ],
+  "files": [
+    "studio/evidence/browser-checks.json",
+    "studio/evidence/pricing-api-tests.log",
+    "studio/evidence/typecheck.log"
+  ]
+}

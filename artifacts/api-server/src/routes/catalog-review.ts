@@ -13,6 +13,7 @@ import {
   saveReviewDecisions,
 } from "../lib/catalog-review";
 import products from "../../../merch-club/src/catalog/products.json";
+import printCatalog from "../../../merch-club/src/print/catalog.json";
 
 const router = Router();
 const prefix = "/admin/catalog-review";
@@ -21,6 +22,7 @@ const allowedIds = new Set(
     .filter((item) => !item.departments.includes("Apparel & Accessories"))
     .map((item) => item.id),
 );
+for (const product of printCatalog.products) allowedIds.add(product.id);
 const loginLimit = rateLimit({
   windowMs: 60_000,
   max: 3,
