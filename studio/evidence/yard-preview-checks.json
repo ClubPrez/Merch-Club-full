@@ -1,0 +1,60 @@
+{
+  "checks": [
+    "Desktop builder renders local optimized yard photograph and live sign",
+    "All six sizes render correct aspect ratios at a fixed comparison scale and baseline",
+    "Preview tabs support arrow-key navigation",
+    "Front/back and H-stake follow the selected print configuration",
+    "Logo preview populates artwork attachment; removing it preserves a later production file",
+    "Reference product photographs remain accessible",
+    "390px mobile preview and return-to-preview action work without horizontal overflow",
+    "340px narrow layout fits",
+    "Reduced-motion setting disables transitions",
+    "Fixed-size bundle product pages derive correct dimensions"
+  ],
+  "geometry": [
+    {
+      "w": 24,
+      "h": 18,
+      "pixelWidth": 214.4375,
+      "pixelHeight": 160.828125,
+      "bottom": 628.609375
+    },
+    {
+      "w": 24,
+      "h": 36,
+      "pixelWidth": 214.4375,
+      "pixelHeight": 321.65625,
+      "bottom": 628.609375
+    },
+    {
+      "w": 24,
+      "h": 6,
+      "pixelWidth": 214.4375,
+      "pixelHeight": 53.609375,
+      "bottom": 628.609375
+    },
+    {
+      "w": 24,
+      "h": 16,
+      "pixelWidth": 214.4375,
+      "pixelHeight": 142.953125,
+      "bottom": 628.609375
+    },
+    {
+      "w": 24,
+      "h": 24,
+      "pixelWidth": 214.4375,
+      "pixelHeight": 214.4375,
+      "bottom": 628.609375
+    },
+    {
+      "w": 18,
+      "h": 12,
+      "pixelWidth": 160.828125,
+      "pixelHeight": 107.21875,
+      "bottom": 628.609375
+    }
+  ],
+  "errors": [],
+  "method": "Production bundles; local generated scene background; real supplier reference images through network proxy; logo/file fixtures only; no messages, orders or payments"
+}

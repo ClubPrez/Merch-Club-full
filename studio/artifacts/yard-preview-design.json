@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "basis": "director_selected_with_user_setting_choice",
+  "user_setting": "Home services / contractor yard sign",
+  "question": "Which size will suit my project and what will it look like with my brand?",
+  "signature_interaction": "One selected variant drives the sign geometry, side count, stake visibility, size advice, comparison and project request.",
+  "views": [
+    "Illustrative home-services yard scene",
+    "Fixed-scale measured comparison with 24x18 reference",
+    "User-controlled CSS 3D front/back view",
+    "Supplier reference photographs"
+  ],
+  "visual_contract": {
+    "existing_brand": "White surfaces, signature blue #345471, readable type and existing dimensional CTAs",
+    "main_view": "6:5 stage, fixed camera framing; sign dimensions from selected variant; photography is illustrative",
+    "comparison": "720x600 view with 11 display units per inch, fixed baseline and a 12-inch reference",
+    "motion": "500ms geometry and rotation transitions; no autoplay; reduced-motion fallback",
+    "mobile": "Stacked preview and controls; explicit return-to-preview action after size selection"
+  },
+  "shadcnblocks": {
+    "retrieved": "@shadcnblocks/product-detail41",
+    "adapted": "Selection-responsive details, split buying flow, reduced-motion behavior; bespoke sign geometry; no example reviews or stock promises"
+  },
+  "spline_decision": "Reviewed Spline variables and optimization documentation. Native CSS 3D suits a dimension-controlled planar sign and keeps this pass free of an additional 3D runtime. Spline remains an option for more complex tent and booth scenes.",
+  "media": {
+    "source": "Generated for this Merch Club website build",
+    "original": "generated_images/exec-8c40bd8d-5990-44af-9dff-ac015f6debe0.png",
+    "asset": "artifacts/merch-club/public/images/yard-preview-home.webp",
+    "bytes": 252550,
+    "disclosure": "Illustrative setting; not a customer installation or proof"
+  },
+  "trust": [
+    "Exact selected dimensions",
+    "Visible distinction between sign-only and H-stake configuration",
+    "No invented ratings or customer projects",
+    "Artwork proof before printing",
+    "Existing live price and shipping checks preserved"
+  ],
+  "validation": {
+    "status": "passed",
+    "production_build": "2060/2060 routes prerendered",
+    "interactive_checks": "studio/evidence/yard-preview-checks.json",
+    "visual_review": [
+      "studio/evidence/yard-preview-desktop.webp",
+      "studio/evidence/yard-preview-mobile.webp",
+      "studio/evidence/yard-preview-measure.webp",
+      "studio/evidence/yard-preview-reverse.webp"
+    ],
+    "refinements": [
+      "Added explicit sign-only versus stake-included chip",
+      "Placed comparison outline above sign with the background grid masked away from artwork",
+      "Preserved a later production artwork attachment when removing a preview logo"
+    ],
+    "scope_limits": [
+      "Illustrative yard scene and native CSS 3D are visual buying aids, not a production proof",
+      "No Spline scene or supplier mockup API is embedded in this pass",
+      "Existing supplier pricing and shipping integration remains in place"
+    ]
+  }
+}

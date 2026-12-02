@@ -11,6 +11,7 @@ import '@/print/print-store.css';
 import NotFound from './not-found';
 import { CatalogVisibility } from '@/catalog/catalog-visibility';
 import { productionGuidance, productStructuredData, isPrintedYardSign } from '@/print/artwork';
+import { YardPreview } from '@/print/yard-preview';
 
 function usePrintProducts() {
   const { hiddenIds } = useContext(CatalogVisibility);
@@ -54,6 +55,13 @@ function Configurator({ product, titleAs = 'h1' }: { product: PrintProduct; titl
   const [sendState, setSendState] = useState('');
   const [sending, setSending] = useState(false);
   const requestRef = useRef<HTMLDivElement>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
+  const previewLogoFile = useRef<File | null>(null);
+  function setPreviewLogo(file: File | null) {
+    const previous = previewLogoFile.current;
+    setFile(current => file || (current === previous ? null : current));
+    previewLogoFile.current = file;
+  }
   useEffect(() => {
     const params = new URLSearchParams(search);
     const requested = product.variants.find(v => v.id === params.get('variant'));
@@ -123,10 +131,10 @@ function Configurator({ product, titleAs = 'h1' }: { product: PrintProduct; titl
 
   return <>
     <section className="container print-pdp" id="build-your-signs">
-      <div className="print-gallery">
-        <div className="print-main-image"><img src={product.images[photo]?.src + '&width=1200'} alt={product.title} width="1200" height="1200" fetchPriority="high" /></div>
+      <div className="print-gallery" ref={previewRef}>
+        {isPrintedYardSign(product) ? <YardPreview product={product} variant={variant} onLogo={setPreviewLogo} /> : <><div className="print-main-image"><img src={product.images[photo]?.src + '&width=1200'} alt={product.title} width="1200" height="1200" fetchPriority="high" /></div>
         {product.images.length > 1 && <div className="print-thumbnails" aria-label="Product photos">{product.images.map((image, i) => <button type="button" key={image.src} aria-label={`View photo ${i + 1}`} aria-pressed={photo === i} onClick={() => setPhoto(i)}><img src={image.src + '&width=120'} alt="" width="80" height="80" loading="lazy" /></button>)}</div>}
-        <div className="print-art-note"><FileCheck2 size={23} /><div><strong>Your brand gets the final say.</strong><p>Review and approve your artwork before production begins.</p></div></div>
+        <div className="print-art-note"><FileCheck2 size={23} /><div><strong>Your brand gets the final say.</strong><p>Review and approve your artwork before production begins.</p></div></div></>}
       </div>
       <div className="print-config">
         <p className="print-kicker">{product.category} · Made for your brand</p>
@@ -136,6 +144,7 @@ function Configurator({ product, titleAs = 'h1' }: { product: PrintProduct; titl
           {product.options.map((option, index) => <fieldset key={option.name}><legend><span>{index + 1}</span>{option.name}</legend>
             {option.values.length <= 6 ? <div className="print-option-grid">{option.values.map(value => <button type="button" key={value} className={variant.values[index] === value ? 'selected' : ''} aria-pressed={variant.values[index] === value} onClick={() => choose(index, value)}>{value.replace(/\s*\(\d+ per sheet\)/, '')}{variant.values[index] === value && <Check size={15} />}</button>)}</div>
             : <select aria-label={option.name} value={variant.values[index]} onChange={e => choose(index, e.target.value)}>{option.values.map(value => <option key={value}>{value}</option>)}</select>}
+            {isPrintedYardSign(product) && /^size$/i.test(option.name) && <button className="yard-back-to-preview" type="button" onClick={() => previewRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })}>See this size in the preview <ArrowRight size={14} /></button>}
           </fieldset>)}
           {!variant.fixedQuantity && <fieldset><legend><span>{product.options.length + 1}</span>{variant.packSize > 1 ? 'How many pieces?' : 'Quantity'}</legend>
             <div className="print-quantity"><button type="button" aria-label="Decrease quantity" onClick={() => setQuantity(Math.max(variant.packSize, quantity - variant.packSize))}>−</button><input aria-label="Quantity" type="number" min={variant.packSize} max={100000} step={variant.packSize} value={quantity || ''} onChange={e => setQuantity(Number(e.target.value))} /><button type="button" aria-label="Increase quantity" onClick={() => setQuantity(quantity + variant.packSize)}>+</button></div>
@@ -229,6 +238,7 @@ export default function PrintStorePage() {
       : section === 'yard-signs' ? <>
         <section className="print-yard-intro container"><p className="print-kicker">Custom yard signs · Printed in Chicago, USA</p><h1>Your message.<br /><em>Made to get noticed.</em></h1><p>Put your business on the map with full-color yard signs for jobsites, property listings, events and local campaigns. Choose your size, add your brand and let Merch Club handle the print.</p><p className="print-rush-note">Same-day shipping is available on qualifying print-ready orders. Cutoff, quantity and production availability apply.</p><a href="#build-your-signs" className="button primary">Build your yard signs<ArrowRight size={18} /></a></section>
         {yard ? <Configurator key={yard.handle} product={yard} titleAs="h2" /> : <section className="container print-closing"><h2>Your next sign starts here.</h2><Link href="/contact" className="button primary">Get a yard sign quote<ArrowRight size={18} /></Link></section>}
+        <section className="container yard-how-it-works" aria-label="How your yard sign project works"><div><span>1</span><div><strong>See what you’re choosing.</strong><p>Compare real dimensions, try your logo and check the quantity price.</p></div></div><div><span>2</span><div><strong>Your artwork gets a final check.</strong><p>You review and approve the proof before anything prints.</p></div></div><div><span>3</span><div><strong>We confirm the route.</strong><p>Production, shipping and your delivery requirements are checked before payment.</p></div></div></section>
         <section className="container print-collection"><p className="print-kicker">More ways to get noticed</p><h2 className="print-section-title">Find your fit.</h2><div className="print-grid">{visibleProducts.filter(p => p.section === 'yard-signs' && p.handle !== yard?.handle).map(p => <ProductCard key={p.id} product={p} />)}</div></section>
       </> : <TradeShowCollection key={path} pathname={path} />}
     </main><SiteFooter /><StartProjectModal open={projectOpen} onClose={() => setProjectOpen(false)} /></>;

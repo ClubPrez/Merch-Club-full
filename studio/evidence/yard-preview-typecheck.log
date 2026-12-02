@@ -1,0 +1,2 @@
+> @workspace/merch-club@0.0.0 typecheck /workspace/scratch/29f12be3c176/merch-club/artifacts/merch-club
+> tsc -p tsconfig.json --noEmit

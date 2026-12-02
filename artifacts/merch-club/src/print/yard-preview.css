@@ -1,0 +1,58 @@
+.yard-preview { --yard-ink:#203e56;--yard-line:#dce5eb;min-width:0;color:#203e56; }
+.yard-preview-heading { display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px; }
+.yard-preview-heading p { font-size:10px;font-weight:750;letter-spacing:.15em;margin:0 0 7px;color:#678095; }
+.yard-preview-heading h3 { font-size:24px;line-height:1.15;font-weight:650;letter-spacing:-.035em;margin:0; }
+.yard-preview-heading>span { display:flex;align-items:center;gap:7px;font-size:11px;white-space:nowrap;color:#526b62; }
+.yard-preview-heading>span>span { width:6px;height:6px;border-radius:50%;background:#658a76;box-shadow:0 0 0 4px #edf3ef; }
+.yard-view-tabs { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:5px;border:1px solid var(--yard-line);border-radius:9px 9px 0 0;background:#f8fafb;gap:4px; }
+.yard-view-tabs button { display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid transparent;background:transparent;border-radius:5px;color:#5c7181;font-size:12px;font-weight:600;padding:8px 4px; }
+.yard-view-tabs button[aria-selected=true] { border-color:#d2dfe8;background:#fff;color:#203e56;box-shadow:0 2px 5px #203e5610; }
+.yard-preview button:focus-visible,.yard-preview input:focus-visible { outline:2px solid #345471;outline-offset:3px; }
+.yard-stage { aspect-ratio:6/5;position:relative;isolation:isolate;overflow:hidden;background:#f8fafb;border:1px solid var(--yard-line);border-top:0;perspective:1100px;container-type:inline-size; }
+.yard-stage-yard { background:#9fae82; }
+.yard-scene-photo { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%; }
+.yard-stage-yard::after { content:'';position:absolute;inset:auto 0 0;height:18%;background:linear-gradient(transparent,#071b1170);pointer-events:none;z-index:3; }
+.yard-dimension-chip { display:flex;align-items:center;gap:7px;position:absolute;top:16px;left:16px;padding:8px 10px;background:#ffffffed;border:1px solid #ffffffa8;box-shadow:0 2px 15px #172c2910;border-radius:5px;color:#203e56;font-size:13px;font-weight:750;z-index:4;backdrop-filter:blur(10px); }
+.yard-dimension-chip span { font-size:10px;color:#617585;font-weight:500;border-left:1px solid #d4dce2;padding-left:7px; }
+.yard-board { position:absolute;left:50%;transform:translateX(-50%);z-index:2;transition:width .5s cubic-bezier(.22,1,.36,1),aspect-ratio .5s,bottom .5s;filter:drop-shadow(3px 5px 3px #0f241d38); }
+.yard-board-solid { position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(var(--yard-angle));transition:transform .55s cubic-bezier(.22,1,.36,1); }
+.yard-face { position:absolute;inset:0;backface-visibility:hidden;border:1px solid #d5d9d9;background:#fff;transform:translateZ(1px); }
+.yard-face svg { width:100%;height:100%;display:block;font-family:Inter,Arial,sans-serif; }
+.yard-back { transform:rotateY(180deg) translateZ(1px); }
+.yard-edge { position:absolute;left:100%;top:0;width:2px;height:100%;transform:translateX(-1px) rotateY(90deg);transform-origin:left;background:repeating-linear-gradient(#e3e2d7 0 2px,#a8b1b3 2px 3px);backface-visibility:visible; }
+.yard-stage-rotate { background:radial-gradient(ellipse at 50% 45%,#fff 10%,#edf2f6 100%); }
+.yard-ground-shadow { position:absolute;left:50%;bottom:12%;height:3.5%;background:#102d21;opacity:.23;transform:translateX(-33%) skewX(-37deg);filter:blur(8px);border-radius:50%;z-index:1; }
+.yard-stage-rotate .yard-ground-shadow { background:#344c60;opacity:.15; }
+.yard-wire { position:absolute;bottom:14%;height:20%;width:15.278%;left:50%;transform:translateX(-50%);z-index:1; }
+.yard-wire i { position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(90deg,#909b9b,#e9ece8,#86918e);box-shadow:1px 1px 1px #263f3330; }
+.yard-wire i:first-child { left:0; }.yard-wire i:nth-child(2) { right:0; }
+.yard-wire b { position:absolute;top:60%;height:2px;left:0;right:0;background:linear-gradient(#dfe3de,#87928c); }
+.yard-context-label { position:absolute;left:17px;bottom:17px;z-index:4;display:flex;align-items:center;gap:7px;color:#fff;font-size:11px;letter-spacing:.01em; }
+.yard-measure-lines { position:absolute;inset:0;width:100%;height:100%;font:18px Inter,Arial,sans-serif;fill:#345471;z-index:3;pointer-events:none; }
+.yard-reference { fill:none;stroke:#96aec0;stroke-width:2;stroke-dasharray:6 5; }
+.yard-measure-lines .yard-reference-caption { font-size:15px;fill:#617585; }
+.yard-stage-measure .yard-board { filter:drop-shadow(0 7px 12px #203e5614); }
+.yard-turn-label { position:absolute;bottom:17px;left:17px;font-size:12px;font-weight:700; }
+.yard-turn-label span { display:block;font-size:11px;font-weight:400;color:#6c8090;margin-top:4px; }
+.yard-rotation { display:flex;align-items:center;gap:10px;border:1px solid var(--yard-line);border-top:0;padding:14px 16px;background:#fff;font-size:12px; }
+.yard-rotation input { flex:1;min-width:40px;accent-color:#345471; }
+.yard-rotation button { background:#fff;border:1px solid #cad7e0;border-radius:5px;min-height:36px;padding:7px 10px;white-space:nowrap;font-size:12px;font-weight:650; }
+.yard-source-photo { display:block;width:100%;height:100%;object-fit:contain;padding:20px;background:#fff; }
+.yard-size-insight { padding:18px 19px;background:#fff;border:1px solid var(--yard-line);border-top:0;border-radius:0 0 8px 8px; }
+.yard-size-insight>div { display:flex;justify-content:space-between;align-items:baseline;gap:12px; }
+.yard-size-insight strong { font-size:20px;letter-spacing:-.03em;white-space:nowrap; }
+.yard-size-insight span { font-size:11px;color:#687e8f;text-align:right;line-height:1.5; }
+.yard-size-insight p { color:#526675;font-size:13px;line-height:1.6;margin:9px 0 0; }
+.yard-logo-bar { display:flex;align-items:center;gap:9px;padding:19px 0 16px; }
+.yard-logo-bar>div { min-width:0;flex:1; }.yard-logo-bar strong { font-size:14px; }.yard-logo-bar p { font-size:12px;color:#667b8b;margin:6px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px; }
+.yard-logo-bar button { display:flex;align-items:center;gap:8px;flex-shrink:0;min-height:42px;border:1px solid #b4c5d2;background:linear-gradient(#fff,#f5f8fa);box-shadow:0 2px 3px #203e560a;border-radius:5px;padding:10px 12px;font-size:12px;font-weight:700; }
+.yard-logo-bar .yard-clear-logo { padding:10px; }
+.yard-preview-note { display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.6;color:#6a7d8b;margin:0; }.yard-preview-note svg { flex-shrink:0;margin-top:1px; }
+.yard-preview-error { color:#8c3d2d;font-size:12px;line-height:1.5;margin:0 0 10px; }
+.yard-back-to-preview { display:none; }
+.print-store .yard-how-it-works { display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #dce5eb;border-bottom:1px solid #dce5eb;margin-bottom:40px;padding-block:24px;gap:30px; }
+.yard-how-it-works>div { display:flex;align-items:flex-start;gap:12px; }.yard-how-it-works>div>span { display:grid;place-items:center;flex-shrink:0;width:26px;height:26px;border:1px solid #c7d5df;border-radius:50%;font-size:11px;color:#345471; }
+.yard-how-it-works strong { font-size:14px;font-weight:650; }.yard-how-it-works p { margin:7px 0 0;font-size:13px;line-height:1.6;color:#637480; }
+@media(max-width:1050px) { .yard-view-tabs button { font-size:11px;gap:4px; }.yard-view-tabs button svg { width:14px; }.yard-preview-heading h3 { font-size:22px; }.yard-preview-heading>span { font-size:10px; } }
+@media(max-width:760px) { .yard-preview-heading { margin-bottom:15px; }.yard-preview-heading h3 { font-size:23px; }.yard-view-tabs button { flex-direction:column;gap:6px;min-height:57px;font-size:11px;padding:7px 2px; }.yard-dimension-chip { top:12px;left:12px;font-size:11px;padding:7px 8px; }.yard-context-label { bottom:13px;left:12px;font-size:10px; }.yard-size-insight { padding:15px; }.yard-size-insight>div { align-items:center; }.yard-logo-bar { flex-wrap:wrap;gap:8px; }.yard-logo-bar strong { font-size:13px; }.yard-logo-bar p { max-width:170px;font-size:11px; }.yard-logo-bar button { padding:10px;font-size:11px;gap:6px; }.yard-preview-note { font-size:12px; }.print-store .yard-back-to-preview { display:flex;gap:7px;align-items:center;background:#fff;border:0;color:#345471;font-size:13px;font-weight:650;margin-top:12px;padding:6px 0; }.print-store .yard-how-it-works { grid-template-columns:1fr;gap:18px;padding-block:22px; }.yard-how-it-works p { margin-top:4px; } }
+@media(prefers-reduced-motion:reduce) { .yard-board,.yard-board-solid { transition:none; } }
