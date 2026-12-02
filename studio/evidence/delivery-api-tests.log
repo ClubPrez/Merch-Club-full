@@ -1,0 +1,44 @@
+{"level":30,"time":1796180672078,"pid":52,"hostname":"85956cbc4622","req":{"id":1,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":200},"responseTime":14,"msg":"request completed"}
+✔ public catalog recheck prices complete sign sheets and leaves shipping unknown (42.041064ms)
+{"level":30,"time":1796180672091,"pid":52,"hostname":"85956cbc4622","req":{"id":2,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":200},"responseTime":1,"msg":"request completed"}
+✔ bulk sign pricing selects the exact size, decoration and bundle quantity (5.657889ms)
+{"level":30,"time":1796180672095,"pid":52,"hostname":"85956cbc4622","req":{"id":3,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":200},"responseTime":1,"msg":"request completed"}
+✔ a quantity listing never replaces a cheaper matching sheet configuration (3.27471ms)
+{"level":30,"time":1796180672098,"pid":52,"hostname":"85956cbc4622","req":{"id":4,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":400},"responseTime":1,"msg":"request completed"}
+{"level":30,"time":1796180672100,"pid":52,"hostname":"85956cbc4622","req":{"id":5,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":400},"responseTime":1,"msg":"request completed"}
+{"level":30,"time":1796180672102,"pid":52,"hostname":"85956cbc4622","req":{"id":6,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":400},"responseTime":1,"msg":"request completed"}
+{"level":30,"time":1796180672104,"pid":52,"hostname":"85956cbc4622","req":{"id":7,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":400},"responseTime":1,"msg":"request completed"}
+{"level":30,"time":1796180672106,"pid":52,"hostname":"85956cbc4622","req":{"id":8,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":400},"responseTime":1,"msg":"request completed"}
+{"level":30,"time":1796180672107,"pid":52,"hostname":"85956cbc4622","req":{"id":9,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":400},"responseTime":0,"msg":"request completed"}
+{"level":30,"time":1796180672110,"pid":52,"hostname":"85956cbc4622","req":{"id":10,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":400},"responseTime":1,"msg":"request completed"}
+✔ invalid quantities, products and ZIP codes never reach the supplier (14.653644ms)
+{"level":30,"time":1796180672113,"pid":52,"hostname":"85956cbc4622","req":{"id":11,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":200},"responseTime":2,"msg":"request completed"}
+{"level":30,"time":1796180672114,"pid":52,"hostname":"85956cbc4622","req":{"id":12,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":200},"responseTime":0,"msg":"request completed"}
+✔ account quote uses the matched API variant index and separate freight markup (4.582093ms)
+{"level":30,"time":1796180672117,"pid":52,"hostname":"85956cbc4622","req":{"id":13,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":200},"responseTime":1,"msg":"request completed"}
+✔ the storefront calculator prices complete packs, filters unsupported air services and applies 6% once (2.701825ms)
+{"level":30,"time":1796180672119,"pid":52,"hostname":"85956cbc4622","req":{"id":14,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":200},"responseTime":0,"msg":"request completed"}
+{"level":30,"time":1796180672121,"pid":52,"hostname":"85956cbc4622","req":{"id":15,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":200},"responseTime":1,"msg":"request completed"}
+{"level":30,"time":1796180672123,"pid":52,"hostname":"85956cbc4622","req":{"id":16,"method":"POST","url":"/api/print/quote"},"res":{"statusCode":200},"responseTime":1,"msg":"request completed"}
+✔ missing rates remain unknown, explicit zero is free and production gaps remain unconfirmed (5.342198ms)
+{"level":30,"time":1796180672049,"pid":53,"hostname":"85956cbc4622","req":{"id":1,"method":"GET","url":"/api/print/openapi.json"},"res":{"statusCode":200},"responseTime":6,"msg":"request completed"}
+{"level":30,"time":1796180672068,"pid":53,"hostname":"85956cbc4622","req":{"id":2,"method":"GET","url":"/api/print/products/yard-sign-and-h-stake-1"},"res":{"statusCode":200},"responseTime":8,"msg":"request completed"}
+✔ discovery describes supported tools without claiming a checkout integration (42.337276ms)
+{"level":30,"time":1796180672074,"pid":53,"hostname":"85956cbc4622","req":{"id":3,"method":"GET","url":"/api/print/products/yard-sign-and-h-stake-1/artwork"},"res":{"statusCode":200},"responseTime":2,"msg":"request completed"}
+{"level":30,"time":1796180672076,"pid":53,"hostname":"85956cbc4622","req":{"id":4,"method":"GET","url":"/api/print/products/yard-sign-and-h-stake-1/artwork"},"res":{"statusCode":400},"responseTime":1,"msg":"request completed"}
+✔ selected artwork size and pack rules are explicit, unknown production fields remain unknown (6.745785ms)
+{"level":30,"time":1796180672079,"pid":53,"hostname":"85956cbc4622","req":{"id":5,"method":"GET","url":"/api/print/products"},"res":{"statusCode":200},"responseTime":1,"msg":"request completed"}
+{"level":30,"time":1796180672081,"pid":53,"hostname":"85956cbc4622","req":{"id":6,"method":"GET","url":"/api/print/products/yard-sign-and-h-stake-24-x-36"},"res":{"statusCode":404},"responseTime":1,"msg":"request completed"}
+{"level":30,"time":1796180672082,"pid":53,"hostname":"85956cbc4622","req":{"id":7,"method":"GET","url":"/api/print/products/yard-sign-and-h-stake-24-x-36/artwork"},"res":{"statusCode":404},"responseTime":0,"msg":"request completed"}
+✔ hidden products stay out of discovery, details and template endpoints (5.946811ms)
+✔ product and freight use separate approved pricing rules (0.852273ms)
+✔ sign sheet and fixed-quantity bundles cannot silently turn into individual units (0.287609ms)
+✔ money parsing rejects missing or invalid amounts and preserves free shipping (0.159779ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 447.209857

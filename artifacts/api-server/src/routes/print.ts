@@ -4,6 +4,7 @@ import { checkedQuantity, dollarsToCents, sellingProductCents, sellingShippingCe
 import catalog from '../../../merch-club/src/print/catalog.json';
 import { priceConfiguration } from '../../../merch-club/src/print/catalog';
 import { productionGuidance } from '../../../merch-club/src/print/artwork';
+import { deliveryEstimate, type ShippingOption } from '../lib/soardist-delivery';
 
 const router = Router();
 const limit = rateLimit({ windowMs: 60_000, max: 20, message: 'Please wait a moment before updating your estimate.' });
@@ -37,9 +38,13 @@ router.post('/print/quote', limit, async (req, res) => {
   try {
     const priced = priceConfiguration(product, variant, quantity);
     const pricingProduct = priced.product; const pricingVariant = priced.variant;
+    // Independent reads run together so both two-request chains fit the function timeout.
+    const deliveryPromise = deliveryEstimate(pricingProduct.handle, pricingVariant.label, quantity, pricingVariant.packSize, zip).catch(() => null);
     let costCents: number | null = null;
     let shippingCostCents: number | null = null;
     let productionTime: string | null = null;
+    let productionSource: string | null = null;
+    let shippingOptions: ShippingOption[] = [];
     let source = 'published-catalog';
     // Live reads use the account key. Sandbox prices are never used on the public website.
     const liveKey = process.env.SOARDIST_LIVE_KEY;
@@ -57,6 +62,7 @@ router.post('/print/quote', limit, async (req, res) => {
       if (!Array.isArray(quote.items) || quote.items.length !== 1 || quote.items[0].handle !== pricingProduct.handle) throw new Error('Please request a project quote for this configuration.');
       costCents = dollarsToCents(quote.items[0].amount);
       productionTime = typeof quote.items[0].production_time === 'string' ? quote.items[0].production_time.slice(0, 100) : null;
+      if (productionTime) productionSource = 'supplier_quote';
       // Only an explicit shipping amount for the requested destination is usable. Unknown remains null.
       if (zip) shippingCostCents = dollarsToCents(quote.shipping_cost ?? quote.shipping?.amount);
       source = 'account-api';
@@ -68,15 +74,23 @@ router.post('/print/quote', limit, async (req, res) => {
       if (packCostCents !== null) costCents = packCostCents * (quantity / pricingVariant.packSize);
     }
     if (costCents === null || costCents <= 0) throw new Error('Please request a project quote for this configuration.');
+    // Shipping is a separate calculator on the supplier storefront, not a quote field.
+    // Its failure must not erase a successful account price check.
+    const delivery = await deliveryPromise;
+    if (delivery) {
+      shippingOptions = delivery.shippingOptions;
+      if (!productionTime && delivery.productionTime) { productionTime = delivery.productionTime; productionSource = 'published_quantity_guidance'; }
+    }
     const subtotalCents = sellingProductCents(costCents);
-    const shippingCents = sellingShippingCents(shippingCostCents);
+    const shippingCents = shippingOptions.find(o => o.method === 'ground')?.amountCents ?? sellingShippingCents(shippingCostCents);
     const publishedProduction = productionGuidance(product);
     res.json({
       handle: product.handle, variantId: variant.id, quantity, subtotalCents,
       unitCents: subtotalCents / quantity, shippingCents,
       totalBeforeTaxCents: shippingCents === null ? null : subtotalCents + shippingCents,
-      productionTime: productionTime || publishedProduction.estimate, productionStatus: productionTime ? 'supplier_quote' : publishedProduction.status,
+      productionTime: productionTime || publishedProduction.estimate, productionStatus: productionSource || publishedProduction.status,
       productionStartsAfter: 'artwork_approval', transitIncluded: false,
+      shippingOptions, shippingService: shippingCents === null ? null : 'FedEx Ground',
       shippingMessage: shippingCents === null ? 'A destination-specific shipping quote is required before payment.' : 'Estimated for the requested destination.',
       source, estimated: true, currency: 'USD', quotedAt: new Date().toISOString(),
       shippingStatus: shippingCents === null ? 'pending' : 'estimated',

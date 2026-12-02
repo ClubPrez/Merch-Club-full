@@ -11,9 +11,20 @@ const fetchActual = globalThis.fetch;
 let server, origin;
 let supplierCalls = [];
 let shipping = 15;
+let calculatorRates = null;
+let quoteProduction = '3 business days';
 before(async () => {
   delete process.env.SOARDIST_LIVE_KEY;
   globalThis.fetch = async (url, init) => {
+    if (String(url) === 'https://www.soardistusa.com/catalog.json') return Response.json({
+      cats: [], prods: products.map(p => ({ h: p.handle, v: p.variants.map(v => [v.label]), a: [{ t: 'Production Time', items: [
+        { t: '1 Business Day 10-100pcs', p: 0 }, { t: '2 Business Day 301-500pcs', p: 0 }, { t: '5 Business Day 20001-3000pcs', p: 0 },
+      ] }] })),
+    });
+    if (String(url) === 'https://www.soardistusa.com/api/ship-rates') {
+      supplierCalls.push({ url: String(url), body: JSON.parse(init.body), headers: init.headers });
+      return calculatorRates === null ? Response.json({}, { status: 503 }) : Response.json({ rates: [calculatorRates] });
+    }
     if (String(url).startsWith('https://b2b.soardistusa.com/')) {
       supplierCalls.push({ url: String(url) });
       const handle = /products\/([^/]+)\.json/.exec(String(url))[1];
@@ -22,8 +33,10 @@ before(async () => {
     }
     if (String(url).startsWith('https://www.soardistusa.com/api/v1/')) {
       supplierCalls.push({ url: String(url), body: init?.body ? JSON.parse(init.body) : null });
-      if (String(url).endsWith('/quote')) return Response.json({ items: [{ handle: product.handle, amount: 60, production_time: '3 business days' }], subtotal: 60, shipping_cost: shipping });
-      return Response.json({ handle: product.handle, variants: [{ index: 37, title: variant.label }] });
+      if (String(url).endsWith('/quote')) return Response.json({ items: [{ handle: JSON.parse(init.body).items[0].handle, amount: 60, production_time: quoteProduction }], subtotal: 60, shipping_cost: shipping });
+      const handle = String(url).split('/').at(-1);
+      const selected = products.find(p => p.handle === handle);
+      return Response.json({ handle, variants: selected.variants.map((v, i) => ({ index: 37 + i, title: v.label })) });
     }
     return fetchActual(url, init);
   };
@@ -46,7 +59,7 @@ test('bulk sign pricing selects the exact size, decoration and bundle quantity',
   const r = await quote({ quantity: 100 });
   assert.equal(r.status, 200);
   assert.equal(r.body.subtotalCents, 4833);
-  assert.match(supplierCalls.at(-1).url, /yard-sign-and-h-stake-24-x-18\.json$/);
+  assert.ok(supplierCalls.some(c => /yard-sign-and-h-stake-24-x-18\.json$/.test(c.url)));
 });
 test('a quantity listing never replaces a cheaper matching sheet configuration', async () => {
   const r = await quote({ quantity: 10 });
@@ -67,4 +80,31 @@ test('account quote uses the matched API variant index and separate freight mark
   assert.equal(supplierCalls.some(c => c.url.includes('/orders')), false);
   shipping = undefined;
   assert.equal((await quote({ zip: '68124' })).body.shippingCents, null);
+});
+test('the storefront calculator prices complete packs, filters unsupported air services and applies 6% once', async () => {
+  quoteProduction = null;
+  calculatorRates = { ground: 17.25, '2day': 24.9, overnight: 40.77 };
+  const r = await quote({ zip: '68124' });
+  assert.equal(r.status, 200); assert.equal(r.body.shippingCents, 1829);
+  assert.equal(r.body.totalBeforeTaxCents, 11829);
+  assert.deepEqual(r.body.shippingOptions, [{ method: 'ground', label: 'FedEx Ground', amountCents: 1829 }]);
+  assert.equal(r.body.productionTime, '1 business day');
+  assert.equal(r.body.productionStatus, 'published_quantity_guidance');
+  const request = supplierCalls.filter(c => c.url.endsWith('/ship-rates')).at(-1);
+  assert.equal(request.body.jobs[0].sel.qty, 3);
+  assert.equal(request.body.jobs[0].sel.vi, 0);
+  assert.equal(request.headers.Authorization, undefined);
+  assert.equal(JSON.stringify(r.body).includes('sd_live_'), false);
+});
+test('missing rates remain unknown, explicit zero is free and production gaps remain unconfirmed', async () => {
+  calculatorRates = {};
+  let r = await quote({ zip: '68124', quantity: 200 });
+  assert.equal(r.body.shippingCents, null); assert.equal(r.body.productionTime, null);
+  calculatorRates = { ground: 0 };
+  r = await quote({ zip: '68124', quantity: 350 });
+  assert.equal(r.body.shippingCents, 0); assert.equal(r.body.productionTime, '2 business days');
+  calculatorRates = null;
+  r = await quote({ zip: '68124', quantity: 3000 });
+  assert.equal(r.body.shippingCents, null); assert.equal(r.body.productionTime, null);
+  assert.equal(supplierCalls.some(c => c.url.includes('/orders')), false);
 });

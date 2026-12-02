@@ -1,0 +1,41 @@
+{
+  "status": "verified_locally_ready_for_preview",
+  "key_verification": {
+    "provider": "Vercel dashboard",
+    "environments": [
+      "Production",
+      "Preview"
+    ],
+    "type": "Secret",
+    "account_price_read": "passed on refreshed 50b1945 preview"
+  },
+  "source_contracts": [
+    "https://www.soardistusa.com/app.js?v=1796215000wlf",
+    "https://www.soardistusa.com/catalog.json",
+    "POST https://www.soardistusa.com/api/ship-rates",
+    "GET https://www.soardistusa.com/api/v1/products/{handle}",
+    "POST https://www.soardistusa.com/api/v1/quote"
+  ],
+  "implementation": [
+    "Account key stays server-side",
+    "Public shipping calculator receives no credential",
+    "Exact variant labels map to current storefront indexes",
+    "Pack quantities preserved",
+    "Separate 6% freight markup",
+    "Yard signs and Global Express show Ground only",
+    "Quantity-specific production bands only; missing or malformed bands remain unconfirmed",
+    "Product pricing and delivery reads run concurrently within the 30-second function budget"
+  ],
+  "validation": {
+    "api_tests": "13 passed",
+    "frontend_typecheck": "passed",
+    "production_build": "2060/2060 routes prerendered",
+    "real_supplier_ui_qa": "studio/evidence/delivery-checks.json",
+    "mobile_screenshot": "studio/evidence/delivery-mobile.png"
+  },
+  "remaining": [
+    "Date-specific delivery requires a supported transit contract; current supplier transit endpoint requires session authentication",
+    "Templates retain existing verification status",
+    "Checkout and supplier order submission are not connected"
+  ]
+}

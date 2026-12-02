@@ -17,7 +17,7 @@ function usePrintProducts() {
   return printProducts.filter(p => !hiddenIds.includes(p.id));
 }
 
-type Quote = { subtotalCents: number; unitCents: number; shippingCents: number | null; totalBeforeTaxCents: number | null; source: string; productionTime: string | null };
+type Quote = { subtotalCents: number; unitCents: number; shippingCents: number | null; totalBeforeTaxCents: number | null; source: string; productionTime: string | null; shippingService?: string; shippingOptions?: { method: string; label: string; amountCents: number }[] };
 
 function PrintNav({ section }: { section: string }) {
   return <nav className="print-nav container" aria-label="Shop collections">
@@ -131,7 +131,7 @@ function Configurator({ product, titleAs = 'h1' }: { product: PrintProduct; titl
       <div className="print-config">
         <p className="print-kicker">{product.category} · Made for your brand</p>
         <Heading>{product.title}</Heading><p className="print-lede">{product.description}</p>
-        <div className="print-main-price" aria-live="polite">{displayedUnit ? <><strong>{printMoney(displayedUnit)}</strong><span>/ {variant.unitLabel}</span></> : <strong>Let’s price your project</strong>}<small>{quote?.source === 'account-api' ? 'Supplier estimate' : 'Catalog estimate'} · selected configuration</small></div>
+        <div className="print-main-price" aria-live="polite">{displayedUnit ? <><strong>{printMoney(displayedUnit)}</strong><span>/ {variant.unitLabel}</span></> : <strong>Let’s price your project</strong>}<small>{quote?.source === 'account-api' ? 'Updated estimate' : 'Catalog estimate'} · selected configuration</small></div>
         <div className="print-choices">
           {product.options.map((option, index) => <fieldset key={option.name}><legend><span>{index + 1}</span>{option.name}</legend>
             {option.values.length <= 6 ? <div className="print-option-grid">{option.values.map(value => <button type="button" key={value} className={variant.values[index] === value ? 'selected' : ''} aria-pressed={variant.values[index] === value} onClick={() => choose(index, value)}>{value.replace(/\s*\(\d+ per sheet\)/, '')}{variant.values[index] === value && <Check size={15} />}</button>)}</div>
@@ -147,12 +147,14 @@ function Configurator({ product, titleAs = 'h1' }: { product: PrintProduct; titl
         {!validQty && <p className="print-validation" role="alert">Choose a quantity in multiples of {variant.packSize}.</p>}
         <div className="print-price-summary">
           <div><span>{quantity.toLocaleString()} {isSigns ? 'pieces' : 'items'}</span><strong>{displayedSubtotal ? printMoney(displayedSubtotal) : 'Quote required'}</strong></div>
-          <div><span>Shipping</span><span>{quote?.shippingCents != null ? printMoney(quote.shippingCents) : 'Confirmed with your quote'}</span></div>
+          <div><span>{quote?.shippingService || 'Shipping'}</span><span>{quote?.shippingCents != null ? printMoney(quote.shippingCents) : 'Confirmed with your quote'}</span></div>
           <p>Taxes and delivery confirmed before payment.</p>
           <section className="print-delivery-box" aria-label="Shipping and production estimates">
             <h3><Truck size={19} />Shipping & production</h3>
             <p className="print-help">Enter your delivery ZIP to check your estimate. We confirm the service and delivery date before payment.</p>
             <div className="print-zip"><MapPin size={18} /><input aria-label="Delivery ZIP code" autoComplete="postal-code" placeholder="Delivery ZIP" inputMode="numeric" maxLength={10} value={zip} onChange={e => setZip(e.target.value)} /><button type="button" onClick={refreshQuote} disabled={loading || !validQty}>{loading ? 'Checking…' : 'Check shipping'}</button></div>
+            {!!quote?.shippingOptions?.length && <ul className="print-shipping-options" aria-label="Estimated shipping services">{quote.shippingOptions.map(option => <li key={option.method}><span>{option.label}</span><strong>{option.amountCents === 0 ? 'Free' : printMoney(option.amountCents)}</strong></li>)}</ul>}
+            {quote?.totalBeforeTaxCents != null && <div className="print-estimated-total"><span>Estimated total before tax · Ground</span><strong>{printMoney(quote.totalBeforeTaxCents)}</strong></div>}
             <dl className="print-timing"><div><dt>Production</dt><dd>{productionEstimate || 'Confirmed with your project quote'}</dd></div><div><dt>Transit</dt><dd>Depends on destination and selected service</dd></div></dl>
             <p className="print-help">Production starts after artwork approval. Shipping time is additional.</p>
             {isPrintedYardSign(product) && <p className="print-help">{production.rush}</p>}

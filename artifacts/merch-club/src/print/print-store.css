@@ -126,6 +126,10 @@
 .print-store .print-timing div { display:grid;grid-template-columns:82px 1fr;gap:12px; }
 .print-store .print-timing dt { color:#666; }
 .print-store .print-timing dd { margin:0; }
+.print-store .print-shipping-options { list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;font-size:15px; }
+.print-store .print-shipping-options li,.print-store .print-estimated-total { display:flex;gap:14px;justify-content:space-between;align-items:baseline; }
+.print-store .print-shipping-options li { padding:10px 12px;border:1px solid #dbe3e9;border-radius:5px;background:#fff; }
+.print-store .print-estimated-total { padding-top:12px;border-top:1px solid #dbe3e9;font-size:14px;line-height:1.5; }
 .print-store .print-yard-intro .print-rush-note { font-size:13px;max-width:580px;line-height:1.6;color:#4c6478; }
 @media(max-width:760px) {
  .print-store .print-config :is(h1,h2) { font-size:30px; }

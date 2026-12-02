@@ -1,0 +1,41 @@
+{
+  "checks": [
+    "Real supplier product and storefront calculator calls",
+    "30 signs priced as 3 complete sheets",
+    "6% shipping markup applied once",
+    "Quantity-specific one-business-day production guidance",
+    "Ground-only yard sign service",
+    "Before-tax total displayed",
+    "390px mobile layout without overflow",
+    "Changing quantity clears the stale estimate"
+  ],
+  "quote": {
+    "handle": "yard-sign-and-h-stake-1",
+    "variantId": "42815690506320",
+    "quantity": 30,
+    "subtotalCents": 14500,
+    "unitCents": 483.3333333333333,
+    "shippingCents": 1829,
+    "totalBeforeTaxCents": 16329,
+    "productionTime": "1 business day",
+    "productionStatus": "published_quantity_guidance",
+    "productionStartsAfter": "artwork_approval",
+    "transitIncluded": false,
+    "shippingOptions": [
+      {
+        "method": "ground",
+        "label": "FedEx Ground",
+        "amountCents": 1829
+      }
+    ],
+    "shippingService": "FedEx Ground",
+    "shippingMessage": "Estimated for the requested destination.",
+    "source": "published-catalog",
+    "estimated": true,
+    "currency": "USD",
+    "quotedAt": "2026-12-02T03:04:07.781Z",
+    "shippingStatus": "estimated"
+  },
+  "errors": [],
+  "method": "Local production bundles, real supplier reads through environment proxy, empty review storage fixture; no orders, messages or payments"
+}
