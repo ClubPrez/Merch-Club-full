@@ -8,6 +8,8 @@ import { ladiesVest } from "./hologic-ladies-vest";
 import { mensVest } from "./hologic-mens-vest";
 import { mensQuarterZip } from "./hologic-mens-quarter-zip";
 import { womensFullZip } from "./hologic-womens-full-zip";
+import { stealthWomens } from "./hologic-stealth-womens";
+import { stealthMens } from "./hologic-stealth-mens";
 
 const root = "/showroom/hologic";
 
@@ -29,6 +31,8 @@ const archived = (id: string, data: ProductResearchData, chartTitle: string): Ho
   ({ id, path: `${root}/${id}`, aliases: [], data, chartTitle, archive: true });
 
 export const hologicProducts: HologicProduct[] = [
+  active("stealth-womens", stealthWomens, "Women's size guide", [], "LCK00042"),
+  active("stealth-mens", stealthMens, "Men's size guide", [], "MCK09406"),
   active("explorer-mens", explorerMens as ProductResearchData, "Men's size chart", ["explorer-mens-jacket"]),
   active("explorer-womens", explorerWomens, "Women's size chart", ["explorer-womens-jacket"]),
   active("us07l", additionalResearch.us07l, "Unisex size guide", ["us07l-details"], "US07L"),

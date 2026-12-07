@@ -8,6 +8,8 @@ import { ladiesVest } from "./hologic-ladies-vest";
 import { mensVest } from "./hologic-mens-vest";
 import { mensQuarterZip } from "./hologic-mens-quarter-zip";
 import { womensFullZip } from "./hologic-womens-full-zip";
+import { stealthWomensGallery } from "./hologic-stealth-womens";
+import { stealthMensGallery } from "./hologic-stealth-mens";
 
 const root = `${import.meta.env.BASE_URL}images/showrooms/hologic/clean/`;
 type Photo = { id: number; label: string; thumbnail: string; image: string; width: number; height: number };
@@ -36,6 +38,8 @@ const ordered = (items: GalleryItem[]) => {
 };
 
 export const galleryImages: Record<string, GalleryItem[]> = {
+  "stealth-womens": stealthWomensGallery,
+  "stealth-mens": stealthMensGallery,
   "explorer-mens": ordered([
     clean("explorer-mens", 1, "Model", "Health", "HEALTH chest · on model, angled front"),
     clean("explorer-mens", 2, "Model", "Health", "HEALTH chest · on model, full-length"),

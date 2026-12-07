@@ -31,6 +31,8 @@ const BASE_URL = 'https://merchclub.com';
 // ---------------------------------------------------------------------------
 const ROUTE_META = {
   ...Object.fromEntries([
+    ["stealth-womens", "Cutter & Buck Stealth Women's Hybrid Quilted Windbreaker"],
+    ["stealth-mens", "Cutter & Buck Stealth Men's Hybrid Quilted Windbreaker"],
     ["explorer-mens", "Explorer Men's Full Zip Jacket"],
     ["explorer-womens", "Explorer Women's Full Zip Jacket"],
     ["explorer-womens-jacket", "Explorer Women's Full Zip — Product Details"],

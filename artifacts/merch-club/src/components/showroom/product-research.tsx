@@ -28,6 +28,7 @@ export type ProductResearchData = Omit<typeof ladiesVest, "inventory" | "invento
   inventoryPending?: boolean;
   photoCaption?: string;
   intro?: string;
+  description?: string;
   mockupsPending?: boolean;
 };
 
@@ -121,6 +122,7 @@ function ProductResearchView({ v, chartTitle, photoItems, sourceItems, totalSupp
     <>
         <section id="garment" aria-labelledby="h-garment" className="scroll-mt-6">
           <SH num={embedded ? "A" : "02"} title="The garment" />
+          {v.description && <p className="mb-8 max-w-3xl text-base leading-relaxed text-[#4a5368]" data-testid="text-product-description">{v.description}</p>}
           <h2 id="h-garment" className="sr-only">The garment</h2>
           <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
             <dl className="divide-y divide-[#1d2a4a]/10 border-y border-[#1d2a4a]/10" data-testid="list-specifications">

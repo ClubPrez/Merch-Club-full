@@ -4,6 +4,22 @@ const images = `${import.meta.env.BASE_URL}images/showrooms/hologic/`;
 /** The single registry shared by the overview and every showroom header. */
 export const showroomOptions = [
   {
+    id: "stealth-womens", label: "Stealth · Women",
+    name: "Cutter & Buck Stealth Recycled Hybrid Quilted Women's Windbreaker Jacket",
+    presentationPath: `${root}/stealth-womens`, researchPath: `${root}/stealth-womens`,
+    image: `${images}stealth-womens/lifestyle-600.webp`,
+    availabilityLabel: "Liberty Navy · 2,042 units combined",
+    availabilityDetail: "Seattle and Cincinnati on-hand stock combined by size. Undecorated supplier photos.",
+  },
+  {
+    id: "stealth-mens", label: "Stealth · Men",
+    name: "Cutter & Buck Stealth Recycled Hybrid Quilted Men's Windbreaker Jacket",
+    presentationPath: `${root}/stealth-mens`, researchPath: `${root}/stealth-mens`,
+    image: `${images}stealth-mens/hologic-front-600.webp`,
+    availabilityLabel: "Liberty Navy · 1,408 units combined",
+    availabilityDetail: "Seattle, Cincinnati and Dallas stock combined by size. Medium limited to 14 units.",
+  },
+  {
     id: "explorer-mens", label: "Explorer · Men", name: "Explorer Men's Full Zip Jacket",
     presentationPath: `${root}/explorer-mens`, researchPath: `${root}/explorer-mens-jacket`,
     image: `${images}explorer-mens/view-8-600.webp`,
