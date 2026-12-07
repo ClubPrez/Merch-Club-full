@@ -7,12 +7,12 @@ const seattle = [0, 77, 334, 487, 454, 328, 161, 93, 0, 0];
 const cincinnati = [0, 3, 4, 0, 9, 20, 40, 32, 0, 0];
 
 export const stealthWomensGallery: GalleryItem[] = [
-  { file: "lifestyle", label: "Liberty Navy · on model, outdoor styling", width: 800 },
-  { file: "front", label: "Liberty Navy · on model, straight front", width: 960 },
-  { file: "angled-front", label: "Liberty Navy · on model, angled front", width: 960 },
-  { file: "back", label: "Liberty Navy · on model, back and collar", width: 960 },
-].map(({ file, label, width }) => ({
-  label, width, height: 1200, kind: "Model", group: "Undecorated reference",
+  { file: "hologic-front", label: "Liberty Navy · HOLOGIC chest and HEALTH sleeve mockup", width: 584, height: 1102 },
+  { file: "hologic-lifestyle", label: "Liberty Navy · HOLOGIC outdoor styling mockup", width: 598, height: 912 },
+  { file: "hologic-angled-front", label: "Liberty Navy · angled HOLOGIC chest and HEALTH sleeve mockup", width: 367, height: 720 },
+  { file: "champions-back", label: "Liberty Navy · Champions Club back-neck mockup", width: 408, height: 719 },
+].map(({ file, label, width, height }) => ({
+  label, width, height, kind: "Model", group: "HOLOGIC mockup",
   thumbnail: `${base}${file}-600.webp`, image: `${base}${file}-1200.webp`,
 }));
 
@@ -44,13 +44,13 @@ export const stealthWomens: ProductResearchData = {
     "Made without PVCs or PFAS",
   ],
   photos: stealthWomensGallery.map((photo, i) => ({ ...photo, id: i + 1 })),
-  photoCaption: "Supplied Liberty Navy photographs, shown without custom HOLOGIC decoration.",
-  mockupsPending: true,
+  photoCaption: "Supplied Liberty Navy decoration mockups show HOLOGIC chest, HEALTH sleeve and Champions Club back-neck placements.",
+  mockupsPending: false,
   inventory: sizes.map((size, i) => ({ size, quantity: seattle[i] + cincinnati[i] })),
   inventoryNote: "Liberty Navy on-hand snapshot supplied December 7, 2026. Combined Seattle, WA (1,934 units) and Cincinnati, OH (108 units), totaling 2,042 units. Counts use only the on-hand rows; order-quantity and order-total zeros are not stock. Not live or reserved inventory. Confirm availability before ordering.",
   availabilityNotice: {
     title: "Liberty Navy · 2,042 units combined",
-    body: "Combined on-hand stock from Seattle and Cincinnati, shown by size below. Supplier snapshot supplied December 7, 2026; not reserved stock or a delivery commitment. Photos are undecorated references pending updated HOLOGIC images.",
+    body: "Combined on-hand stock from Seattle and Cincinnati, shown by size below. Supplier snapshot supplied December 7, 2026; not reserved stock or a delivery commitment. Supplied decoration mockups show HOLOGIC, HEALTH and Champions Club placements.",
   },
   sizeChart: [],
   sizingPending: true,

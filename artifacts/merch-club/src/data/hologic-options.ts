@@ -7,9 +7,9 @@ export const showroomOptions = [
     id: "stealth-womens", label: "Stealth · Women",
     name: "Cutter & Buck Stealth Recycled Hybrid Quilted Women's Windbreaker Jacket",
     presentationPath: `${root}/stealth-womens`, researchPath: `${root}/stealth-womens`,
-    image: `${images}stealth-womens/lifestyle-600.webp`,
+    image: `${images}stealth-womens/hologic-front-600.webp`,
     availabilityLabel: "Liberty Navy · 2,042 units combined",
-    availabilityDetail: "Seattle and Cincinnati on-hand stock combined by size. Undecorated supplier photos.",
+    availabilityDetail: "Seattle and Cincinnati on-hand stock combined by size. HOLOGIC, HEALTH and Champions Club mockups.",
   },
   {
     id: "stealth-mens", label: "Stealth · Men",
