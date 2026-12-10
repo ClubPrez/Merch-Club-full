@@ -45,6 +45,8 @@ const HologicShowroom = page("showroom-hologic");
 const HologicNavyFullZipArchive = page("showroom-hologic-navy-full-zip-archive");
 const HologicQuarterZip = page("showroom-hologic-quarter-zip");
 const HologicProduct = page("showroom-hologic-product");
+const BakerGroupShowroom = page("showroom-baker-group");
+const BakerGroupProduct = page("showroom-baker-group-product");
 const NotFound = page("not-found");
 
 const queryClient = new QueryClient();
@@ -109,6 +111,11 @@ function Router() {
       {/* Every garment, including legacy *-jacket / *-details aliases, resolves to one unified product page */}
       <Route path="/showroom/hologic/:option" component={HologicProduct} />
       <Route path="/showroom/hologic/:option/" component={HologicProduct} />
+
+      <Route path="/showroom/baker-group" component={BakerGroupShowroom} />
+      <Route path="/showroom/baker-group/" component={BakerGroupShowroom} />
+      <Route path="/showroom/baker-group/:option" component={BakerGroupProduct} />
+      <Route path="/showroom/baker-group/:option/" component={BakerGroupProduct} />
 
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/privacy-policy/"><Redirect to="/privacy-policy" /></Route>

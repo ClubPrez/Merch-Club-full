@@ -48,9 +48,9 @@ export type ProductResearchData = Omit<typeof ladiesVest, "inventory" | "invento
 
 const NAVY = "#1d2a4a";
 
-interface Props { data: ProductResearchData; chartTitle: string; /** render only the inline specs, inventory and sizing sections (no page chrome, no photos, no source screenshots) */ embedded?: boolean }
+interface Props { data: ProductResearchData; chartTitle: string; /** render only the inline specs, inventory and sizing sections (no page chrome, no photos, no source screenshots) */ embedded?: boolean; theme?: "hologic" | "baker" }
 
-export default function ProductResearch({ data: v, chartTitle, embedded }: Props) {
+export default function ProductResearch({ data: v, chartTitle, embedded, theme = "hologic" }: Props) {
 const photoItems: LightboxItem[] = v.photos.map((p) => ({
   id: p.id, title: p.label, caption: v.photoCaption ?? "Reference garment, undecorated", image: p.image, thumbnail: p.thumbnail, width: p.width, height: p.height,
 }));
@@ -67,7 +67,7 @@ const missing = !hasInv ? [] : v.sizeChart.map((r) => r.size).filter((sz) => !li
 const hasNumeric = v.sizeChart.some((r) => r.numeric);
 
 
-return <ProductResearchView v={v} chartTitle={chartTitle} photoItems={photoItems} sourceItems={sourceItems} totalSupplied={totalSupplied} missing={missing} hasNumeric={hasNumeric} exact={exact} embedded={!!embedded} />;
+return <ProductResearchView v={v} chartTitle={chartTitle} photoItems={photoItems} sourceItems={sourceItems} totalSupplied={totalSupplied} missing={missing} hasNumeric={hasNumeric} exact={exact} embedded={!!embedded} theme={theme} />;
 }
 
 function EmbeddedHead({ num, title, children }: { num: string; title: string; children?: React.ReactNode }) {
@@ -110,9 +110,9 @@ function SourceButton({ item, i, label, refs, open }: { item: LightboxItem; i: n
   );
 }
 
-interface ViewProps { v: ProductResearchData; chartTitle: string; photoItems: LightboxItem[]; sourceItems: LightboxItem[]; totalSupplied: number | null; missing: string[]; hasNumeric: boolean; exact: boolean; embedded: boolean }
+interface ViewProps { v: ProductResearchData; chartTitle: string; photoItems: LightboxItem[]; sourceItems: LightboxItem[]; totalSupplied: number | null; missing: string[]; hasNumeric: boolean; exact: boolean; embedded: boolean; theme?: "hologic" | "baker" }
 
-function ProductResearchView({ v, chartTitle, photoItems, sourceItems, totalSupplied, missing, hasNumeric, exact, embedded }: ViewProps) {
+function ProductResearchView({ v, chartTitle, photoItems, sourceItems, totalSupplied, missing, hasNumeric, exact, embedded, theme = "hologic" }: ViewProps) {
   const [photo, setPhoto] = useState<number | null>(null);
   const [source, setSource] = useState<number | null>(null);
   const [loaded, setLoaded] = useState<Record<number, boolean>>({});
@@ -334,7 +334,18 @@ function ProductResearchView({ v, chartTitle, photoItems, sourceItems, totalSupp
     </>
   );
   if (embedded) return (
-    <div className="mx-auto max-w-[1400px] space-y-20 px-5 py-16 sm:space-y-24 sm:px-10 sm:py-20">
+    <div data-showroom-theme={theme} className="mx-auto max-w-[1400px] space-y-20 px-5 py-16 sm:space-y-24 sm:px-10 sm:py-20">
+      {theme === "baker" && (
+        <style>{`
+          [data-showroom-theme="baker"] .text-\\[\\#1d2a4a\\] { color: #111111 !important; }
+          [data-showroom-theme="baker"] .bg-\\[\\#1d2a4a\\] { background-color: #111111 !important; color: #ffffff !important; }
+          [data-showroom-theme="baker"] .border-\\[\\#1d2a4a\\] { border-color: #111111 !important; }
+          [data-showroom-theme="baker"] [class*="border-[#1d2a4a]/"] { border-color: rgba(138, 141, 143, 0.45) !important; }
+          [data-showroom-theme="baker"] [class*="divide-[#1d2a4a]/"] > :not(:first-child) { border-color: rgba(138, 141, 143, 0.3) !important; }
+          [data-showroom-theme="baker"] .text-\\[\\#6b7386\\] { color: #5C6062 !important; }
+          [data-showroom-theme="baker"] .text-\\[\\#4a5368\\] { color: #4B4E50 !important; }
+        `}</style>
+      )}
       {v.decoration && (
         <section id="decoration" aria-labelledby="h-decoration" className="scroll-mt-6">
           <SH num="01" title="Proposed decoration">Described here; artwork files are not part of the photo gallery.</SH>

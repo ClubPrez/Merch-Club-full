@@ -100,6 +100,20 @@ const ROUTE_META = {
     description: 'White apparel options prepared for HOLOGIC Champions Club 2027 by Merch Club, with previous collections archived for reference.',
     robots: 'noindex, nofollow, noimageindex',
   },
+  '/showroom/baker-group': {
+    title: 'Baker Group — Midlayer Apparel Options | Merch Club',
+    description: 'Co-branded Baker Group × Belimo Levelwear midlayer options prepared by Merch Club, with mockups, pricing, specifications, and official sizing.',
+    robots: 'noindex, nofollow, noimageindex',
+  },
+  ...Object.fromEntries([
+    ['theory-mens', "Levelwear Theory Midlayer (Men's)"],
+    ['essence-womens', "Levelwear Essence Midlayer (Women's)"],
+    ['kinetic-womens', "Levelwear Kinetic Midlayer (Women's)"],
+  ].map(([slug, title]) => [`/showroom/baker-group/${slug}`, {
+    title: `Baker Group — ${title} | Merch Club`,
+    description: `${title}: Baker Group × Belimo co-branded mockups, pricing, specifications, and official sizing.`,
+    robots: 'noindex, nofollow, noimageindex',
+  }])),
   '/': {
     title: 'Merch Club — Full-Service Branded Merchandise',
     description:
