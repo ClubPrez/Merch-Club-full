@@ -25,10 +25,23 @@ export default function ShowroomHologicProduct() {
   const reference = items.length - branded;
   const models = items.filter((m) => m.kind === "Model").length;
   const notice = v.availabilityNotice;
-  const siblings = hologicProducts.filter((x) => x.archive === p.archive);
+  const siblings = hologicProducts.filter((x) => x.collection === p.collection);
   const pos = siblings.findIndex((x) => x.id === p.id);
   const next = siblings[(pos + 1) % siblings.length];
-  const back = p.archive ? { href: "/showroom/hologic/quarter-zip", label: "Quarter Zip archive" } : { href: "/showroom/hologic", label: "All options" };
+  const back =
+    p.collection === "quarter-zip"
+      ? { href: "/showroom/hologic/quarter-zip", label: "Quarter Zip archive" }
+      : p.collection === "navy-full-zip"
+        ? { href: "/showroom/hologic/navy-full-zip-archive", label: "Navy Full-Zip Archive" }
+        : { href: "/showroom/hologic", label: "White Apparel Options" };
+  const collectionBadge =
+    p.collection === "quarter-zip"
+      ? "Archive"
+      : p.collection === "navy-full-zip"
+        ? "Navy Full-Zip Archive"
+        : p.collection === "earlier-snap"
+          ? "Earlier option · Snap closure"
+          : null;
   const desc = `${v.name}: ${items.length} views, specifications, inventory snapshot and sizing on one page.`;
 
   return (
@@ -41,7 +54,7 @@ export default function ShowroomHologicProduct() {
           <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5 motion-reduce:transition-none" aria-hidden /> {back.label}
         </Link>
         <div className="mt-6 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#1d2a4a]">
-          <span className="h-px w-8 bg-[#1d2a4a]" /> Prepared for HOLOGIC &middot; Champions Club 2027{p.style ? <> &middot; {p.style}</> : null}{p.archive ? <> &middot; Archive</> : null}
+          <span className="h-px w-8 bg-[#1d2a4a]" /> Prepared for HOLOGIC &middot; Champions Club 2027{p.style ? <> &middot; {p.style}</> : null}{collectionBadge ? <> &middot; {collectionBadge}</> : null}
         </div>
         <h1 className="mt-5 text-[2.6rem] font-semibold leading-[0.95] tracking-tight text-[#1d2a4a] sm:text-7xl" data-testid="text-showroom-title">{v.name}</h1>
         <div className="mt-6 grid gap-6 border-t border-[#1d2a4a]/15 pt-5 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
@@ -63,6 +76,13 @@ export default function ShowroomHologicProduct() {
             </nav>
           </div>
           <div className="flex flex-col justify-center gap-3">
+            {v.pricing && (
+              <aside aria-label="Pricing" data-testid="notice-pricing" className="border-l-2 border-[#1d2a4a] bg-white/70 px-5 py-4 ring-1 ring-[#1d2a4a]/8">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6b7386]">{v.pricing.summary}</p>
+                <p className="mt-1 text-base font-semibold tabular-nums text-[#1d2a4a]" data-testid="text-unit-price">{v.pricing.unitPrice} per unit</p>
+                <p className="mt-1 text-sm leading-relaxed text-[#4a5368]">{v.pricing.includes.join(" · ")}</p>
+              </aside>
+            )}
             {notice && (
               <aside role="note" data-testid="notice-availability" className="border-l-2 border-[#1d2a4a] bg-white/70 px-5 py-4 ring-1 ring-[#1d2a4a]/8">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6b7386]">Availability</p>

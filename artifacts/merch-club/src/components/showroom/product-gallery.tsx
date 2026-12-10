@@ -182,7 +182,7 @@ export default function ProductGallery({ items: raw, productName }: Props) {
                 <li key={m.image} className="pg-in" style={{ animationDelay: `${Math.min(i, 16) * 35}ms` }}>
                   <button type="button" onClick={() => select(i)} aria-current={on ? "true" : undefined} aria-label={m.label} data-testid={`button-thumb-${i}`}
                     className={`group relative block w-full overflow-hidden bg-[#f3f4f7] transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9fb4e0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1d2a4a] ${on ? "ring-2 ring-[#f3f4f7] ring-offset-2 ring-offset-[#1d2a4a]" : "opacity-70 hover:opacity-100"}`}>
-                    <img src={m.thumbnail} alt="" loading="lazy" decoding="async" width={m.width} height={m.height} className="aspect-square w-full object-contain transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                    <img src={m.thumbnail} alt="" loading={i < 8 ? "eager" : "lazy"} decoding="async" width={m.width} height={m.height} className="aspect-square w-full object-contain transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
                     {isReferenceGroup(m.group) && <span className="absolute bottom-0 left-0 bg-[#f3f4f7]/90 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#4a5368]">Ref</span>}
                   </button>
                   <span className="mt-1.5 block truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-[#c9d1e4]">{groupLabel(m.group)} &middot; {KIND_LABEL[m.kind]}</span>

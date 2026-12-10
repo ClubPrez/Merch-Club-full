@@ -10,8 +10,16 @@ import { mensQuarterZip } from "./hologic-mens-quarter-zip";
 import { womensFullZip } from "./hologic-womens-full-zip";
 import { stealthWomens } from "./hologic-stealth-womens";
 import { stealthMens } from "./hologic-stealth-mens";
+import { cascadeSherpaMens } from "./hologic-cascade-sherpa-mens";
+import { cascadeSherpaWomens } from "./hologic-cascade-sherpa-womens";
+import { alecMens } from "./hologic-alec-mens";
+import { alyssaWomens } from "./hologic-alyssa-womens";
+import { iconicRacerMens } from "./hologic-iconic-racer-mens";
+import { iconicRacerWomens } from "./hologic-iconic-racer-womens";
 
 const root = "/showroom/hologic";
+
+export type HologicCollection = "updated" | "navy-full-zip" | "earlier-snap" | "quarter-zip";
 
 export interface HologicProduct {
   id: string;
@@ -21,31 +29,52 @@ export interface HologicProduct {
   aliases: string[];
   data: ProductResearchData;
   chartTitle: string;
+  collection: HologicCollection;
+  /** true for Quarter-Zip Archive garments (preserved for backwards compatibility) */
   archive: boolean;
   style?: string;
 }
 
-const active = (id: string, data: ProductResearchData, chartTitle: string, aliases: string[], style?: string): HologicProduct =>
-  ({ id, path: `${root}/${id}`, aliases, data, chartTitle, archive: false, style });
-const archived = (id: string, data: ProductResearchData, chartTitle: string): HologicProduct =>
-  ({ id, path: `${root}/${id}`, aliases: [], data, chartTitle, archive: true });
+const entry = (
+  id: string,
+  collection: HologicCollection,
+  data: ProductResearchData,
+  chartTitle: string,
+  aliases: string[] = [],
+  style?: string,
+): HologicProduct => ({
+  id,
+  path: `${root}/${id}`,
+  aliases,
+  data,
+  chartTitle,
+  collection,
+  archive: collection === "quarter-zip",
+  style,
+});
 
 export const hologicProducts: HologicProduct[] = [
-  active("stealth-womens", stealthWomens, "Women's size guide", [], "LCK00042"),
-  active("stealth-mens", stealthMens, "Men's size guide", [], "MCK09406"),
-  active("explorer-mens", explorerMens as ProductResearchData, "Men's size chart", ["explorer-mens-jacket"]),
-  active("explorer-womens", explorerWomens, "Women's size chart", ["explorer-womens-jacket"]),
-  active("us07l", additionalResearch.us07l, "Unisex size guide", ["us07l-details"], "US07L"),
-  active("wp20l", additionalResearch.wp20l, "Women's size guide", ["wp20l-details"], "WP20L"),
-  active("wp52l", additionalResearch.wp52l, "Men's size guide", ["wp52l-details"], "WP52L"),
-  active("rainier-womens", additionalResearch["rainier-womens"], "Women's size guide", ["rainier-womens-details"]),
-  active("rainier-mens", additionalResearch["rainier-mens"], "Men's size guide", ["rainier-mens-details"]),
-  active("tenson-mens", additionalResearch["tenson-mens"], "Men's size guide", ["tenson-mens-details"]),
-  active("tenson-womens", additionalResearch["tenson-womens"], "Women's size guide", ["tenson-womens-details"]),
-  archived("herring-mens-quarter-zip", mensQuarterZip as ProductResearchData, "Men's size chart"),
-  archived("herring-womens-full-zip", womensFullZip as ProductResearchData, "Women's size chart"),
-  archived("loft-ladies-vest", ladiesVest as ProductResearchData, "Women's size chart"),
-  archived("loft-mens-vest", mensVest as ProductResearchData, "Men's size chart"),
+  entry("cascade-sherpa-mens", "updated", cascadeSherpaMens, "Cutter & Buck men's tops size guide", [], "MCO00070SHNV"),
+  entry("cascade-sherpa-womens", "updated", cascadeSherpaWomens, "Cutter & Buck women's tops size guide", [], "LCO00055SHNV"),
+  entry("alec-mens", "updated", alecMens, "Levelwear men's size guide", [], "JL57L"),
+  entry("alyssa-womens", "updated", alyssaWomens, "Levelwear women's size guide", [], "JL01L"),
+  entry("iconic-racer-mens", "updated", iconicRacerMens, "Members Only men's size chart", [], "MM070111"),
+  entry("iconic-racer-womens", "updated", iconicRacerWomens, "Members Only women's size chart", [], "ML120111"),
+  entry("stealth-womens", "navy-full-zip", stealthWomens, "Women's size guide", [], "LCK00042"),
+  entry("stealth-mens", "navy-full-zip", stealthMens, "Men's size guide", [], "MCK09406"),
+  entry("explorer-mens", "navy-full-zip", explorerMens as ProductResearchData, "Men's size chart", ["explorer-mens-jacket"]),
+  entry("explorer-womens", "navy-full-zip", explorerWomens, "Women's size chart", ["explorer-womens-jacket"]),
+  entry("us07l", "earlier-snap", additionalResearch.us07l, "Unisex size guide", ["us07l-details"], "US07L"),
+  entry("wp20l", "navy-full-zip", additionalResearch.wp20l, "Women's size guide", ["wp20l-details"], "WP20L"),
+  entry("wp52l", "navy-full-zip", additionalResearch.wp52l, "Men's size guide", ["wp52l-details"], "WP52L"),
+  entry("rainier-womens", "navy-full-zip", additionalResearch["rainier-womens"], "Women's size guide", ["rainier-womens-details"]),
+  entry("rainier-mens", "navy-full-zip", additionalResearch["rainier-mens"], "Men's size guide", ["rainier-mens-details"]),
+  entry("tenson-mens", "navy-full-zip", additionalResearch["tenson-mens"], "Men's size guide", ["tenson-mens-details"]),
+  entry("tenson-womens", "navy-full-zip", additionalResearch["tenson-womens"], "Women's size guide", ["tenson-womens-details"]),
+  entry("herring-mens-quarter-zip", "quarter-zip", mensQuarterZip as ProductResearchData, "Men's size chart"),
+  entry("herring-womens-full-zip", "quarter-zip", womensFullZip as ProductResearchData, "Women's size chart"),
+  entry("loft-ladies-vest", "quarter-zip", ladiesVest as ProductResearchData, "Women's size chart"),
+  entry("loft-mens-vest", "quarter-zip", mensVest as ProductResearchData, "Men's size chart"),
 ];
 
 const registry = galleryImages as unknown as Record<string, GalleryItem[] | undefined>;

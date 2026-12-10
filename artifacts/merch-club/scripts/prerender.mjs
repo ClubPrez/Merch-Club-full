@@ -31,6 +31,12 @@ const BASE_URL = 'https://merchclub.com';
 // ---------------------------------------------------------------------------
 const ROUTE_META = {
   ...Object.fromEntries([
+    ["cascade-sherpa-mens", "Cutter & Buck Cascade Sherpa Full-Zip"],
+    ["cascade-sherpa-womens", "Cutter & Buck Cascade Sherpa Women's Full-Zip"],
+    ["alec-mens", "Levelwear Alec Men's Full-Zip"],
+    ["alyssa-womens", "Levelwear Alyssa Women's Full-Zip"],
+    ["iconic-racer-mens", "Members Only Men's Classic Iconic Racer"],
+    ["iconic-racer-womens", "Members Only Women's Classic Iconic Racer"],
     ["stealth-womens", "Cutter & Buck Stealth Women's Hybrid Quilted Windbreaker"],
     ["stealth-mens", "Cutter & Buck Stealth Men's Hybrid Quilted Windbreaker"],
     ["explorer-mens", "Explorer Men's Full Zip Jacket"],
@@ -54,6 +60,11 @@ const ROUTE_META = {
     description: "HOLOGIC apparel option, product reference information and supplied inventory. Availability must be confirmed before ordering.",
     robots: "noindex, nofollow, noimageindex",
   }])),
+  '/showroom/hologic/navy-full-zip-archive': {
+    title: 'Navy Full-Zip Archive — HOLOGIC Previous Collection | Merch Club',
+    description: 'Earlier full-zip jacket options prepared for HOLOGIC by Merch Club, preserved for reference.',
+    robots: 'noindex, nofollow, noimageindex',
+  },
   '/showroom/hologic/quarter-zip': {
     title: 'Quarter Zip — HOLOGIC Previous Collection | Merch Club',
     description: 'The original HOLOGIC apparel presentation and its four garment reference galleries, preserved for comparison.',
@@ -85,8 +96,8 @@ const ROUTE_META = {
     robots: 'noindex, nofollow, noimageindex',
   },
   '/showroom/hologic': {
-    title: 'HOLOGIC — Champions Club 2027 | Merch Club',
-    description: 'Full-zip apparel options prepared for HOLOGIC by Merch Club, with the original Quarter Zip collection available for comparison.',
+    title: 'HOLOGIC — White Apparel Options | Merch Club',
+    description: 'White apparel options prepared for HOLOGIC Champions Club 2027 by Merch Club, with previous collections archived for reference.',
     robots: 'noindex, nofollow, noimageindex',
   },
   '/': {

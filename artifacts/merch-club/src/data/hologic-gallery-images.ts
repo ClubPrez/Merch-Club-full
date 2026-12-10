@@ -10,6 +10,12 @@ import { mensQuarterZip } from "./hologic-mens-quarter-zip";
 import { womensFullZip } from "./hologic-womens-full-zip";
 import { stealthWomensGallery } from "./hologic-stealth-womens";
 import { stealthMensGallery } from "./hologic-stealth-mens";
+import { cascadeSherpaMensGallery } from "./hologic-cascade-sherpa-mens";
+import { cascadeSherpaWomensGallery } from "./hologic-cascade-sherpa-womens";
+import { alecMensGallery } from "./hologic-alec-mens";
+import { alyssaWomensGallery } from "./hologic-alyssa-womens";
+import { iconicRacerMensGallery } from "./hologic-iconic-racer-mens";
+import { iconicRacerWomensGallery } from "./hologic-iconic-racer-womens";
 
 const root = `${import.meta.env.BASE_URL}images/showrooms/hologic/clean/`;
 type Photo = { id: number; label: string; thumbnail: string; image: string; width: number; height: number };
@@ -38,6 +44,12 @@ const ordered = (items: GalleryItem[]) => {
 };
 
 export const galleryImages: Record<string, GalleryItem[]> = {
+  "cascade-sherpa-mens": cascadeSherpaMensGallery,
+  "cascade-sherpa-womens": cascadeSherpaWomensGallery,
+  "alec-mens": alecMensGallery,
+  "alyssa-womens": alyssaWomensGallery,
+  "iconic-racer-mens": iconicRacerMensGallery,
+  "iconic-racer-womens": iconicRacerWomensGallery,
   "stealth-womens": stealthWomensGallery,
   "stealth-mens": stealthMensGallery,
   "explorer-mens": ordered([

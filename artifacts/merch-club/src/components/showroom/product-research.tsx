@@ -1,14 +1,28 @@
 import { useRef, useState } from "react";
 import { Link } from "wouter";
-import { ArrowLeft, Expand, ExternalLink } from "lucide-react";
+import { ArrowLeft, ChevronDown, Expand, ExternalLink } from "lucide-react";
 import SEO from "@/components/seo";
 import ShowroomNav from "@/components/showroom/showroom-nav";
 import ImageLightbox, { type LightboxItem } from "@/components/showroom/image-lightbox";
 import type { ladiesVest } from "@/data/hologic-ladies-vest";
 
 export type Quantity = number | string;
-export type ProductResearchData = Omit<typeof ladiesVest, "inventory" | "inventoryImage" | "backPath" | "backLabel" | "sizeChartImage"> & {
+export type SizeChartRow = {
+  size: string;
+  numeric?: string;
+  neck?: string;
+  chest: string;
+  waist: string;
+  hip?: string;
+  sleeve?: string;
+};
+export type ProductResearchData = Omit<typeof ladiesVest, "inventory" | "inventoryImage" | "backPath" | "backLabel" | "sizeChartImage" | "sizeChart"> & {
+  sizeChart: SizeChartRow[];
   inventory: { size: string; quantity: Quantity }[];
+  /** Optional expandable warehouse-level breakdown aligned with inventory sizes. */
+  warehouseBreakdown?: { location: string; quantities: number[]; total: number }[];
+  /** Optional client-facing pricing block (only shown when explicitly provided). */
+  pricing?: { unitPrice: string; summary: string; includes: string[] };
   /** Optional legacy source screenshot; new inventories can be transcribed only. */
   inventoryImage?: string;
   backPath?: string;
@@ -197,12 +211,58 @@ function ProductResearchView({ v, chartTitle, photoItems, sourceItems, totalSupp
                     <tfoot>
                       <tr className="text-sm text-[#6b7386]">
                         <th scope="row" className="pt-3 pr-4 font-semibold">Snapshot total</th>
-                        <td className="pt-3 pr-4 text-right tabular-nums">{totalSupplied}</td>
+                        <td className="pt-3 pr-4 text-right tabular-nums">{totalSupplied.toLocaleString()}</td>
                       </tr>
                     </tfoot>
                   )}
                 </table>
               </div>
+              )}
+              {v.warehouseBreakdown && v.warehouseBreakdown.length > 0 && (
+                <details className="group mt-6 border border-[#1d2a4a]/20 bg-[#fbfbfc]" data-testid="details-warehouse-breakdown">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-[#1d2a4a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d2a4a] [&::-webkit-details-marker]:hidden">
+                    <span>Warehouse breakdown ({v.warehouseBreakdown.length} locations)</span>
+                    <ChevronDown className="h-4 w-4 shrink-0 text-[#4a5368] transition-transform duration-200 group-open:rotate-180" aria-hidden />
+                  </summary>
+                  <div className="border-t border-[#1d2a4a]/12 px-4 py-4">
+                    <div className="overflow-x-auto" role="region" aria-label="Warehouse-level inventory breakdown by size" tabIndex={0}>
+                      <table className="w-full min-w-[28rem] border-collapse text-left tabular-nums" data-testid="table-warehouse-breakdown">
+                        <caption className="sr-only">Warehouse-level on-hand inventory by size</caption>
+                        <thead>
+                          <tr className="border-b border-[#1d2a4a]/20 text-xs uppercase tracking-[0.16em] text-[#6b7386]">
+                            <th scope="col" className="py-2.5 pr-4 font-semibold">Warehouse</th>
+                            {v.inventory.map((r) => (
+                              <th key={r.size} scope="col" className="py-2.5 pr-3 text-right font-semibold">{r.size}</th>
+                            ))}
+                            <th scope="col" className="py-2.5 text-right font-semibold">Total</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {v.warehouseBreakdown.map((w) => (
+                            <tr key={w.location} className="border-b border-[#1d2a4a]/10 text-sm">
+                              <th scope="row" className="whitespace-nowrap py-2.5 pr-4 font-semibold text-[#1d2a4a]">{w.location}</th>
+                              {w.quantities.map((qty, i) => (
+                                <td key={v.inventory[i]?.size ?? i} className="py-2.5 pr-3 text-right text-[#4a5368]">{qty.toLocaleString()}</td>
+                              ))}
+                              <td className="py-2.5 text-right font-semibold text-[#1d2a4a]">{w.total.toLocaleString()}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                        {totalSupplied !== null && (
+                          <tfoot>
+                            <tr className="text-sm font-semibold text-[#1d2a4a]">
+                              <th scope="row" className="pt-3 pr-4">Combined</th>
+                              {v.inventory.map((r) => (
+                                <td key={r.size} className="pt-3 pr-3 text-right">{typeof r.quantity === "number" ? r.quantity.toLocaleString() : r.quantity}</td>
+                              ))}
+                              <td className="pt-3 text-right">{totalSupplied.toLocaleString()}</td>
+                            </tr>
+                          </tfoot>
+                        )}
+                      </table>
+                    </div>
+                  </div>
+                </details>
               )}
             </div>
             <div className="space-y-5 text-sm leading-relaxed text-[#4a5368]">
@@ -232,9 +292,11 @@ function ProductResearchView({ v, chartTitle, photoItems, sourceItems, totalSupp
                   <tr className="border-b border-[#1d2a4a]/20 text-xs uppercase tracking-[0.2em] text-[#6b7386]">
                     <th scope="col" className="py-3 pr-4 font-semibold">Size</th>
                     {hasNumeric && <th scope="col" className="py-3 pr-4 font-semibold">Numeric</th>}
+                    {v.sizeChart.some((r) => r.neck) && <th scope="col" className="py-3 pr-4 font-semibold">Neck (in)</th>}
                     <th scope="col" className="py-3 pr-4 font-semibold">Chest (in)</th>
                     <th scope="col" className="py-3 pr-4 font-semibold">Waist (in)</th>
-                    <th scope="col" className="py-3 font-semibold">Hip (in)</th>
+                    {v.sizeChart.some((r) => r.hip) && <th scope="col" className="py-3 pr-4 font-semibold">Hip (in)</th>}
+                    {v.sizeChart.some((r) => r.sleeve) && <th scope="col" className="py-3 font-semibold">Sleeve (in)</th>}
                   </tr>
                 </thead>
                 <tbody className="tabular-nums">
@@ -242,9 +304,11 @@ function ProductResearchView({ v, chartTitle, photoItems, sourceItems, totalSupp
                     <tr key={r.size} className="border-b border-[#1d2a4a]/10" data-testid={`row-size-${r.size}`}>
                       <th scope="row" className="py-3 pr-4 font-semibold text-[#1d2a4a]">{r.size}</th>
                       {hasNumeric && <td className="py-3 pr-4">{r.numeric}</td>}
+                      {v.sizeChart.some((x) => x.neck) && <td className="py-3 pr-4">{r.neck}</td>}
                       <td className="py-3 pr-4">{r.chest}</td>
                       <td className="py-3 pr-4">{r.waist}</td>
-                      <td className="py-3">{r.hip}</td>
+                      {v.sizeChart.some((x) => x.hip) && <td className="py-3 pr-4">{r.hip}</td>}
+                      {v.sizeChart.some((x) => x.sleeve) && <td className="py-3">{r.sleeve}</td>}
                     </tr>
                   ))}
                 </tbody>

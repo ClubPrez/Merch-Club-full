@@ -42,6 +42,7 @@ const Accessibility = page("accessibility");
 const SizeBreakdown = page("size-breakdown");
 const InstantQuote = page("instant-quote");
 const HologicShowroom = page("showroom-hologic");
+const HologicNavyFullZipArchive = page("showroom-hologic-navy-full-zip-archive");
 const HologicQuarterZip = page("showroom-hologic-quarter-zip");
 const HologicProduct = page("showroom-hologic-product");
 const NotFound = page("not-found");
@@ -101,6 +102,8 @@ function Router() {
 
       <Route path="/showroom/hologic" component={HologicShowroom} />
       <Route path="/showroom/hologic/" component={HologicShowroom} />
+      <Route path="/showroom/hologic/navy-full-zip-archive" component={HologicNavyFullZipArchive} />
+      <Route path="/showroom/hologic/navy-full-zip-archive/" component={HologicNavyFullZipArchive} />
       <Route path="/showroom/hologic/quarter-zip" component={HologicQuarterZip} />
       <Route path="/showroom/hologic/quarter-zip/" component={HologicQuarterZip} />
       {/* Every garment, including legacy *-jacket / *-details aliases, resolves to one unified product page */}
