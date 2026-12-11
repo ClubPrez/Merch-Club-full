@@ -23,7 +23,7 @@ export default function ShowroomHologicNavyFullZipArchive() {
       <header className="mx-auto max-w-[1400px] px-5 pt-8 pb-10 sm:px-10 sm:pt-12 sm:pb-14">
         <Link href="/showroom/hologic" data-testid="link-back-showroom"
           className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1d2a4a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d2a4a]">
-          <ArrowLeft className="h-4 w-4" aria-hidden /> Back to White Apparel Options
+          <ArrowLeft className="h-4 w-4" aria-hidden /> Back to Final Selection
         </Link>
         <div className="mt-8 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em]" style={{ color: NAVY }}>
           <span className="h-px w-8" style={{ background: NAVY }} />
@@ -69,20 +69,20 @@ export default function ShowroomHologicNavyFullZipArchive() {
         <div className="mt-16 grid gap-4 sm:grid-cols-2">
           <Link href="/showroom/hologic" data-testid="link-folder-updated"
             className="group flex min-h-14 items-center justify-between gap-3 border border-[#1d2a4a]/25 bg-[#fbfbfc] px-5 text-sm font-semibold text-[#1d2a4a] transition-colors hover:border-[#1d2a4a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d2a4a] focus-visible:ring-offset-2">
-            <span className="inline-flex items-center gap-2"><ArrowLeft className="h-4 w-4" aria-hidden /> White Apparel Options</span>
-            <span className="text-xs font-normal text-[#6b7386]">Current primary collection</span>
+            <span className="inline-flex items-center gap-2"><ArrowLeft className="h-4 w-4" aria-hidden /> Final Selection</span>
+            <span className="text-xs font-normal text-[#6b7386]">Rainier Men&rsquo;s &amp; Women&rsquo;s</span>
           </Link>
-          <Link href="/showroom/hologic/quarter-zip" data-testid="link-folder-quarter-zip"
+          <Link href="/showroom/hologic/white-apparel-archive" data-testid="link-folder-white-archive"
             className="group flex min-h-14 items-center justify-between gap-3 border border-[#1d2a4a]/25 bg-[#fbfbfc] px-5 text-sm font-semibold text-[#1d2a4a] transition-colors hover:border-[#1d2a4a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d2a4a] focus-visible:ring-offset-2">
-            <span className="inline-flex items-center gap-2"><Folder className="h-4 w-4" aria-hidden /> Quarter Zip archive</span>
-            <span className="text-xs font-normal text-[#6b7386]">Earlier quarter-zip collection</span>
+            <span className="inline-flex items-center gap-2"><Folder className="h-4 w-4" aria-hidden /> White Apparel Archive</span>
+            <span className="text-xs font-normal text-[#6b7386]">Earlier white/shell collection</span>
           </Link>
         </div>
       </main>
 
       <footer className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 border-t border-[#1d2a4a]/12 px-5 py-8 text-xs uppercase tracking-[0.24em] text-[#6b7386] sm:px-10">
         <span>Merch Club &middot; {explorerPresentation.client} &middot; Navy Full-Zip Archive</span>
-        <Link href="/showroom/hologic" className="font-semibold text-[#1d2a4a] hover:underline" data-testid="link-footer-showroom">Return to White Apparel Options</Link>
+        <Link href="/showroom/hologic" className="font-semibold text-[#1d2a4a] hover:underline" data-testid="link-footer-showroom">Return to Final Selection</Link>
       </footer>
       <style>{`
         @keyframes showroom-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }

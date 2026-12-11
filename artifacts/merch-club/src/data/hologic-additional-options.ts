@@ -106,47 +106,72 @@ const rainierSpecs = [
   { label: "Shell", value: "100% Nylon" },
   { label: "Insulation", value: "PrimaLoft® Silver — 70% recycled polyester, down alternative" },
 ];
+const rainierDecoration = {
+  title: "Final three-location HOLOGIC decoration",
+  description:
+    "Right chest: white HOLOGIC wordmark (positioned on the right chest to clear the left vertical zippered chest pocket). Right sleeve: white HEALTH emblem. Upper back yoke: gold Champions Club two-line embroidery. Left sleeve carries the tonal Cutter & Buck shield mark.",
+  image: `${imageRoot}rainier-mens/final-front-1200.webp`,
+};
+const rainierWomensDecoration = {
+  title: "Final three-location HOLOGIC decoration",
+  description:
+    "Left chest: white HOLOGIC wordmark (standard left-chest placement on the Women's silhouette). Right sleeve: white HEALTH emblem. Upper back yoke: gold Champions Club two-line embroidery. Left sleeve carries the tonal Cutter & Buck shield mark.",
+  image: `${imageRoot}rainier-womens/final-front-1200.webp`,
+};
 export const rainierWomens: ProductResearchData = {
   ...base, sizingPending: true,
-  name: "Rainier Women's Full Zip Puffer Jacket", path: `${root}/rainier-womens-details`,
-  intro: "Browse the individual branded views from the supplied HOLOGIC proof, plus an undecorated Dark Navy/Silver reference showing the alternate zipper trim for women's XL.",
-  backPath: `${root}/rainier-womens`, backLabel: "Back to women's Rainier presentation",
+  name: "Cutter & Buck Rainier Recycled Insulated Puffer Women's Full Zip Jacket", path: `${root}/rainier-womens-details`,
+  intro: "Final women's selection for HOLOGIC Champions Club 2027, updated with final decoration mockups (left-chest HOLOGIC, right-sleeve HEALTH, gold Champions Club back yoke) and combined total inventory as of December 11, 2026.",
+  backPath: root, backLabel: "Back to Final Selection",
   sourceUrl: "https://cutterbuck.com/cutter-buck-rainier-recycled-insulated-puffer-womens-full-zip-jacket",
   sourceLabel: "Product details from Cutter & Buck",
   specifications: [
-    { label: "Style", value: "LCO00007 — Rainier" }, ...rainierSpecs,
-    { label: "Presented trim", value: "Original proof: blue zipper. XL alternative: navy with grey/silver zipper." },
+    { label: "Style", value: "LCO00007 — Rainier" },
+    { label: "Color / Trim", value: "Dark Navy with royal blue contrast zipper & pocket trim" },
+    ...rainierSpecs,
   ],
   features: rainierFeatures,
+  decoration: rainierWomensDecoration,
   photos: [
-    ...photos("rainier-womens", ["HOLOGIC proof — front", "HOLOGIC proof — side", "Champions Club proof — back"], "proof"),
-    { id: 4, label: "XL alternative — Dark Navy/Silver, undecorated reference", thumbnail: `${imageRoot}rainier-womens/alternate-xl-600.webp`, image: `${imageRoot}rainier-womens/alternate-xl-2000.webp`, width: 2000, height: 2000 },
+    { id: 1, label: "Final mockup — front (left-chest HOLOGIC & right-sleeve HEALTH)", thumbnail: `${imageRoot}rainier-womens/final-front-600.webp`, image: `${imageRoot}rainier-womens/final-front-1200.webp`, width: 960, height: 1200 },
+    { id: 2, label: "Final mockup — back (gold Champions Club yoke & right-sleeve HEALTH)", thumbnail: `${imageRoot}rainier-womens/final-back-600.webp`, image: `${imageRoot}rainier-womens/final-back-1200.webp`, width: 960, height: 1200 },
+    ...photos("rainier-womens", ["Earlier on-model proof — front", "Earlier on-model proof — side", "Earlier on-model proof — back"], "proof").map((p, idx) => ({ ...p, id: idx + 3 })),
   ],
-  photoCaption: "Branded proof views; the XL zipper alternative is an undecorated color/trim reference",
+  photoCaption: "Updated HOLOGIC final decoration mockups (front & back), followed by earlier on-model reference views.",
   availabilityNotice: {
-    title: "Women's XL uses a different zipper trim",
-    body: "The original option has only 1 XL unit in the supplied snapshot. For XL, use the navy with grey/silver zipper alternative: 366 units across the three supplied on-hand rows. The zipper trim differs from the blue-zipper proof and should be confirmed on the final decoration proof.",
+    title: "Total inventory: 1,564 units (XS–XXXL)",
+    body: "Combined total on-hand stock across XS–XXXL as of December 11, 2026 (145 XS, 384 S, 348 M, 148 L, 367 XL, 140 XXL, 32 XXXL). Subject to change until reserved.",
   },
-  inventoryGroups: [
-    { label: "Original proof option — blue zipper", note: "Combined Seattle and Cincinnati on-hand stock. XL is low.", inventory: stock(cbSizes, [0, 145, 387, 353, 154, 1, 142, 32, 0, 0]) },
-    { label: "XL alternative — navy with grey/silver zipper", note: "XL only: 249 + 37 + 80 = 366. Separate color/trim substitution; not added to original-option XL stock.", inventory: [{ size: "XL", quantity: 366 }] },
-  ],
-  inventoryNote: "Transcribed on-hand inventory only; order-quantity zeros are not stock. Original-option counts combine Seattle and Cincinnati. The alternate XL crop supplied three on-hand counts but no warehouse labels, so no warehouse names are assigned to that alternative. Confirm stock and trim before ordering.",
+  inventory: stock(["XS", "S", "M", "L", "XL", "XXL", "XXXL"], [145, 384, 348, 148, 367, 140, 32]),
+  inventoryNote: "Total combined inventory across XS–XXXL: 1,564 units as of December 11, 2026. Snapshot only — not live or reserved stock.",
 };
 
 export const rainierMens: ProductResearchData = {
   ...base, sizingPending: true,
-  name: "Rainier Men's Full Zip Puffer Jacket", path: `${root}/rainier-mens-details`,
-  intro: "These individual model views are taken from the supplied HOLOGIC and Champions Club proof. Product specifications and supplied stock are shown below.",
-  backPath: `${root}/rainier-mens`, backLabel: "Back to men's Rainier presentation",
+  name: "Cutter & Buck Rainier Recycled Insulated Puffer Men's Full Zip Jacket", path: `${root}/rainier-mens-details`,
+  intro: "Final men's selection for HOLOGIC Champions Club 2027, updated with Tara's final decoration mockups (right-chest HOLOGIC, right-sleeve HEALTH, gold Champions Club back yoke) and combined total inventory as of December 11, 2026.",
+  backPath: root, backLabel: "Back to Final Selection",
   sourceUrl: "https://cutterbuck.com/cutter-buck-rainier-recycled-insulated-puffer-mens-full-zip-jacket",
   sourceLabel: "Product details from Cutter & Buck",
-  specifications: [{ label: "Style", value: "MCO00018 — Rainier" }, ...rainierSpecs],
+  specifications: [
+    { label: "Style", value: "MCO00018 — Rainier" },
+    { label: "Color / Trim", value: "Navy with royal blue contrast zipper & pocket trim" },
+    ...rainierSpecs,
+  ],
   features: [...rainierFeatures, "Fully lined"],
-  photos: photos("rainier-mens", ["HOLOGIC proof — front", "HOLOGIC proof — side", "Champions Club proof — back"], "proof"),
-  photoCaption: "Branded HOLOGIC presentation proof — individual view from PDF page 1",
-  inventory: stock(["XS", "S", "M", "L", "XL", "XXL", "XXXL", "4XL", "5XL", "6XL"], [0, 271, 535, 667, 556, 309, 35, 0, 0, 0]),
-  inventoryNote: "Combined on-hand counts from Seattle, Cincinnati and Dallas in the supplied screenshot: 396 + 428 + 1,549 = 2,373 units. Order-quantity zeros are not inventory. This is a snapshot, not live or reserved stock.",
+  decoration: rainierDecoration,
+  photos: [
+    { id: 1, label: "Final mockup — front (right-chest HOLOGIC & right-sleeve HEALTH)", thumbnail: `${imageRoot}rainier-mens/final-front-600.webp`, image: `${imageRoot}rainier-mens/final-front-1200.webp`, width: 960, height: 1200 },
+    { id: 2, label: "Final mockup — back (gold Champions Club yoke & right-sleeve HEALTH)", thumbnail: `${imageRoot}rainier-mens/final-back-600.webp`, image: `${imageRoot}rainier-mens/final-back-1200.webp`, width: 960, height: 1200 },
+    ...photos("rainier-mens", ["Earlier on-model proof — front", "Earlier on-model proof — side", "Earlier on-model proof — back"], "proof").map((p, idx) => ({ ...p, id: idx + 3 })),
+  ],
+  photoCaption: "Updated HOLOGIC final decoration mockups (front & back), followed by earlier on-model reference views.",
+  availabilityNotice: {
+    title: "Total inventory: 2,362 units (S–XXXL)",
+    body: "Combined total on-hand stock across S–XXXL as of December 11, 2026 (271 S, 534 M, 663 L, 553 XL, 307 XXL, 34 XXXL). Subject to change until reserved.",
+  },
+  inventory: stock(["S", "M", "L", "XL", "XXL", "XXXL"], [271, 534, 663, 553, 307, 34]),
+  inventoryNote: "Total combined inventory across S–XXXL: 2,362 units as of December 11, 2026. Snapshot only — not live or reserved stock.",
 };
 
 const tensonSpecs = [

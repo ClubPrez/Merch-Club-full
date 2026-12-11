@@ -17,7 +17,8 @@ import { alyssaWomensGallery } from "./hologic-alyssa-womens";
 import { iconicRacerMensGallery } from "./hologic-iconic-racer-mens";
 import { iconicRacerWomensGallery } from "./hologic-iconic-racer-womens";
 
-const root = `${import.meta.env.BASE_URL}images/showrooms/hologic/clean/`;
+const hologicBase = `${import.meta.env.BASE_URL}images/showrooms/hologic/`;
+const root = `${hologicBase}clean/`;
 type Photo = { id: number; label: string; thumbnail: string; image: string; width: number; height: number };
 const clean = (product: string, n: number, kind: GalleryItem["kind"], group: string, label: string): GalleryItem => ({
   label, kind, group, thumbnail: `${root}${product}-${n}-600.webp`,
@@ -76,17 +77,52 @@ export const galleryImages: Record<string, GalleryItem[]> = {
   us07l: ordered([...bomberMockups, ...references(additionalResearch.us07l.photos)]),
   wp20l: ordered([...controlMockups.wp20l, ...references(additionalResearch.wp20l.photos, [2], [3])]),
   wp52l: ordered([...controlMockups.wp52l, ...references(additionalResearch.wp52l.photos, [2], [3])]),
-  "rainier-mens": ordered([
-    clean("rainier-mens", 1, "Model", "Hologic", "HOLOGIC chest · on model, front"),
-    clean("rainier-mens", 2, "Model", "Health", "HEALTH sleeve · on model, side"),
-    clean("rainier-mens", 3, "Model", "Champions Club", "Champions Club · on model, back of nape"),
-  ]),
-  "rainier-womens": ordered([
-    clean("rainier-womens", 1, "Model", "Hologic", "HOLOGIC chest · on model, front"),
-    clean("rainier-womens", 2, "Model", "Health", "HEALTH sleeve · on model, side"),
-    clean("rainier-womens", 3, "Model", "Champions Club", "Champions Club · on model, back of nape"),
-    ...references(additionalResearch["rainier-womens"].photos.filter((p) => p.id === 4)),
-  ]),
+  "rainier-mens": [
+    {
+      group: "Final Mockup",
+      kind: "Garment" as const,
+      label: "Final mockup · front (right-chest HOLOGIC & right-sleeve HEALTH)",
+      thumbnail: `${hologicBase}rainier-mens/final-front-600.webp`,
+      image: `${hologicBase}rainier-mens/final-front-1200.webp`,
+      width: 960,
+      height: 1200,
+    },
+    {
+      group: "Final Mockup",
+      kind: "Garment" as const,
+      label: "Final mockup · back (gold Champions Club yoke & right-sleeve HEALTH)",
+      thumbnail: `${hologicBase}rainier-mens/final-back-600.webp`,
+      image: `${hologicBase}rainier-mens/final-back-1200.webp`,
+      width: 960,
+      height: 1200,
+    },
+    clean("rainier-mens", 1, "Model", "Hologic", "Earlier on-model proof · front"),
+    clean("rainier-mens", 2, "Model", "Health", "Earlier on-model proof · side"),
+    clean("rainier-mens", 3, "Model", "Champions Club", "Earlier on-model proof · back of nape"),
+  ],
+  "rainier-womens": [
+    {
+      group: "Final Mockup",
+      kind: "Garment" as const,
+      label: "Final mockup · front (left-chest HOLOGIC & right-sleeve HEALTH)",
+      thumbnail: `${hologicBase}rainier-womens/final-front-600.webp`,
+      image: `${hologicBase}rainier-womens/final-front-1200.webp`,
+      width: 960,
+      height: 1200,
+    },
+    {
+      group: "Final Mockup",
+      kind: "Garment" as const,
+      label: "Final mockup · back (gold Champions Club yoke & right-sleeve HEALTH)",
+      thumbnail: `${hologicBase}rainier-womens/final-back-600.webp`,
+      image: `${hologicBase}rainier-womens/final-back-1200.webp`,
+      width: 960,
+      height: 1200,
+    },
+    clean("rainier-womens", 1, "Model", "Hologic", "Earlier on-model proof · front"),
+    clean("rainier-womens", 2, "Model", "Health", "Earlier on-model proof · side"),
+    clean("rainier-womens", 3, "Model", "Champions Club", "Earlier on-model proof · back of nape"),
+  ],
   "tenson-mens": ordered([
     clean("tenson-mens", 1, "Model", "Hologic", "HOLOGIC chest · Dark Navy, on model"),
     clean("tenson-mens", 2, "Model", "Champions Club", "Champions Club · Dark Navy, on model back"),

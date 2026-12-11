@@ -60,6 +60,11 @@ const ROUTE_META = {
     description: "HOLOGIC apparel option, product reference information and supplied inventory. Availability must be confirmed before ordering.",
     robots: "noindex, nofollow, noimageindex",
   }])),
+  '/showroom/hologic/white-apparel-archive': {
+    title: 'White Apparel Archive — HOLOGIC Previous Collection | Merch Club',
+    description: 'Earlier white and shell jacket options prepared for HOLOGIC by Merch Club, preserved for reference.',
+    robots: 'noindex, nofollow, noimageindex',
+  },
   '/showroom/hologic/navy-full-zip-archive': {
     title: 'Navy Full-Zip Archive — HOLOGIC Previous Collection | Merch Club',
     description: 'Earlier full-zip jacket options prepared for HOLOGIC by Merch Club, preserved for reference.',
@@ -96,8 +101,8 @@ const ROUTE_META = {
     robots: 'noindex, nofollow, noimageindex',
   },
   '/showroom/hologic': {
-    title: 'HOLOGIC — White Apparel Options | Merch Club',
-    description: 'White apparel options prepared for HOLOGIC Champions Club 2027 by Merch Club, with previous collections archived for reference.',
+    title: 'HOLOGIC — Final Selection (Rainier Puffer Jackets) | Merch Club',
+    description: 'Final outerwear selection prepared for HOLOGIC Champions Club 2027: Cutter & Buck Rainier Recycled Insulated Puffer Men\'s and Women\'s Full Zip Jackets.',
     robots: 'noindex, nofollow, noimageindex',
   },
   '/showroom/baker-group': {

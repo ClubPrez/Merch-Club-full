@@ -13,8 +13,36 @@ export interface ShowroomOptionCard {
   priceLabel?: string;
 }
 
-/** Primary collection shown by default at /showroom/hologic. */
-export const updatedApparelOptions: ShowroomOptionCard[] = [
+/** Final selected garments featured at /showroom/hologic. */
+export const finalSelectionOptions: ShowroomOptionCard[] = [
+  {
+    id: "rainier-mens",
+    label: "Rainier · Men",
+    name: "Cutter & Buck Rainier Recycled Insulated Puffer Men's Full Zip Jacket",
+    presentationPath: `${root}/rainier-mens`,
+    researchPath: `${root}/rainier-mens-details`,
+    image: `${images}rainier-mens/final-front-600.webp`,
+    priceLabel: "$164.42 / jacket · MSRP $200 (Save $35.58)",
+    availabilityLabel: "Total inventory: 2,362 units (S–XXXL)",
+    availabilityDetail:
+      "Updated final mockups with right-chest HOLOGIC, right-sleeve HEALTH, and gold Champions Club back yoke. Combined total inventory as of Dec 11, 2026.",
+  },
+  {
+    id: "rainier-womens",
+    label: "Rainier · Women",
+    name: "Cutter & Buck Rainier Recycled Insulated Puffer Women's Full Zip Jacket",
+    presentationPath: `${root}/rainier-womens`,
+    researchPath: `${root}/rainier-womens-details`,
+    image: `${images}rainier-womens/final-front-600.webp`,
+    priceLabel: "$164.42 / jacket · MSRP $200 (Save $35.58)",
+    availabilityLabel: "Total inventory: 1,564 units (XS–XXXL)",
+    availabilityDetail:
+      "Updated final mockups with left-chest HOLOGIC, right-sleeve HEALTH, and gold Champions Club back yoke. Combined total inventory as of Dec 11, 2026.",
+  },
+];
+
+/** Archived white/shell apparel options accessible at /showroom/hologic/white-apparel-archive. */
+export const whiteApparelArchiveOptions: ShowroomOptionCard[] = [
   {
     id: "cascade-sherpa-mens",
     label: "Cascade Sherpa · Men",
@@ -23,9 +51,9 @@ export const updatedApparelOptions: ShowroomOptionCard[] = [
     researchPath: `${root}/cascade-sherpa-mens`,
     image: `${images}cascade-sherpa-mens/front-600.webp`,
     priceLabel: "$93.17 / unit · all-inclusive",
-    availabilityLabel: "Shell/Navy Blue · 2,591 units combined (S–3XL)",
+    availabilityLabel: "Shell/Navy Blue · 2,591 units total (S–3XL)",
     availabilityDetail:
-      "Seattle, Cincinnati and Dallas on-hand stock combined with warehouse breakdown. Official Cutter & Buck sizing and supplier photos.",
+      "Official Cutter & Buck sizing and supplier photos, preserved in archive for reference.",
   },
   {
     id: "cascade-sherpa-womens",
@@ -34,9 +62,9 @@ export const updatedApparelOptions: ShowroomOptionCard[] = [
     presentationPath: `${root}/cascade-sherpa-womens`,
     researchPath: `${root}/cascade-sherpa-womens`,
     image: `${images}cascade-sherpa-womens/front-600.webp`,
-    availabilityLabel: "Shell/Navy Blue · 2,212 units combined (XS–3XL)",
+    availabilityLabel: "Shell/Navy Blue · 2,212 units total (XS–3XL)",
     availabilityDetail:
-      "Seattle, Cincinnati and Dallas on-hand stock combined with warehouse breakdown. Official Cutter & Buck sizing and supplier photos.",
+      "Official Cutter & Buck sizing and supplier photos, preserved in archive for reference.",
   },
   {
     id: "alec-mens",
@@ -84,6 +112,9 @@ export const updatedApparelOptions: ShowroomOptionCard[] = [
   },
 ];
 
+/** Backwards-compatible alias for any callers referencing the white options list. */
+export const updatedApparelOptions = whiteApparelArchiveOptions;
+
 /** Earlier snap-closure option retained separately from the Navy Full-Zip Archive. */
 export const earlierSnapOption: ShowroomOptionCard = {
   id: "us07l",
@@ -106,9 +137,9 @@ export const navyFullZipArchiveOptions: ShowroomOptionCard[] = [
     presentationPath: `${root}/stealth-womens`,
     researchPath: `${root}/stealth-womens`,
     image: `${images}stealth-womens/hologic-front-600.webp`,
-    availabilityLabel: "Liberty Navy · 2,042 units combined",
+    availabilityLabel: "Liberty Navy · 2,042 units total",
     availabilityDetail:
-      "Seattle and Cincinnati on-hand stock combined by size. HOLOGIC, HEALTH and Champions Club mockups.",
+      "Combined on-hand stock by size. HOLOGIC, HEALTH and Champions Club mockups.",
   },
   {
     id: "stealth-mens",
@@ -117,9 +148,9 @@ export const navyFullZipArchiveOptions: ShowroomOptionCard[] = [
     presentationPath: `${root}/stealth-mens`,
     researchPath: `${root}/stealth-mens`,
     image: `${images}stealth-mens/hologic-front-600.webp`,
-    availabilityLabel: "Liberty Navy · 1,408 units combined",
+    availabilityLabel: "Liberty Navy · 1,408 units total",
     availabilityDetail:
-      "Seattle, Cincinnati and Dallas stock combined by size. Medium limited to 14 units.",
+      "Combined on-hand stock by size. Medium limited to 14 units.",
   },
   {
     id: "explorer-mens",
@@ -165,27 +196,6 @@ export const navyFullZipArchiveOptions: ShowroomOptionCard[] = [
       "HOLOGIC, HEALTH and Champions Club mockups. Inventory not yet supplied.",
   },
   {
-    id: "rainier-womens",
-    label: "Rainier · Women",
-    name: "Rainier Women's Full Zip Puffer Jacket",
-    presentationPath: `${root}/rainier-womens`,
-    researchPath: `${root}/rainier-womens-details`,
-    image: `${images}rainier-womens/proof-1-600.webp`,
-    availabilityLabel: "XL zipper alternative",
-    availabilityDetail:
-      "Original XL: 1. Navy with grey/silver zipper alternative: 366 XL units.",
-  },
-  {
-    id: "rainier-mens",
-    label: "Rainier · Men",
-    name: "Rainier Men's Full Zip Puffer Jacket",
-    presentationPath: `${root}/rainier-mens`,
-    researchPath: `${root}/rainier-mens-details`,
-    image: `${images}rainier-mens/proof-1-600.webp`,
-    availabilityLabel: "Inventory supplied",
-    availabilityDetail: "Branded views, combined warehouse stock by size.",
-  },
-  {
     id: "tenson-mens",
     label: "Tenson · Men",
     name: "Tenson TXlite Solvik Men's Hybrid Full Zip",
@@ -193,7 +203,7 @@ export const navyFullZipArchiveOptions: ShowroomOptionCard[] = [
     researchPath: `${root}/tenson-mens-details`,
     image: `${images}tenson-mens/proof-1-600.webp`,
     availabilityLabel: "Dark Navy inventory supplied",
-    availabilityDetail: "Branded views, with Seattle and Dallas stock by size.",
+    availabilityDetail: "Branded views with total stock by size.",
   },
   {
     id: "tenson-womens",
@@ -209,7 +219,8 @@ export const navyFullZipArchiveOptions: ShowroomOptionCard[] = [
 
 /** Combined registry of all non-quarter-zip options for lookup/compatibility. */
 export const showroomOptions: ShowroomOptionCard[] = [
-  ...updatedApparelOptions,
+  ...finalSelectionOptions,
+  ...whiteApparelArchiveOptions,
   earlierSnapOption,
   ...navyFullZipArchiveOptions,
 ];

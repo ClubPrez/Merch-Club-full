@@ -33,15 +33,19 @@ export default function ShowroomHologicProduct() {
       ? { href: "/showroom/hologic/quarter-zip", label: "Quarter Zip archive" }
       : p.collection === "navy-full-zip"
         ? { href: "/showroom/hologic/navy-full-zip-archive", label: "Navy Full-Zip Archive" }
-        : { href: "/showroom/hologic", label: "White Apparel Options" };
+        : p.collection === "white-archive"
+          ? { href: "/showroom/hologic/white-apparel-archive", label: "White Apparel Archive" }
+          : { href: "/showroom/hologic", label: "Final Selection" };
   const collectionBadge =
     p.collection === "quarter-zip"
       ? "Archive"
       : p.collection === "navy-full-zip"
         ? "Navy Full-Zip Archive"
-        : p.collection === "earlier-snap"
-          ? "Earlier option · Snap closure"
-          : null;
+        : p.collection === "white-archive"
+          ? "White Apparel Archive"
+          : p.collection === "earlier-snap"
+            ? "Earlier option · Snap closure"
+            : "Final Selection";
   const desc = `${v.name}: ${items.length} views, specifications, inventory snapshot and sizing on one page.`;
 
   return (

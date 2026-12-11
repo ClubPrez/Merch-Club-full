@@ -1,7 +1,13 @@
 import { Link, useLocation } from "wouter";
-import { earlierSnapOption, navyFullZipArchiveOptions, updatedApparelOptions } from "@/data/hologic-options";
+import {
+  earlierSnapOption,
+  finalSelectionOptions,
+  navyFullZipArchiveOptions,
+  whiteApparelArchiveOptions,
+} from "@/data/hologic-options";
 
 const ROOT = "/showroom/hologic";
+const WHITE_ARCHIVE = "/showroom/hologic/white-apparel-archive";
 const NAVY_ARCHIVE = "/showroom/hologic/navy-full-zip-archive";
 const QUARTER_ZIP = "/showroom/hologic/quarter-zip";
 const QUARTER_ZIP_PATHS = [
@@ -17,8 +23,14 @@ const strip = (p: string) => p.replace(/\/+$/, "") || "/";
 export function currentOptionId(path: string): string | null {
   const p = strip(path);
   if (p === ROOT) return "overview";
-  const updated = updatedApparelOptions.find((x) => strip(x.presentationPath) === p || strip(x.researchPath) === p);
-  if (updated) return updated.id;
+  const selected = finalSelectionOptions.find((x) => strip(x.presentationPath) === p || strip(x.researchPath) === p);
+  if (selected) return selected.id;
+  if (
+    p === WHITE_ARCHIVE ||
+    whiteApparelArchiveOptions.some((x) => strip(x.presentationPath) === p || strip(x.researchPath) === p)
+  ) {
+    return "white-apparel-archive";
+  }
   if (p === strip(earlierSnapOption.presentationPath) || p === strip(earlierSnapOption.researchPath)) {
     return earlierSnapOption.id;
   }
@@ -36,8 +48,9 @@ export default function ShowroomNav({ className = "" }: { className?: string }) 
   const [location] = useLocation();
   const current = currentOptionId(location);
   const items = [
-    { id: "overview", label: "White Apparel Options", href: ROOT },
-    ...updatedApparelOptions.map((o) => ({ id: o.id, label: o.label, href: o.presentationPath })),
+    { id: "overview", label: "Final Selection", href: ROOT },
+    ...finalSelectionOptions.map((o) => ({ id: o.id, label: o.label, href: o.presentationPath })),
+    { id: "white-apparel-archive", label: "White Apparel Archive", href: WHITE_ARCHIVE },
     { id: "navy-full-zip-archive", label: "Navy Full-Zip Archive", href: NAVY_ARCHIVE },
     { id: earlierSnapOption.id, label: earlierSnapOption.label, href: earlierSnapOption.presentationPath },
     { id: "quarter-zip", label: "Quarter Zip archive", href: QUARTER_ZIP },

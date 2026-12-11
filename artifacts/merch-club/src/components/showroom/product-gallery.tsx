@@ -18,6 +18,7 @@ const GROUP_LABEL: Record<string, string> = { Hologic: "HOLOGIC", Health: "HEALT
 
 /** A group is undecorated supplier reference when its name says so; everything else is proposed branding. */
 export const isReferenceGroup = (g: string) => /supplier|undecorated|reference|original|base|blank/i.test(g);
+const isFinalGroup = (g: string) => /\bfinal\b/i.test(g);
 const groupLabel = (g: string) => GROUP_LABEL[g] ?? g;
 
 interface Props { items: GalleryItem[]; productName: string; theme?: "hologic" | "baker" }
@@ -34,16 +35,20 @@ export default function ProductGallery({ items: raw, productName, theme = "holog
     : "bg-[#1d2a4a]/90 text-[#f3f4f7] hover:bg-[#1d2a4a] focus-visible:ring-[#1d2a4a]";
   const ringOffset = isBaker ? "ring-offset-[#111111] focus-visible:ring-[#8A8D8F]" : "ring-offset-[#1d2a4a] focus-visible:ring-[#9fb4e0]";
   const focusRing = isBaker ? "focus-visible:ring-[#8A8D8F]" : "focus-visible:ring-[#9fb4e0]";
-  // Preserve supplied order but guarantee on-model first, branded ahead of reference within each kind.
+  // Preserve supplied order: final mockups first, then on-model ahead of garment/detail, branded ahead of reference.
   const items = useMemo(() => raw
     .map((m, i) => ({ m, i }))
-    .sort((a, b) => (KIND_ORDER.indexOf(a.m.kind) - KIND_ORDER.indexOf(b.m.kind))
+    .sort((a, b) => (Number(!isFinalGroup(a.m.group)) - Number(!isFinalGroup(b.m.group)))
+      || (KIND_ORDER.indexOf(a.m.kind) - KIND_ORDER.indexOf(b.m.kind))
       || (Number(isReferenceGroup(a.m.group)) - Number(isReferenceGroup(b.m.group))) || a.i - b.i)
     .map(({ m }) => m), [raw]);
   const groups = useMemo(() => {
     const seen: string[] = [];
     items.forEach((m) => { if (!seen.includes(m.group)) seen.push(m.group); });
-    return seen.sort((a, b) => Number(isReferenceGroup(a)) - Number(isReferenceGroup(b)));
+    return seen.sort((a, b) =>
+      (Number(!isFinalGroup(a)) - Number(!isFinalGroup(b)))
+      || (Number(isReferenceGroup(a)) - Number(isReferenceGroup(b))),
+    );
   }, [items]);
   const kinds = useMemo(() => KIND_ORDER.filter((k) => items.some((m) => m.kind === k)), [items]);
 

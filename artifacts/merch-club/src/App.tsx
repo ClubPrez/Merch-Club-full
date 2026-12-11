@@ -42,6 +42,7 @@ const Accessibility = page("accessibility");
 const SizeBreakdown = page("size-breakdown");
 const InstantQuote = page("instant-quote");
 const HologicShowroom = page("showroom-hologic");
+const HologicWhiteApparelArchive = page("showroom-hologic-white-apparel-archive");
 const HologicNavyFullZipArchive = page("showroom-hologic-navy-full-zip-archive");
 const HologicQuarterZip = page("showroom-hologic-quarter-zip");
 const HologicProduct = page("showroom-hologic-product");
@@ -104,6 +105,8 @@ function Router() {
 
       <Route path="/showroom/hologic" component={HologicShowroom} />
       <Route path="/showroom/hologic/" component={HologicShowroom} />
+      <Route path="/showroom/hologic/white-apparel-archive" component={HologicWhiteApparelArchive} />
+      <Route path="/showroom/hologic/white-apparel-archive/" component={HologicWhiteApparelArchive} />
       <Route path="/showroom/hologic/navy-full-zip-archive" component={HologicNavyFullZipArchive} />
       <Route path="/showroom/hologic/navy-full-zip-archive/" component={HologicNavyFullZipArchive} />
       <Route path="/showroom/hologic/quarter-zip" component={HologicQuarterZip} />
