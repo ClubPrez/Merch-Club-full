@@ -48,6 +48,8 @@ const HologicQuarterZip = page("showroom-hologic-quarter-zip");
 const HologicProduct = page("showroom-hologic-product");
 const BakerGroupShowroom = page("showroom-baker-group");
 const BakerGroupProduct = page("showroom-baker-group-product");
+const BakerGroupRockwellShowroom = page("showroom-baker-group-rockwell");
+const FederalCropShowroom = page("showroom-federal-crop");
 const NotFound = page("not-found");
 
 const queryClient = new QueryClient();
@@ -119,6 +121,12 @@ function Router() {
       <Route path="/showroom/baker-group/" component={BakerGroupShowroom} />
       <Route path="/showroom/baker-group/:option" component={BakerGroupProduct} />
       <Route path="/showroom/baker-group/:option/" component={BakerGroupProduct} />
+
+      <Route path="/showroom/baker-group-rockwell" component={BakerGroupRockwellShowroom} />
+      <Route path="/showroom/baker-group-rockwell/" component={BakerGroupRockwellShowroom} />
+
+      <Route path="/showroom/federal-crop" component={FederalCropShowroom} />
+      <Route path="/showroom/federal-crop/" component={FederalCropShowroom} />
 
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/privacy-policy/"><Redirect to="/privacy-policy" /></Route>

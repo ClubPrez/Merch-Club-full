@@ -119,6 +119,16 @@ const ROUTE_META = {
     description: `${title}: Baker Group × Belimo co-branded mockups, pricing, specifications, and official sizing.`,
     robots: 'noindex, nofollow, noimageindex',
   }])),
+  '/showroom/federal-crop': {
+    title: 'Farm Strategies Logo Evolution — Federal Crop Agency | Merch Club',
+    description: 'Farm Strategies Logo Evolution prepared for Federal Crop Agency. Phase 1 logo directions compared alongside the Federal Crop Agency master logo.',
+    robots: 'noindex, nofollow, noimageindex',
+  },
+  '/showroom/baker-group-rockwell': {
+    title: 'Baker Group × Rockwell Automation — Sport-Tek ST407 1/4-Zip Pullover | Merch Club',
+    description: 'Co-branded Baker Group × Rockwell Automation Sport-Tek PosiCharge Tri-Blend Wicking 1/4-Zip Pullover (ST407) in Black Triad Solid, with mockups, specs, and 150-unit size and pricing breakdown.',
+    robots: 'noindex, nofollow, noimageindex',
+  },
   '/': {
     title: 'Merch Club — Full-Service Branded Merchandise',
     description:
